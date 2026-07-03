@@ -41,6 +41,7 @@ onBeforeUnmount(() => {
       <p class="section-copy">
         Investigating how electromagnetic simulation and materials engineering jointly determine
         photovoltaic device efficiency, from ETL design to bio-inspired nanophotonic light trapping.
+        Published tracks below now cite their underlying papers directly instead of relying on placeholder imagery.
       </p>
 
       <div class="research-showcase">
@@ -50,8 +51,40 @@ onBeforeUnmount(() => {
           class="research-card animate-on-scroll"
           :style="`transition-delay:${index * 0.05}s`"
         >
-          <div v-if="project.image" class="research-card-media">
-            <img :src="project.image" :alt="project.title" loading="lazy" />
+          <div class="research-card-media">
+            <div class="research-figure" :class="`tone-${project.visualTone}`">
+              <div class="research-figure-topline">
+                <span class="research-figure-eyebrow">{{ project.figureEyebrow }}</span>
+                <span class="research-figure-pill" :class="project.status">{{ project.statusLabel }}</span>
+              </div>
+
+              <div class="research-figure-metrics">
+                <div v-for="metric in project.metrics" :key="metric.label" class="research-figure-metric">
+                  <span class="research-figure-value">{{ metric.value }}</span>
+                  <span class="research-figure-label">{{ metric.label }}</span>
+                </div>
+              </div>
+
+              <p class="research-figure-caption">{{ project.figureCaption }}</p>
+
+              <div
+                v-if="project.relatedPublications.length"
+                class="research-figure-sources"
+                aria-label="Supporting publications"
+              >
+                <a
+                  v-for="paper in project.relatedPublications.slice(0, 2)"
+                  :key="paper.slug"
+                  :href="paper.href"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="research-figure-source-link"
+                >
+                  {{ paper.shortTitle }}
+                  <span>{{ paper.year }}</span>
+                </a>
+              </div>
+            </div>
           </div>
           <div class="research-card-body">
             <div class="research-card-topline">
@@ -63,6 +96,28 @@ onBeforeUnmount(() => {
             <p class="rc-desc"><strong>Result:</strong> {{ project.result }}</p>
             <div class="rc-tags">
               <span v-for="tag in project.tags" :key="tag" class="rc-tag blue">{{ tag }}</span>
+            </div>
+
+            <div class="research-source-block">
+              <div class="research-source-label">
+                {{ project.relatedPublications.length ? 'Supporting publications' : 'Program note' }}
+              </div>
+
+              <div v-if="project.relatedPublications.length" class="research-source-links">
+                <a
+                  v-for="paper in project.relatedPublications"
+                  :key="paper.slug"
+                  :href="paper.href"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="research-source-link"
+                >
+                  <span class="research-source-title">{{ paper.title }}</span>
+                  <span class="research-source-meta">{{ paper.venue }} | {{ paper.year }} | {{ paper.citations }} citations</span>
+                </a>
+              </div>
+
+              <p v-else class="research-source-copy">{{ project.sourceNote }}</p>
             </div>
           </div>
         </article>
