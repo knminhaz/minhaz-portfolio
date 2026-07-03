@@ -1,2 +1,2 @@
-export const CV_SOURCE_FILENAME = 'CV_2026.tex'
-export const CV_SOURCE_PATH = `/${CV_SOURCE_FILENAME}`
+export const CV_DOWNLOAD_FILENAME = 'CV_2026.pdf'
+export const CV_DOWNLOAD_PATH = `/${CV_DOWNLOAD_FILENAME}`

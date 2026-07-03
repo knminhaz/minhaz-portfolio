@@ -4,7 +4,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import cvData from 'virtual:cv-data'
 import profileImage from '../../../assets/profile.jpg'
 import { buildSocialLinks } from '../data/socials'
-import { CV_SOURCE_PATH } from '../data/site'
+import { CV_DOWNLOAD_PATH } from '../data/site'
 import { PUBLICATION_METRICS } from '../data/publications'
 import { useCounter } from '../composables/useCounter'
 import { scrollToSection } from '../utils/sectionNavigation'
@@ -305,11 +305,11 @@ onBeforeUnmount(() => {
               </svg>
               View Publications
             </button>
-            <a :href="CV_SOURCE_PATH" target="_blank" rel="noopener" class="btn btn-ghost">
+            <a :href="CV_DOWNLOAD_PATH" target="_blank" rel="noopener" class="btn btn-ghost">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
               </svg>
-              Download CV Source
+              Download CV PDF
             </a>
             <a :href="`mailto:${header.email}`" class="btn btn-ghost">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

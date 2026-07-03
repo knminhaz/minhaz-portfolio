@@ -2,7 +2,7 @@
 // @ts-ignore
 import cvData from 'virtual:cv-data'
 import { PUBLICATION_METRICS } from '../data/publications'
-import { CV_SOURCE_PATH } from '../data/site'
+import { CV_DOWNLOAD_PATH } from '../data/site'
 
 const header = cvData.header
 const summary = cvData.summary
@@ -29,7 +29,7 @@ function labelize(value: string) {
   <section id="cv" class="section" aria-label="Curriculum Vitae">
     <div class="section-inner">
       <div class="section-header">
-        <span class="section-eyebrow">Sourced from CV_2026.tex</span>
+        <span class="section-eyebrow">Academic Record</span>
         <div class="section-header-line" />
       </div>
 
@@ -40,11 +40,11 @@ function labelize(value: string) {
             {{ header.name }} | {{ header.email }} | {{ header.phone }}
           </p>
         </div>
-        <a :href="CV_SOURCE_PATH" target="_blank" rel="noopener" class="cv-download-btn cv-download-btn--inline">
+        <a :href="CV_DOWNLOAD_PATH" target="_blank" rel="noopener" class="cv-download-btn cv-download-btn--inline">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
           </svg>
-          Download CV Source
+          Download CV PDF
         </a>
       </div>
 
@@ -159,11 +159,11 @@ function labelize(value: string) {
             </div>
           </div>
 
-          <a :href="CV_SOURCE_PATH" target="_blank" rel="noopener" class="cv-download-btn">
+          <a :href="CV_DOWNLOAD_PATH" target="_blank" rel="noopener" class="cv-download-btn">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
             </svg>
-            Open CV_2026.tex
+            Open CV PDF
           </a>
         </div>
       </div>

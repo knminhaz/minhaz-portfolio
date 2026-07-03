@@ -134,8 +134,10 @@ async function copyBibtex(publication: typeof PUBLICATIONS[number]) {
       :class="{ 'pub-item--featured': publication.featured }"
     >
       <div class="pub-meta-row">
-        <span class="pub-badge" :class="publication.category">{{ LABELS[publication.category] }}</span>
-        <span class="pub-year">{{ publication.year }}</span>
+        <div class="pub-meta-main">
+          <span class="pub-badge" :class="publication.category">{{ LABELS[publication.category] }}</span>
+          <span class="pub-year">{{ publication.year }}</span>
+        </div>
         <span v-if="publication.citations > 0" class="pub-citations">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -317,28 +319,50 @@ async function copyBibtex(publication: typeof PUBLICATIONS[number]) {
   list-style: none;
   margin: 0;
   padding: 0;
+  display: grid;
+  gap: 12px;
 }
 
 .pub-item {
-  padding: 24px 0;
-  border-bottom: 1px solid var(--vp-c-divider);
-}
-
-.pub-item:first-child {
-  padding-top: 4px;
+  position: relative;
+  display: grid;
+  row-gap: 10px;
+  padding: 20px 20px 22px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 18px;
+  background: var(--vp-c-bg-soft);
+  overflow: hidden;
 }
 
 .pub-item--featured {
-  border-left: 3px solid var(--accent-gold, #b98b2e);
-  padding-left: 18px;
+  border-color: color-mix(in srgb, var(--accent-gold, #b98b2e) 42%, var(--vp-c-divider));
+}
+
+.pub-item--featured::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent-gold, #b98b2e);
 }
 
 .pub-meta-row {
   display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 0;
+}
+
+.pub-meta-main {
+  display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 7px;
+  min-width: 0;
 }
 
 .pub-badge {
@@ -379,11 +403,11 @@ async function copyBibtex(publication: typeof PUBLICATIONS[number]) {
   gap: 4px;
   font-size: 0.8rem;
   color: var(--vp-c-text-2);
-  margin-left: auto;
+  white-space: nowrap;
 }
 
 .pub-title {
-  margin: 0 0 5px;
+  margin: 0;
   font-size: 1.02rem;
   font-weight: 600;
   line-height: 1.45;
@@ -412,20 +436,20 @@ async function copyBibtex(publication: typeof PUBLICATIONS[number]) {
 }
 
 .pub-venue {
-  margin: 2px 0 10px;
+  margin: -4px 0 0;
   font-size: 0.86rem;
   color: var(--vp-c-text-2);
 }
 
 .pub-summary {
-  margin-bottom: 10px;
+  margin-top: 2px;
 }
 
 .pub-topic-row {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-bottom: 12px;
+  margin-top: 2px;
 }
 
 .pub-topic {
@@ -440,7 +464,7 @@ async function copyBibtex(publication: typeof PUBLICATIONS[number]) {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
-  margin-top: 10px;
+  margin-top: 2px;
 }
 
 .pub-action-btn {
@@ -467,7 +491,7 @@ async function copyBibtex(publication: typeof PUBLICATIONS[number]) {
 }
 
 .pub-abstract {
-  margin-top: 14px;
+  margin-top: 2px;
   padding: 14px 16px;
   border-radius: 10px;
   background: var(--vp-c-default-soft);
@@ -508,5 +532,19 @@ async function copyBibtex(publication: typeof PUBLICATIONS[number]) {
   color: var(--vp-c-text-2);
   padding: 32px 0;
   font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .pub-item {
+    padding: 18px 16px 20px;
+  }
+
+  .pub-meta-row {
+    gap: 8px;
+  }
+
+  .pub-citations {
+    width: 100%;
+  }
 }
 </style>
