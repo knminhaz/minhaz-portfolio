@@ -5,7 +5,7 @@ export type ThemeName = 'dark' | 'light'
 const STORAGE_KEY = 'academic-portfolio-theme'
 const THEME_COLORS: Record<ThemeName, string> = {
   dark: '#0d1117',
-  light: '#f6f1e8',
+  light: '#edf3fb',
 }
 
 const theme = ref<ThemeName>('dark')

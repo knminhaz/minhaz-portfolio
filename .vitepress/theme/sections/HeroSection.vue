@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 // @ts-ignore
 import cvData from 'virtual:cv-data'
+import profileImage from '../../../assets/profile.jpg'
 import { buildSocialLinks } from '../data/socials'
 import { CV_SOURCE_PATH } from '../data/site'
 import { PUBLICATION_METRICS } from '../data/publications'
@@ -25,9 +26,18 @@ function createCanvasAnimation(canvas: HTMLCanvasElement) {
   let width = 0
   let height = 0
   let running = false
+  let primaryRgb = '47, 129, 247'
+  let secondaryRgb = '227, 162, 26'
+  let themeObserver: MutationObserver | null = null
   const particles: Array<{ x: number; y: number; vx: number; vy: number; r: number }> = []
   let previousWidth = 0
   let previousHeight = 0
+
+  function updatePalette() {
+    const rootStyle = getComputedStyle(document.documentElement)
+    primaryRgb = rootStyle.getPropertyValue('--color-accent-primary-rgb').trim() || primaryRgb
+    secondaryRgb = rootStyle.getPropertyValue('--color-accent-secondary-rgb').trim() || secondaryRgb
+  }
 
   function resize() {
     const devicePixelRatio = window.devicePixelRatio || 1
@@ -67,7 +77,7 @@ function createCanvasAnimation(canvas: HTMLCanvasElement) {
 
     for (let wave = 0; wave < 3; wave += 1) {
       context.beginPath()
-      context.strokeStyle = `rgba(47,129,247,${0.065 - wave * 0.018})`
+      context.strokeStyle = `rgba(${primaryRgb}, ${0.065 - wave * 0.018})`
       context.lineWidth = 1.5 - wave * 0.35
 
       for (let x = 0; x <= width; x += 2) {
@@ -81,7 +91,7 @@ function createCanvasAnimation(canvas: HTMLCanvasElement) {
     }
 
     context.beginPath()
-    context.strokeStyle = 'rgba(227,162,26,0.045)'
+    context.strokeStyle = `rgba(${secondaryRgb}, 0.045)`
     context.lineWidth = 1
     for (let x = 0; x <= width; x += 2) {
       const y = height * 0.5 + Math.sin((x / 52) + tick * 0.009 + 2.5) * height * 0.072
@@ -95,7 +105,7 @@ function createCanvasAnimation(canvas: HTMLCanvasElement) {
       particle.y = (particle.y + particle.vy + height) % height
       context.beginPath()
       context.arc(particle.x, particle.y, particle.r, 0, Math.PI * 2)
-      context.fillStyle = 'rgba(47,129,247,0.45)'
+      context.fillStyle = `rgba(${primaryRgb}, 0.45)`
       context.fill()
     }
 
@@ -107,7 +117,7 @@ function createCanvasAnimation(canvas: HTMLCanvasElement) {
         if (distance >= 110) continue
 
         context.beginPath()
-        context.strokeStyle = `rgba(47,129,247,${0.18 * (1 - distance / 110)})`
+        context.strokeStyle = `rgba(${primaryRgb}, ${0.18 * (1 - distance / 110)})`
         context.lineWidth = 0.5
         context.moveTo(particles[index].x, particles[index].y)
         context.lineTo(particles[innerIndex].x, particles[innerIndex].y)
@@ -131,7 +141,15 @@ function createCanvasAnimation(canvas: HTMLCanvasElement) {
     animationFrame = null
   }
 
+  updatePalette()
   resize()
+
+  themeObserver = new MutationObserver(updatePalette)
+  themeObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme', 'style'],
+  })
+
   window.addEventListener('resize', resize)
 
   return {
@@ -139,6 +157,7 @@ function createCanvasAnimation(canvas: HTMLCanvasElement) {
     stop,
     destroy() {
       stop()
+      themeObserver?.disconnect()
       window.removeEventListener('resize', resize)
     },
   }
@@ -251,67 +270,85 @@ onBeforeUnmount(() => {
     <canvas ref="canvasRef" class="hero-canvas" aria-hidden="true" />
 
     <div class="hero-content">
-      <div class="hero-badge">
-        PhD Candidate | Universiti Kebangsaan Malaysia (UKM)
-      </div>
+      <div class="hero-layout">
+        <div class="hero-copy-column">
+          <div class="hero-badge">
+            PhD Candidate | Universiti Kebangsaan Malaysia (UKM)
+          </div>
 
-      <h1 class="hero-name">
-        {{ header.name.split(' ')[0] }} <em>{{ header.name.split(' ').slice(1).join(' ') }}</em>
-      </h1>
+          <h1 class="hero-name">
+            {{ header.name.split(' ')[0] }} <em>{{ header.name.split(' ').slice(1).join(' ') }}</em>
+          </h1>
 
-      <p class="hero-role-wrap" aria-live="polite">
-        <span class="hero-role-prefix">Research in</span>
-        <span class="hero-role-text">{{ displayRole }}</span>
-        <span class="hero-cursor" aria-hidden="true" />
-      </p>
+          <p class="hero-role-wrap" aria-live="polite">
+            <span class="hero-role-prefix">Research in</span>
+            <span class="hero-role-text">{{ displayRole }}</span>
+            <span class="hero-cursor" aria-hidden="true" />
+          </p>
 
-      <p class="hero-summary">
-        Bridging electromagnetic simulation, nanophotonic light management, and transport-layer
-        engineering to improve perovskite device efficiency and thermal stability.
-      </p>
+          <p class="hero-summary">
+            Bridging electromagnetic simulation, nanophotonic light management, and transport-layer
+            engineering to improve perovskite device efficiency and thermal stability.
+          </p>
 
-      <div class="hero-stats" role="list">
-        <div v-for="stat in stats" :key="stat.label" class="stat-card" role="listitem">
-          <div class="stat-value">{{ stat.count }}</div>
-          <div class="stat-label">{{ stat.label }}</div>
+          <div class="hero-stats" role="list">
+            <div v-for="stat in stats" :key="stat.label" class="stat-card" role="listitem">
+              <div class="stat-value">{{ stat.count }}</div>
+              <div class="stat-label">{{ stat.label }}</div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" @click="scrollToSection('publications')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 14H8v-2h8v2zm0-4H8v-2h8v2zm-3-4H8V6h5v2z"/>
+              </svg>
+              View Publications
+            </button>
+            <a :href="CV_SOURCE_PATH" target="_blank" rel="noopener" class="btn btn-ghost">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+              </svg>
+              Download CV Source
+            </a>
+            <a :href="`mailto:${header.email}`" class="btn btn-ghost">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+              Get in Touch
+            </a>
+          </div>
+
+          <div class="hero-mobile-socials" aria-label="Social profiles">
+            <a
+              v-for="social in socials"
+              :key="social.label"
+              :href="social.url"
+              :aria-label="social.label"
+              class="hero-social-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path :d="social.path" />
+              </svg>
+            </a>
+          </div>
         </div>
-      </div>
 
-      <div class="hero-actions">
-        <button class="btn btn-primary" @click="scrollToSection('publications')">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 14H8v-2h8v2zm0-4H8v-2h8v2zm-3-4H8V6h5v2z"/>
-          </svg>
-          View Publications
-        </button>
-        <a :href="CV_SOURCE_PATH" target="_blank" rel="noopener" class="btn btn-ghost">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
-          </svg>
-          Download CV Source
-        </a>
-        <a :href="`mailto:${header.email}`" class="btn btn-ghost">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
-          </svg>
-          Get in Touch
-        </a>
-      </div>
-
-      <div class="hero-mobile-socials" aria-label="Social profiles">
-        <a
-          v-for="social in socials"
-          :key="social.label"
-          :href="social.url"
-          :aria-label="social.label"
-          class="hero-social-btn"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path :d="social.path" />
-          </svg>
-        </a>
+        <div class="hero-profile-column">
+          <figure class="hero-profile-frame">
+            <div class="hero-profile-ring">
+              <img
+                :src="profileImage"
+                :alt="`Portrait of ${header.name}`"
+                class="hero-profile-image"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          </figure>
+        </div>
       </div>
     </div>
 
