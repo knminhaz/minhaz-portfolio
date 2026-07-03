@@ -11,7 +11,6 @@ export function siteData(): Plugin {
   const resolvedPublicationsModuleId = `\0${virtualPublicationsModuleId}`
   const rootDir = process.cwd()
   const paths = resolvePortfolioPaths(rootDir)
-  const fileName = path.basename(paths.texPath)
 
   function readPortfolioData() {
     return loadPortfolioData({ rootDir })
@@ -45,29 +44,12 @@ export function siteData(): Plugin {
       }
     },
     configureServer(server) {
-      server.middlewares.use((request, response, next) => {
-        const requestPath = request.url?.split('?')[0]
-        if (requestPath !== `/${fileName}`) return next()
-
-        response.setHeader('Content-Type', 'application/x-tex; charset=utf-8')
-        response.end(fs.readFileSync(paths.texPath, 'utf-8'))
-      })
-
       const watchedFiles = [paths.texPath, paths.overridesPath, paths.scholarPath].filter((filePath) => fs.existsSync(filePath))
       server.watcher.add(watchedFiles)
       server.watcher.on('change', (changedFilePath) => {
         const normalizedChange = path.resolve(changedFilePath)
         if (!watchedFiles.some((filePath) => path.resolve(filePath) === normalizedChange)) return
         invalidateVirtualModules(server)
-      })
-    },
-    generateBundle() {
-      if (!fs.existsSync(paths.texPath)) return
-
-      this.emitFile({
-        type: 'asset',
-        fileName,
-        source: fs.readFileSync(paths.texPath, 'utf-8'),
       })
     },
   }

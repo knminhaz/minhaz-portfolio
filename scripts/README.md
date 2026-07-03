@@ -4,7 +4,7 @@ The scripts in this directory build and validate the portfolio data layer that p
 
 ## Source of truth
 
-- `CV_2026.tex`: canonical authored CV and publication list
+- `assets/CV_2026.tex`: canonical authored CV and publication list
 - `data/publication-overrides.json`: publication metadata not present in the TeX source
 - `site.data/scholar.json`: cached or seeded Scholar metrics snapshot
 
@@ -30,7 +30,7 @@ npm run data:validate
 
 ## Script roles
 
-- `extract-cv.mjs`: writes a normalized CV JSON artifact from `CV_2026.tex`
+- `extract-cv.mjs`: writes a normalized CV JSON artifact from `assets/CV_2026.tex`
 - `merge-publications.mjs`: merges CV publications, overrides, and Scholar metrics
 - `sync-scholar.mjs`: wraps the Python sync utility and forwards environment-based sync options
 - `sync_scholar.py`: import, live, cache projection, and cache-fallback Scholar sync utility for local maintenance

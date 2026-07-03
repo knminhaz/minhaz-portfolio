@@ -100,7 +100,7 @@ onBeforeUnmount(() => {
 
             <div class="research-source-block">
               <div class="research-source-label">
-                {{ project.relatedPublications.length ? 'Supporting publications' : 'Program note' }}
+                {{ project.relatedPublications.length ? 'Supporting publications' : 'Research focus' }}
               </div>
 
               <div v-if="project.relatedPublications.length" class="research-source-links">
@@ -117,7 +117,7 @@ onBeforeUnmount(() => {
                 </a>
               </div>
 
-              <p v-else class="research-source-copy">{{ project.sourceNote }}</p>
+              <p v-else class="research-source-copy">{{ project.supportingNote }}</p>
             </div>
           </div>
         </article>

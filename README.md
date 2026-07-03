@@ -4,7 +4,7 @@ An academic portfolio built with VitePress for Minhaz Mahmood, focused on comput
 
 ## Architecture
 
-- `CV_2026.tex` is the canonical authored source.
+- `assets/CV_2026.tex` is the canonical authored source.
 - `lib/academic-data/` contains the shared parser and publication-merging logic.
 - `data/publication-overrides.json` fills in metadata that TeX does not carry cleanly, such as DOI, authorship strings, topics, and featured flags.
 - `site.data/` stores generated JSON artifacts and the local Scholar snapshot.
@@ -32,7 +32,7 @@ The site supports both dark and light themes.
 ## Data flow
 
 ```text
-CV_2026.tex
+assets/CV_2026.tex
   + data/publication-overrides.json
   + site.data/scholar.json
   -> lib/academic-data/build-site-data.mjs

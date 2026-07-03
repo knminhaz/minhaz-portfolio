@@ -26,7 +26,7 @@ export interface ResearchProject {
   visualTone: 'photonics' | 'oxide' | 'plasmonics' | 'leadfree' | 'workflow'
   figureEyebrow: string
   figureCaption: string
-  sourceNote: string
+  supportingNote?: string
   metrics: ResearchMetric[]
   relatedPublications: ResearchPublicationEvidence[]
 }
@@ -89,7 +89,7 @@ export const RESEARCH_PROJECTS: ResearchProject[] = [
     visualTone: 'photonics',
     figureEyebrow: 'Optical design study',
     figureCaption: 'Geometry-led photon funneling across multi-scale surface textures and absorber interfaces.',
-    sourceNote: 'No publication figure is embedded here yet. Replace this conceptual panel with an author-exported figure once the first paper or preprint is ready.',
+    supportingNote: 'This work extends the portfolio\'s device-design program into broadband light trapping strategies for thin absorbers.',
     metrics: [
       { label: 'motifs', value: '2' },
       { label: 'focus', value: 'broadband' },
@@ -108,7 +108,6 @@ export const RESEARCH_PROJECTS: ResearchProject[] = [
     visualTone: 'oxide',
     figureEyebrow: 'Article-derived evidence',
     figureCaption: 'This card consolidates the oxide-ETL publication cluster rather than using a decorative placeholder image.',
-    sourceNote: 'Figures should be sourced from author-exported article panels where reuse rights are clear; until then, the visual summarizes the publication cluster itself.',
     metrics: buildPublicationMetrics(oxideEvidence),
     relatedPublications: oxideEvidence,
   },
@@ -123,7 +122,6 @@ export const RESEARCH_PROJECTS: ResearchProject[] = [
     visualTone: 'plasmonics',
     figureEyebrow: 'Resonance program',
     figureCaption: 'Published plasmonic studies anchor this theme across both photon-capture and nanoantenna sensing applications.',
-    sourceNote: 'Best next upgrade is to drop in one author-exported figure from the J. Mater. Chem. A paper and one from the bowtie nanoantenna study.',
     metrics: buildPublicationMetrics(plasmonicEvidence),
     relatedPublications: plasmonicEvidence,
   },
@@ -138,7 +136,6 @@ export const RESEARCH_PROJECTS: ResearchProject[] = [
     visualTone: 'leadfree',
     figureEyebrow: 'Lead-free device physics',
     figureCaption: 'A publication-backed case study connecting optical absorption, transport limits, and safer absorber selection.',
-    sourceNote: 'This card is already linked to the published paper and is ready to accept an author-exported figure panel later.',
     metrics: buildPublicationMetrics(leadFreeEvidence),
     relatedPublications: leadFreeEvidence,
   },
@@ -153,7 +150,7 @@ export const RESEARCH_PROJECTS: ResearchProject[] = [
     visualTone: 'workflow',
     figureEyebrow: 'Pipeline architecture',
     figureCaption: 'Solver orchestration is the visual subject here: one optical-to-electrical-to-thermal pipeline instead of disconnected studies.',
-    sourceNote: 'This is a methods platform rather than a single paper. A future workflow diagram exported from the automation project would be the right replacement asset.',
+    supportingNote: 'This methods platform unifies optical, electrical, and thermal modeling into one coordinated simulation workflow.',
     metrics: [
       { label: 'solvers', value: '3' },
       { label: 'outputs', value: 'J-V / EQE' },

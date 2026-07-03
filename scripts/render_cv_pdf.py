@@ -15,7 +15,7 @@ from reportlab.platypus import HRFlowable, ListFlowable, ListItem, Paragraph, Si
 ROOT_DIR = Path(__file__).resolve().parents[1]
 CV_JSON_PATH = ROOT_DIR / "site.data" / "cv.json"
 PUBLICATIONS_JSON_PATH = ROOT_DIR / "site.data" / "publications.json"
-OUTPUT_PATH = ROOT_DIR / "public" / "CV_2026.pdf"
+OUTPUT_PATH = ROOT_DIR / "assets" / "CV_2026.pdf"
 
 
 def load_json(path: Path) -> dict:

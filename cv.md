@@ -1,4 +1,4 @@
 ---
 title: Curriculum Vitae | Minhaz Mahmood
-description: TeX-driven CV overview sourced from CV_2026.tex.
+description: Curriculum vitae highlighting research experience, publications, and academic background.
 ---

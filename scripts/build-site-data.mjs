@@ -7,7 +7,7 @@ const { cv, publications, validation, paths } = writePortfolioData({
   rootDir: path.resolve(process.cwd()),
 })
 
-const pdfOutPath = path.join(paths.rootDir, 'public', 'CV_2026.pdf')
+const pdfOutPath = path.join(paths.rootDir, 'assets', 'CV_2026.pdf')
 const pdfScriptPath = path.join(paths.rootDir, 'scripts', 'render_cv_pdf.py')
 
 function renderCvPdf() {
@@ -31,11 +31,11 @@ function renderCvPdf() {
   }
 
   if (fs.existsSync(pdfOutPath)) {
-    console.warn('Warning: CV PDF generation skipped; keeping existing public/CV_2026.pdf artifact.')
+    console.warn('Warning: CV PDF generation skipped; keeping existing assets/CV_2026.pdf artifact.')
     return
   }
 
-  throw new Error('CV PDF generation failed and no existing public/CV_2026.pdf artifact is available.')
+  throw new Error('CV PDF generation failed and no existing assets/CV_2026.pdf artifact is available.')
 }
 
 renderCvPdf()

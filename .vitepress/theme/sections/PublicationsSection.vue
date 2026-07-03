@@ -2,18 +2,6 @@
 import CitationMetrics from '../components/CitationMetrics.vue'
 import PublicationList from '../components/PublicationList.vue'
 import { PUBLICATION_SPOTLIGHTS, PUBLICATION_METRICS } from '../data/publications'
-
-const scholarTimestamp = PUBLICATION_METRICS.lastSyncedAt
-  ? new Date(PUBLICATION_METRICS.lastSyncedAt).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-    })
-  : 'local dataset'
-
-const scholarCoverage = PUBLICATION_METRICS.totalScholarPapers
-  ? `${Math.round(PUBLICATION_METRICS.scholarCoverageRatio * 100)}% match coverage`
-  : 'no Scholar records matched yet'
 </script>
 
 <template>
@@ -26,8 +14,8 @@ const scholarCoverage = PUBLICATION_METRICS.totalScholarPapers
 
       <h2 class="section-title">Publications</h2>
       <p class="section-copy">
-        The list below is built from <code>CV_2026.tex</code>, publication overrides, and the
-        local Scholar snapshot. Open abstracts on demand, sort by date or citations, and copy a
+        A curated publication record spanning device physics, nanophotonics, and computational
+        photovoltaics. Open abstracts on demand, sort by date or citations, and copy a
         BibTeX-ready reference when needed.
       </p>
 
@@ -48,10 +36,6 @@ const scholarCoverage = PUBLICATION_METRICS.totalScholarPapers
       <PublicationList />
 
       <p class="pub-footnote">
-        Citation source: {{ PUBLICATION_METRICS.scholarSource }} |
-        Status: {{ PUBLICATION_METRICS.syncStatus }} |
-        Last synced: {{ scholarTimestamp }} |
-        {{ scholarCoverage }} |
         Request full text:
         <a href="mailto:p129271@siswa.ukm.edu.my">p129271@siswa.ukm.edu.my</a>
       </p>
