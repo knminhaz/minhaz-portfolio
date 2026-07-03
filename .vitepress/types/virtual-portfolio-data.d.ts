@@ -46,6 +46,11 @@ declare module 'virtual:publications-data' {
     featured: boolean
     sourceTitle: string
     abstract: string
+    scholarMatch: {
+      matched: boolean
+      matchType: string
+      scholarTitle: string
+    }
   }
 
   interface PublicationSummary {
@@ -58,6 +63,27 @@ declare module 'virtual:publications-data' {
     lastSyncedAt: string | null
     syncStatus: string
     scholarSource: string
+    scholarProfileUrl: string
+    matchedScholarPapers: number
+    totalScholarPapers: number
+    scholarCoverageRatio: number
+  }
+
+  interface ScholarDiagnostics {
+    source: string
+    syncStatus: string
+    fetchMethod: string
+    lastAttemptedAt: string | null
+    lastSyncedAt: string | null
+    totalScholarPapers: number
+    matchedScholarPapers: number
+    unmatchedScholarTitles: string[]
+    unmatchedCvPublications: string[]
+    coverageRatio: number
+    profileUrl: string
+    authorName: string
+    warnings: string[]
+    warning: string
   }
 
   interface PublicationsData {
@@ -68,6 +94,7 @@ declare module 'virtual:publications-data' {
       overrides: string
     }
     summary: PublicationSummary
+    scholarDiagnostics: ScholarDiagnostics
     featured: PublicationRecord[]
     latest: PublicationRecord | null
     mostCited: PublicationRecord | null

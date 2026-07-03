@@ -1,0 +1,16 @@
+{
+  "source": "google_scholar_browser_session",
+  "syncStatus": "fresh",
+  "fetchMethod": "selenium",
+  "lastAttemptedAt": "2026-07-03T12:04:39Z",
+  "lastSyncedAt": "2026-07-03T12:04:39Z",
+  "totalScholarPapers": 9,
+  "matchedScholarPapers": 9,
+  "unmatchedScholarTitles": [],
+  "unmatchedCvPublications": [],
+  "coverageRatio": 1,
+  "profileUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ",
+  "authorName": "Minhaz Mahmood",
+  "warnings": [],
+  "warning": ""
+}

@@ -7,7 +7,7 @@ const metrics = [
   { value: PUBLICATION_METRICS.i10Index, label: 'i10-index' },
 ]
 
-const SCHOLAR_URL = 'https://scholar.google.com/citations?user=yMHoydQAAAAJ&hl=en'
+const SCHOLAR_URL = PUBLICATION_METRICS.scholarProfileUrl || 'https://scholar.google.com/citations?user=yMHoydQAAAAJ&hl=en'
 </script>
 
 <template>

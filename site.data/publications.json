@@ -1,20 +1,40 @@
 {
-  "generatedAt": "2026-07-03T06:42:55.593Z",
+  "generatedAt": "2026-07-03T12:04:45.500Z",
   "source": {
     "cv": "CV_2026.tex",
-    "scholar": "local_seed_snapshot",
+    "scholar": "google_scholar_browser_session",
     "overrides": "data/publication-overrides.json"
   },
   "summary": {
     "total": 9,
     "journalCount": 8,
     "preprintCount": 1,
-    "totalCitations": 67,
+    "totalCitations": 87,
     "hIndex": 4,
-    "i10Index": 2,
-    "lastSyncedAt": "2026-07-03T00:00:00Z",
-    "syncStatus": "seed",
-    "scholarSource": "local_seed_snapshot"
+    "i10Index": 3,
+    "lastSyncedAt": "2026-07-03T12:04:39Z",
+    "syncStatus": "fresh",
+    "scholarSource": "google_scholar_browser_session",
+    "scholarProfileUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ",
+    "matchedScholarPapers": 9,
+    "totalScholarPapers": 9,
+    "scholarCoverageRatio": 1
+  },
+  "scholarDiagnostics": {
+    "source": "google_scholar_browser_session",
+    "syncStatus": "fresh",
+    "fetchMethod": "selenium",
+    "lastAttemptedAt": "2026-07-03T12:04:39Z",
+    "lastSyncedAt": "2026-07-03T12:04:39Z",
+    "totalScholarPapers": 9,
+    "matchedScholarPapers": 9,
+    "unmatchedScholarTitles": [],
+    "unmatchedCvPublications": [],
+    "coverageRatio": 1,
+    "profileUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ",
+    "authorName": "Minhaz Mahmood",
+    "warnings": [],
+    "warning": ""
   },
   "featured": [
     {
@@ -38,8 +58,8 @@
       "doi": "10.1016/j.solener.2024.112806",
       "doiUrl": "https://doi.org/10.1016/j.solener.2024.112806",
       "publisherUrl": "https://www.sciencedirect.com/science/article/abs/pii/S0038092X24005012",
-      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ",
-      "citations": 33,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:u5HHmVD_uO8C",
+      "citations": 41,
       "topics": [
         "Cu-doped SrTiO3",
         "Electron transport layer",
@@ -48,7 +68,12 @@
       "summary": "Demonstrates the efficiency gains unlocked by copper-doped strontium titanate as a novel electron transport layer.",
       "featured": true,
       "sourceTitle": "Advancing perovskite solar cells: Unveiling the superior efficiency of copper-doped Strontium Titanate as a novel ETL",
-      "abstract": ""
+      "abstract": "",
+      "scholarMatch": {
+        "matched": true,
+        "matchType": "exact",
+        "scholarTitle": "Advancing perovskite solar cells: Unveiling the superior efficiency of copper-doped Strontium Titanate as a novel ETL"
+      }
     },
     {
       "slug": "optimizing-lead-free-cs2agbibr6-double-perovskite-solar-cells-insights-from-scaps-and-fdtd-simulations",
@@ -70,8 +95,8 @@
       "doi": "10.1039/D4SE00958D",
       "doiUrl": "https://doi.org/10.1039/D4SE00958D",
       "publisherUrl": "https://pubs.rsc.org/en/content/articlelanding/2024/se/d4se00958d",
-      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ",
-      "citations": 17,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:u-x6o8ySG0sC",
+      "citations": 20,
       "topics": [
         "Lead-free perovskites",
         "SCAPS-1D",
@@ -80,7 +105,12 @@
       "summary": "Combines SCAPS and FDTD to map optical and electronic behavior in lead-free Cs2AgBiBr6 double-perovskite solar cells.",
       "featured": true,
       "sourceTitle": "Optimizing lead-free Cs2AgBiBr6 double perovskite solar cells: insights from SCAPS and FDTD simulations",
-      "abstract": ""
+      "abstract": "",
+      "scholarMatch": {
+        "matched": true,
+        "matchType": "exact",
+        "scholarTitle": "Optimizing lead-free Cs 2 AgBiBr 6 double perovskite solar cells: insights from SCAPS and FDTD simulations"
+      }
     },
     {
       "slug": "dielectric-shells-as-resonant-mode-tuners-unlocking-superior-visible-spectrum-photon-capture-in-plasmonic-perovskite-solar-cells",
@@ -98,8 +128,8 @@
       "doi": "10.1039/D5TA08034G",
       "doiUrl": "https://doi.org/10.1039/D5TA08034G",
       "publisherUrl": "https://pubs.rsc.org/en/content/articlelanding/2026/ta/d5ta08034g",
-      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ",
-      "citations": 0,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:Tyk-4Ss8FVUC",
+      "citations": 1,
       "topics": [
         "Plasmonics",
         "Photon management",
@@ -108,7 +138,12 @@
       "summary": "Introduces dielectric-shell resonant tuning to improve visible-spectrum photon capture in plasmonic perovskite solar-cell architectures.",
       "featured": true,
       "sourceTitle": "Dielectric shells as resonant mode tuners: unlocking superior visible-spectrum photon capture in plasmonic perovskite solar cells",
-      "abstract": ""
+      "abstract": "",
+      "scholarMatch": {
+        "matched": true,
+        "matchType": "exact",
+        "scholarTitle": "Dielectric shells as resonant mode tuners: unlocking superior visible-spectrum photon capture in plasmonic perovskite solar cells"
+      }
     }
   ],
   "latest": {
@@ -127,8 +162,8 @@
     "doi": "10.1039/D5TA08034G",
     "doiUrl": "https://doi.org/10.1039/D5TA08034G",
     "publisherUrl": "https://pubs.rsc.org/en/content/articlelanding/2026/ta/d5ta08034g",
-    "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ",
-    "citations": 0,
+    "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:Tyk-4Ss8FVUC",
+    "citations": 1,
     "topics": [
       "Plasmonics",
       "Photon management",
@@ -137,7 +172,12 @@
     "summary": "Introduces dielectric-shell resonant tuning to improve visible-spectrum photon capture in plasmonic perovskite solar-cell architectures.",
     "featured": true,
     "sourceTitle": "Dielectric shells as resonant mode tuners: unlocking superior visible-spectrum photon capture in plasmonic perovskite solar cells",
-    "abstract": ""
+    "abstract": "",
+    "scholarMatch": {
+      "matched": true,
+      "matchType": "exact",
+      "scholarTitle": "Dielectric shells as resonant mode tuners: unlocking superior visible-spectrum photon capture in plasmonic perovskite solar cells"
+    }
   },
   "mostCited": {
     "slug": "advancing-perovskite-solar-cells-unveiling-the-superior-efficiency-of-copper-doped-strontium-titanate-as-a-novel-etl",
@@ -160,8 +200,8 @@
     "doi": "10.1016/j.solener.2024.112806",
     "doiUrl": "https://doi.org/10.1016/j.solener.2024.112806",
     "publisherUrl": "https://www.sciencedirect.com/science/article/abs/pii/S0038092X24005012",
-    "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ",
-    "citations": 33,
+    "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:u5HHmVD_uO8C",
+    "citations": 41,
     "topics": [
       "Cu-doped SrTiO3",
       "Electron transport layer",
@@ -170,7 +210,12 @@
     "summary": "Demonstrates the efficiency gains unlocked by copper-doped strontium titanate as a novel electron transport layer.",
     "featured": true,
     "sourceTitle": "Advancing perovskite solar cells: Unveiling the superior efficiency of copper-doped Strontium Titanate as a novel ETL",
-    "abstract": ""
+    "abstract": "",
+    "scholarMatch": {
+      "matched": true,
+      "matchType": "exact",
+      "scholarTitle": "Advancing perovskite solar cells: Unveiling the superior efficiency of copper-doped Strontium Titanate as a novel ETL"
+    }
   },
   "items": [
     {
@@ -189,8 +234,8 @@
       "doi": "10.1039/D5TA08034G",
       "doiUrl": "https://doi.org/10.1039/D5TA08034G",
       "publisherUrl": "https://pubs.rsc.org/en/content/articlelanding/2026/ta/d5ta08034g",
-      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ",
-      "citations": 0,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:Tyk-4Ss8FVUC",
+      "citations": 1,
       "topics": [
         "Plasmonics",
         "Photon management",
@@ -199,7 +244,12 @@
       "summary": "Introduces dielectric-shell resonant tuning to improve visible-spectrum photon capture in plasmonic perovskite solar-cell architectures.",
       "featured": true,
       "sourceTitle": "Dielectric shells as resonant mode tuners: unlocking superior visible-spectrum photon capture in plasmonic perovskite solar cells",
-      "abstract": ""
+      "abstract": "",
+      "scholarMatch": {
+        "matched": true,
+        "matchType": "exact",
+        "scholarTitle": "Dielectric shells as resonant mode tuners: unlocking superior visible-spectrum photon capture in plasmonic perovskite solar cells"
+      }
     },
     {
       "slug": "optimizing-amorphous-batio3-as-an-electron-transport-layer-a-study-of-competing-optical-and-electronic-properties-under-low-power-sputtering",
@@ -222,7 +272,7 @@
       "doi": "10.1016/j.solener.2025.114148",
       "doiUrl": "https://doi.org/10.1016/j.solener.2025.114148",
       "publisherUrl": "https://www.sciencedirect.com/science/article/abs/pii/S0038092X25009119",
-      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ",
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:IjCSPb-OGe4C",
       "citations": 0,
       "topics": [
         "BaTiO3",
@@ -232,7 +282,12 @@
       "summary": "Balances optical and electronic tradeoffs in amorphous BaTiO3 transport layers fabricated under low-power sputtering conditions.",
       "featured": false,
       "sourceTitle": "Optimizing amorphous BaTiO3 as an electron transport layer: A study of competing optical and electronic properties under low-power sputtering",
-      "abstract": ""
+      "abstract": "",
+      "scholarMatch": {
+        "matched": true,
+        "matchType": "exact",
+        "scholarTitle": "Optimizing amorphous BaTiO3 as an electron transport Layer: A study of competing optical and electronic properties under Low-Power sputtering"
+      }
     },
     {
       "slug": "superiority-of-strontium-doped-barium-titanate-as-an-electron-transport-for-perovskite-solar-cells-for-enhanced-efficiency-and-thermal-stability",
@@ -256,8 +311,8 @@
       "doi": "10.1007/s12209-024-00423-z",
       "doiUrl": "https://doi.org/10.1007/s12209-024-00423-z",
       "publisherUrl": "https://link.springer.com/article/10.1007/s12209-024-00423-z",
-      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ",
-      "citations": 4,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:qjMakFHDy7sC",
+      "citations": 8,
       "topics": [
         "Perovskite solar cells",
         "BST",
@@ -266,7 +321,12 @@
       "summary": "Shows the photovoltaic and thermal-stability advantages of Sr-doped barium titanate as an electron transport layer.",
       "featured": false,
       "sourceTitle": "Superiority of Strontium-Doped Barium Titanate as an Electron Transport for Perovskite Solar Cells for Enhanced Efficiency and Thermal Stability",
-      "abstract": ""
+      "abstract": "",
+      "scholarMatch": {
+        "matched": true,
+        "matchType": "exact",
+        "scholarTitle": "Superiority of Strontium-Doped Barium Titanate as an Electron Transport for Perovskite Solar Cells for Enhanced Efficiency and Thermal Stability"
+      }
     },
     {
       "slug": "flow-reactor-assisted-hot-injection-method-for-the-synthesis-of-high-quality-cesium-bismuth-iodide-ink",
@@ -289,8 +349,8 @@
       "doi": "10.1007/s10751-025-02248-1",
       "doiUrl": "https://doi.org/10.1007/s10751-025-02248-1",
       "publisherUrl": "https://link.springer.com/article/10.1007/s10751-025-02248-1",
-      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ",
-      "citations": 3,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:2osOgNQ5qMEC",
+      "citations": 4,
       "topics": [
         "Ink synthesis",
         "Flow reactor",
@@ -299,7 +359,12 @@
       "summary": "Details a flow-reactor-assisted hot-injection route for producing higher-quality cesium bismuth iodide precursor ink.",
       "featured": false,
       "sourceTitle": "Flow reactor-assisted hot injection method for the synthesis of high-quality cesium bismuth iodide ink",
-      "abstract": ""
+      "abstract": "",
+      "scholarMatch": {
+        "matched": true,
+        "matchType": "exact",
+        "scholarTitle": "Flow reactor-assisted hot injection method for the synthesis of high-quality cesium bismuth Iodide Ink"
+      }
     },
     {
       "slug": "integrated-virus-detection-and-optical-trapping-with-a-plasmonic-bowtie-nanoantenna-performance-in-scattering-biological-media",
@@ -322,7 +387,7 @@
       "doi": "10.21203/rs.3.rs-6874110/v1",
       "doiUrl": "https://doi.org/10.21203/rs.3.rs-6874110/v1",
       "publisherUrl": "https://www.researchsquare.com/article/rs-6874110/v1",
-      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ",
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:UeHWp8X0CEIC",
       "citations": 1,
       "topics": [
         "Nanoantenna",
@@ -332,7 +397,12 @@
       "summary": "Explores a plasmonic bowtie nanoantenna for dual virus-detection and optical-trapping performance in scattering media.",
       "featured": false,
       "sourceTitle": "Integrated Virus Detection and Optical Trapping with a Plasmonic Bowtie Nanoantenna: Performance in Scattering Biological Media",
-      "abstract": ""
+      "abstract": "",
+      "scholarMatch": {
+        "matched": true,
+        "matchType": "exact",
+        "scholarTitle": "Integrated Virus Detection and Optical Trapping with a Plasmonic Bowtie Nanoantenna: Performance in Scattering Biological Media"
+      }
     },
     {
       "slug": "advancing-perovskite-solar-cells-unveiling-the-superior-efficiency-of-copper-doped-strontium-titanate-as-a-novel-etl",
@@ -355,8 +425,8 @@
       "doi": "10.1016/j.solener.2024.112806",
       "doiUrl": "https://doi.org/10.1016/j.solener.2024.112806",
       "publisherUrl": "https://www.sciencedirect.com/science/article/abs/pii/S0038092X24005012",
-      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ",
-      "citations": 33,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:u5HHmVD_uO8C",
+      "citations": 41,
       "topics": [
         "Cu-doped SrTiO3",
         "Electron transport layer",
@@ -365,7 +435,12 @@
       "summary": "Demonstrates the efficiency gains unlocked by copper-doped strontium titanate as a novel electron transport layer.",
       "featured": true,
       "sourceTitle": "Advancing perovskite solar cells: Unveiling the superior efficiency of copper-doped Strontium Titanate as a novel ETL",
-      "abstract": ""
+      "abstract": "",
+      "scholarMatch": {
+        "matched": true,
+        "matchType": "exact",
+        "scholarTitle": "Advancing perovskite solar cells: Unveiling the superior efficiency of copper-doped Strontium Titanate as a novel ETL"
+      }
     },
     {
       "slug": "optimizing-lead-free-cs2agbibr6-double-perovskite-solar-cells-insights-from-scaps-and-fdtd-simulations",
@@ -387,8 +462,8 @@
       "doi": "10.1039/D4SE00958D",
       "doiUrl": "https://doi.org/10.1039/D4SE00958D",
       "publisherUrl": "https://pubs.rsc.org/en/content/articlelanding/2024/se/d4se00958d",
-      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ",
-      "citations": 17,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:u-x6o8ySG0sC",
+      "citations": 20,
       "topics": [
         "Lead-free perovskites",
         "SCAPS-1D",
@@ -397,7 +472,12 @@
       "summary": "Combines SCAPS and FDTD to map optical and electronic behavior in lead-free Cs2AgBiBr6 double-perovskite solar cells.",
       "featured": true,
       "sourceTitle": "Optimizing lead-free Cs2AgBiBr6 double perovskite solar cells: insights from SCAPS and FDTD simulations",
-      "abstract": ""
+      "abstract": "",
+      "scholarMatch": {
+        "matched": true,
+        "matchType": "exact",
+        "scholarTitle": "Optimizing lead-free Cs 2 AgBiBr 6 double perovskite solar cells: insights from SCAPS and FDTD simulations"
+      }
     },
     {
       "slug": "metal-doped-perovskite-oxide-ba1-xsrxtio3-as-electron-transport-layer-for-enhanced-photovoltaic-performance-an-fdtd-study",
@@ -420,8 +500,8 @@
       "doi": "10.1016/j.solener.2024.112987",
       "doiUrl": "https://doi.org/10.1016/j.solener.2024.112987",
       "publisherUrl": "https://www.sciencedirect.com/science/article/abs/pii/S0038092X24006820",
-      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ",
-      "citations": 8,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:d1gkVwhDpl0C",
+      "citations": 11,
       "topics": [
         "BST",
         "FDTD",
@@ -430,7 +510,12 @@
       "summary": "Uses FDTD simulation to characterize Ba1-xSrxTiO3 as an electron transport layer for improved photovoltaic response.",
       "featured": false,
       "sourceTitle": "Metal-Doped perovskite oxide Ba1-xSrxTiO3 as electron transport layer for enhanced photovoltaic performance: An FDTD study",
-      "abstract": ""
+      "abstract": "",
+      "scholarMatch": {
+        "matched": true,
+        "matchType": "exact",
+        "scholarTitle": "Metal-Doped perovskite oxide Ba (1-x) Sr (x) TiO3 as electron transport layer for enhanced photovoltaic performance: An FDTD study"
+      }
     },
     {
       "slug": "exploration-of-zno-sic-composite-material-for-photovoltaic-applications",
@@ -452,7 +537,7 @@
       "doi": "10.1007/s10751-024-02223-2",
       "doiUrl": "https://doi.org/10.1007/s10751-024-02223-2",
       "publisherUrl": "https://link.springer.com/article/10.1007/s10751-024-02223-2",
-      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ",
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:9yKSN-GCB0IC",
       "citations": 1,
       "topics": [
         "ZnO",
@@ -462,7 +547,12 @@
       "summary": "Studies ZnO:SiC composite behavior for photovoltaic applications and supporting material-platform exploration.",
       "featured": false,
       "sourceTitle": "Exploration of ZnO:SiC composite material for photovoltaic applications",
-      "abstract": ""
+      "abstract": "",
+      "scholarMatch": {
+        "matched": true,
+        "matchType": "exact",
+        "scholarTitle": "Exploration of ZnO: SiC composite material for photovoltaic applications"
+      }
     }
   ]
 }

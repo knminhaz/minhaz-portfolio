@@ -33,6 +33,11 @@ except Exception:
     webdriver = None
     By = None
 
+try:
+    from scholarly import scholarly
+except Exception:
+    scholarly = None
+
 BASE_URL = "https://scholar.google.com"
 DEFAULT_AUTHOR_ID = "yMHoydQAAAAJ"
 DEFAULT_PROFILE_URL = f"{BASE_URL}/citations?hl=en&user={DEFAULT_AUTHOR_ID}"
@@ -56,10 +61,31 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--profile-url", default=os.environ.get("SCHOLAR_PROFILE_URL", DEFAULT_PROFILE_URL))
     parser.add_argument("--out", default=str(ROOT_DIR / "site.data" / "scholar.json"))
     parser.add_argument("--cache", default=str(ROOT_DIR / "site.data" / "scholar.cache.json"))
+    parser.add_argument(
+        "--mode",
+        choices=("auto", "import", "live", "cache"),
+        default=os.environ.get("SCHOLAR_SYNC_MODE", "auto"),
+        help="auto: import if provided then live then cache; import: require import artifact; live: requests/browser then cache; cache: project cache to output",
+    )
     parser.add_argument("--import-path", default=os.environ.get("SCHOLAR_IMPORT_PATH", ""))
     parser.add_argument("--snapshot-source", default=os.environ.get("SCHOLAR_SNAPSHOT_PATH", ""))
     parser.add_argument("--browser", action="store_true", help="Launch a visible browser and wait for the Scholar profile to load.")
     parser.add_argument("--browser-timeout", type=int, default=180, help="Seconds to wait for an interactive browser fetch.")
+    parser.add_argument(
+        "--skip-scholarly",
+        action="store_true",
+        help="Skip the scholarly library and fall back to raw HTML fetch methods only.",
+    )
+    parser.add_argument(
+        "--no-cache-fallback",
+        action="store_true",
+        help="Fail instead of writing a cache-based output when import/live sync fails.",
+    )
+    parser.add_argument(
+        "--fail-on-fallback",
+        action="store_true",
+        help="Exit non-zero if the result had to fall back to cache.",
+    )
     return parser.parse_args()
 
 
@@ -70,6 +96,13 @@ def read_json(path: Path) -> dict[str, Any]:
 def write_json(path: Path, payload: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+
+
+def coerce_int(value: Any) -> int:
+    try:
+        return int(value or 0)
+    except (TypeError, ValueError):
+        return 0
 
 
 def build_public_profile_url(author_id: str) -> str:
@@ -170,6 +203,86 @@ def parse_yearly_citations(soup: Any) -> list[dict[str, int]]:
     return series
 
 
+def fetch_via_scholarly(author_id: str) -> dict[str, Any]:
+    if scholarly is None:
+        raise ScholarSyncError("scholarly is not installed")
+
+    author = scholarly.search_author_id(author_id, filled=False, sortby="citedby", publication_limit=200)
+    if not author:
+        raise ScholarSyncError(f"scholarly could not resolve author id {author_id}")
+
+    filled = scholarly.fill(author, sections=["basics", "indices", "publications"], sortby="citedby", publication_limit=200)
+    if not filled:
+        raise ScholarSyncError("scholarly returned an empty author payload")
+
+    return filled
+
+
+def normalize_from_scholarly_payload(
+    author: dict[str, Any],
+    *,
+    author_id: str,
+    profile_url: str,
+    previous_payload: dict[str, Any] | None,
+) -> dict[str, Any]:
+    timestamp = iso_now()
+    citations_per_year = author.get("cites_per_year", {}) or {}
+    yearly_citations = []
+
+    for year, citations in sorted(citations_per_year.items(), key=lambda item: int(item[0])):
+        try:
+            yearly_citations.append({"year": int(year), "citations": coerce_int(citations)})
+        except (TypeError, ValueError):
+            continue
+
+    papers = []
+    for publication in author.get("publications", []) or []:
+        bib = publication.get("bib", {}) or {}
+        title = str(bib.get("title", "")).strip()
+        if not title:
+            continue
+
+        year = bib.get("pub_year") or bib.get("year")
+        url = publication.get("pub_url") or publication.get("author_pub_url") or publication.get("citedby_url", "")
+        if url and url.startswith("/"):
+            url = urljoin(BASE_URL, url)
+
+        papers.append(
+            {
+                "title": title,
+                "citations": coerce_int(publication.get("num_citations", publication.get("citedby", 0))),
+                "year": coerce_int(year) or None,
+                "scholarUrl": url,
+            }
+        )
+
+    scholar_profile = {
+        "name": author.get("name", ""),
+        "affiliation": author.get("affiliation", ""),
+        "email": author.get("email_domain", ""),
+        "interests": [str(item).strip() for item in author.get("interests", []) or [] if str(item).strip()],
+    }
+
+    return {
+        "authorId": author.get("scholar_id", author_id) or author_id,
+        "profileUrl": profile_url,
+        "source": "google_scholar_scholarly",
+        "fetchMethod": "scholarly",
+        "syncStatus": "fresh",
+        "lastAttemptedAt": timestamp,
+        "lastSyncedAt": timestamp,
+        "warning": "",
+        "warnings": [],
+        "scholarProfile": scholar_profile,
+        "totalCitations": coerce_int(author.get("citedby", 0)),
+        "hIndex": coerce_int(author.get("hindex", 0)),
+        "i10Index": coerce_int(author.get("i10index", 0)),
+        "yearlyCitations": yearly_citations,
+        "papers": papers,
+        "previousSource": previous_payload.get("source", "") if previous_payload else "",
+    }
+
+
 def normalize_from_profile_html(
     html: str,
     *,
@@ -252,9 +365,9 @@ def normalize_legacy_snapshot(payload: dict[str, Any], *, source: str, previous_
         "warning": "",
         "warnings": [],
         "scholarProfile": payload.get("scholarProfile", {}),
-        "totalCitations": int(payload.get("totalCitations", payload.get("total_citations", 0)) or 0),
-        "hIndex": int(payload.get("hIndex", payload.get("h_index", 0)) or 0),
-        "i10Index": int(payload.get("i10Index", payload.get("i10_index", 0)) or 0),
+        "totalCitations": coerce_int(payload.get("totalCitations", payload.get("total_citations", 0))),
+        "hIndex": coerce_int(payload.get("hIndex", payload.get("h_index", 0))),
+        "i10Index": coerce_int(payload.get("i10Index", payload.get("i10_index", 0))),
         "yearlyCitations": payload.get("yearlyCitations", []),
         "papers": papers,
         "previousSource": previous_payload.get("source", "") if previous_payload else "",
@@ -284,9 +397,9 @@ def normalize_combined_snapshot(payload: dict[str, Any], *, source: str, previou
         "warning": "",
         "warnings": [],
         "scholarProfile": {},
-        "totalCitations": int(payload.get("total_citations", 0) or 0),
-        "hIndex": int(payload.get("h_index", 0) or 0),
-        "i10Index": int(payload.get("i10_index", 0) or 0),
+        "totalCitations": coerce_int(payload.get("total_citations", 0)),
+        "hIndex": coerce_int(payload.get("h_index", 0)),
+        "i10Index": coerce_int(payload.get("i10_index", 0)),
         "yearlyCitations": [],
         "papers": papers,
         "previousSource": previous_payload.get("source", "") if previous_payload else "",
@@ -332,9 +445,27 @@ def fetch_via_browser(profile_url: str, timeout_seconds: int) -> str:
         driver.quit()
 
 
+def normalize_current_snapshot(payload: dict[str, Any], *, source: str, previous_payload: dict[str, Any] | None) -> dict[str, Any]:
+    timestamp = iso_now()
+    normalized = normalize_legacy_snapshot(payload, source=source, previous_payload=previous_payload)
+    normalized["fetchMethod"] = payload.get("fetchMethod", "import")
+    normalized["syncStatus"] = payload.get("syncStatus", "fresh")
+    normalized["lastAttemptedAt"] = payload.get("lastAttemptedAt", timestamp)
+    normalized["warning"] = payload.get("warning", "")
+    normalized["warnings"] = payload.get("warnings", [])
+    normalized["authorId"] = payload.get("authorId", normalized["authorId"])
+    normalized["previousSource"] = payload.get("previousSource", normalized["previousSource"])
+    return normalized
+
+
 def load_import_payload(import_path: Path, *, author_id: str, profile_url: str, previous_payload: dict[str, Any] | None) -> dict[str, Any]:
     if import_path.suffix.lower() == ".json":
-        return normalize_legacy_snapshot(read_json(import_path), source=f"import:{import_path.name}", previous_payload=previous_payload)
+        payload = read_json(import_path)
+        if "totalCitations" in payload or "hIndex" in payload or "syncStatus" in payload:
+            return normalize_current_snapshot(payload, source=f"import:{import_path.name}", previous_payload=previous_payload)
+        if "total_citations" in payload and "papers" in payload:
+            return normalize_combined_snapshot(payload, source=f"import:{import_path.name}", previous_payload=previous_payload)
+        return normalize_legacy_snapshot(payload, source=f"import:{import_path.name}", previous_payload=previous_payload)
 
     html = import_path.read_text(encoding="utf-8")
     return normalize_from_profile_html(
@@ -378,6 +509,7 @@ def fallback_to_cache(
     attempted_at = iso_now()
     warnings = list(cache_payload.get("warnings", []))
     warnings.append(warning)
+    prior_source = cache_payload.get("source", "")
 
     cache_payload = dict(cache_payload)
     cache_payload["authorId"] = cache_payload.get("authorId", author_id)
@@ -385,12 +517,50 @@ def fallback_to_cache(
     cache_payload["scholarProfile"] = cache_payload.get("scholarProfile", {})
     cache_payload["yearlyCitations"] = cache_payload.get("yearlyCitations", [])
     cache_payload["source"] = "cache_fallback"
+    cache_payload["cacheSource"] = prior_source
     cache_payload["fetchMethod"] = attempted_source
     cache_payload["syncStatus"] = "fallback"
     cache_payload["lastAttemptedAt"] = attempted_at
     cache_payload["warning"] = warning
     cache_payload["warnings"] = warnings[-5:]
     return cache_payload
+
+
+def project_cache_payload(
+    cache_payload: dict[str, Any],
+    *,
+    author_id: str,
+    profile_url: str,
+    source: str,
+    sync_status: str,
+    fetch_method: str,
+    warning: str = "",
+) -> dict[str, Any]:
+    projected = dict(cache_payload)
+    projected["authorId"] = projected.get("authorId", author_id)
+    projected["profileUrl"] = projected.get("profileUrl", profile_url)
+    projected["source"] = source
+    projected["cacheSource"] = cache_payload.get("source", "")
+    projected["fetchMethod"] = fetch_method
+    projected["syncStatus"] = sync_status
+    projected["lastAttemptedAt"] = iso_now()
+    projected["warning"] = warning
+    warnings = list(projected.get("warnings", []))
+    if warning:
+        warnings.append(warning)
+    projected["warnings"] = warnings[-5:]
+    return projected
+
+
+def write_success(path: Path, cache_path: Path, payload: dict[str, Any], message: str) -> int:
+    write_json(path, payload)
+    write_json(cache_path, payload)
+    print(message)
+    return 0
+
+
+def format_errors(errors: list[str]) -> str:
+    return "; ".join(error for error in errors if error) or "unknown Scholar sync error"
 
 
 def main() -> int:
@@ -401,34 +571,65 @@ def main() -> int:
     snapshot_source = Path(args.snapshot_source).resolve() if args.snapshot_source else None
     author_id = args.author_id
     profile_url = args.profile_url or build_public_profile_url(author_id)
+    allow_cache_fallback = not args.no_cache_fallback
 
     previous_payload = read_json(cache_path) if cache_path.exists() else None
+    errors: list[str] = []
 
-    try:
-        if import_path and import_path.exists():
-            payload = load_import_payload(import_path, author_id=author_id, profile_url=profile_url, previous_payload=previous_payload)
-            write_json(out_path, payload)
-            write_json(cache_path, payload)
-            print(f"Wrote {out_path.relative_to(ROOT_DIR)} from {payload['source']}")
-            return 0
-
-        html = fetch_via_requests(profile_url)
-        payload = normalize_from_profile_html(
-            html,
+    if args.mode == "cache":
+        if not previous_payload:
+            raise ScholarSyncError("Cache mode requested but no cache file was available")
+        payload = project_cache_payload(
+            previous_payload,
             author_id=author_id,
             profile_url=profile_url,
-            source="google_scholar_public_profile",
-            fetch_method="requests",
-            previous_payload=previous_payload,
+            source="cache_projection",
+            sync_status="cache",
+            fetch_method="cache",
         )
         write_json(out_path, payload)
-        write_json(cache_path, payload)
-        print(f"Wrote {out_path.relative_to(ROOT_DIR)} from direct Scholar profile HTML")
+        print(f"Wrote {out_path.relative_to(ROOT_DIR)} from cache projection")
         return 0
-    except Exception as request_error:
-        request_message = str(request_error)
 
-    if args.browser:
+    if args.mode in ("auto", "import"):
+        if args.mode == "import" and not (import_path and import_path.exists()):
+            raise ScholarSyncError("Import mode requires an existing --import-path artifact")
+
+        if import_path and import_path.exists():
+            payload = load_import_payload(import_path, author_id=author_id, profile_url=profile_url, previous_payload=previous_payload)
+            return write_success(out_path, cache_path, payload, f"Wrote {out_path.relative_to(ROOT_DIR)} from {payload['source']}")
+        elif args.mode == "import":
+            errors.append("Import mode was requested without an import artifact")
+
+    if args.mode in ("auto", "live") and not args.skip_scholarly:
+        try:
+            author = fetch_via_scholarly(author_id)
+            payload = normalize_from_scholarly_payload(
+                author,
+                author_id=author_id,
+                profile_url=profile_url,
+                previous_payload=previous_payload,
+            )
+            return write_success(out_path, cache_path, payload, f"Wrote {out_path.relative_to(ROOT_DIR)} from scholarly author data")
+        except Exception as scholarly_error:
+            errors.append(f"scholarly: {scholarly_error}")
+
+    try:
+        if args.mode in ("auto", "live"):
+            html = fetch_via_requests(profile_url)
+            payload = normalize_from_profile_html(
+                html,
+                author_id=author_id,
+                profile_url=profile_url,
+                source="google_scholar_public_profile",
+                fetch_method="requests",
+                previous_payload=previous_payload,
+            )
+            return write_success(out_path, cache_path, payload, f"Wrote {out_path.relative_to(ROOT_DIR)} from direct Scholar profile HTML")
+    except Exception as request_error:
+        errors.append(f"requests: {request_error}")
+
+    if args.mode in ("auto", "live") and args.browser:
         try:
             html = fetch_via_browser(profile_url, args.browser_timeout)
             payload = normalize_from_profile_html(
@@ -439,33 +640,31 @@ def main() -> int:
                 fetch_method="selenium",
                 previous_payload=previous_payload,
             )
-            write_json(out_path, payload)
-            write_json(cache_path, payload)
-            print(f"Wrote {out_path.relative_to(ROOT_DIR)} from interactive browser mode")
-            return 0
+            return write_success(out_path, cache_path, payload, f"Wrote {out_path.relative_to(ROOT_DIR)} from interactive browser mode")
         except Exception as browser_error:
-            request_message = f"{request_message}; browser mode: {browser_error}"
+            errors.append(f"browser: {browser_error}")
 
-    if previous_payload:
+    if allow_cache_fallback and previous_payload:
+        attempted_source = {
+            "import": "import",
+            "live": "requests" + ("+selenium" if args.browser else ""),
+        }.get(args.mode, "import+requests" + ("+selenium" if args.browser else ""))
         payload = fallback_to_cache(
             previous_payload,
-            warning=request_message,
-            attempted_source="requests" + ("+selenium" if args.browser else ""),
+            warning=format_errors(errors),
+            attempted_source=attempted_source,
             author_id=author_id,
             profile_url=profile_url,
         )
         write_json(out_path, payload)
         print(f"Wrote {out_path.relative_to(ROOT_DIR)} using cached Scholar data")
-        return 0
+        return 1 if args.fail_on_fallback else 0
 
     if snapshot_source and snapshot_source.exists():
         payload = load_combined_snapshot(snapshot_source, previous_payload=previous_payload)
-        write_json(out_path, payload)
-        write_json(cache_path, payload)
-        print(f"Wrote {out_path.relative_to(ROOT_DIR)} from combined snapshot fallback")
-        return 0
+        return write_success(out_path, cache_path, payload, f"Wrote {out_path.relative_to(ROOT_DIR)} from combined snapshot fallback")
 
-    raise ScholarSyncError(f"Scholar sync failed and no cache was available: {request_message}")
+    raise ScholarSyncError(f"Scholar sync failed and no usable fallback was available: {format_errors(errors)}")
 
 
 if __name__ == "__main__":

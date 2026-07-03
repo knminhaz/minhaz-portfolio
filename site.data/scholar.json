@@ -1,82 +1,82 @@
 {
   "authorId": "yMHoydQAAAAJ",
   "profileUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ",
-  "source": "local_seed_snapshot",
-  "fetchMethod": "seed",
-  "syncStatus": "seed",
-  "lastAttemptedAt": "2026-07-03T00:00:00Z",
-  "lastSyncedAt": "2026-07-03T00:00:00Z",
+  "source": "google_scholar_browser_session",
+  "fetchMethod": "selenium",
+  "syncStatus": "fresh",
+  "lastAttemptedAt": "2026-07-03T12:04:39Z",
+  "lastSyncedAt": "2026-07-03T12:04:39Z",
   "warning": "",
   "warnings": [],
   "scholarProfile": {
     "name": "Minhaz Mahmood",
-    "affiliation": "Universiti Kebangsaan Malaysia (UKM)",
-    "email": "p129271@siswa.ukm.edu.my",
+    "affiliation": "PhD Candidate",
+    "email": "Verified email at siswa.ukm.edu.my - Homepage",
     "interests": [
-      "Computational electromagnetics",
-      "Perovskite photovoltaics",
-      "Nanophotonics"
+      "Material science",
+      "perovskite solar cell",
+      "biomedical sensors"
     ]
   },
-  "totalCitations": 67,
+  "totalCitations": 87,
   "hIndex": 4,
-  "i10Index": 2,
+  "i10Index": 3,
   "yearlyCitations": [],
   "papers": [
     {
-      "title": "Dielectric shells as resonant mode tuners: unlocking superior visible-spectrum photon capture in plasmonic perovskite solar cells",
-      "citations": 0,
-      "year": 2026,
-      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ"
+      "title": "Advancing perovskite solar cells: Unveiling the superior efficiency of copper-doped Strontium Titanate as a novel ETL",
+      "citations": 41,
+      "year": 2024,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:u5HHmVD_uO8C"
     },
     {
-      "title": "Optimizing amorphous BaTiO3 as an electron transport layer: A study of competing optical and electronic properties under low-power sputtering",
-      "citations": 0,
-      "year": 2026,
-      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ"
+      "title": "Optimizing lead-free Cs 2 AgBiBr 6 double perovskite solar cells: insights from SCAPS and FDTD simulations",
+      "citations": 20,
+      "year": 2024,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:u-x6o8ySG0sC"
+    },
+    {
+      "title": "Metal-Doped perovskite oxide Ba (1-x) Sr (x) TiO3 as electron transport layer for enhanced photovoltaic performance: An FDTD study",
+      "citations": 11,
+      "year": 2024,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:d1gkVwhDpl0C"
     },
     {
       "title": "Superiority of Strontium-Doped Barium Titanate as an Electron Transport for Perovskite Solar Cells for Enhanced Efficiency and Thermal Stability",
-      "citations": 4,
+      "citations": 8,
       "year": 2025,
-      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ"
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:qjMakFHDy7sC"
     },
     {
-      "title": "Flow reactor-assisted hot injection method for the synthesis of high-quality cesium bismuth iodide ink",
-      "citations": 3,
+      "title": "Flow reactor-assisted hot injection method for the synthesis of high-quality cesium bismuth Iodide Ink",
+      "citations": 4,
       "year": 2025,
-      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ"
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:2osOgNQ5qMEC"
+    },
+    {
+      "title": "Dielectric shells as resonant mode tuners: unlocking superior visible-spectrum photon capture in plasmonic perovskite solar cells",
+      "citations": 1,
+      "year": 2026,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:Tyk-4Ss8FVUC"
     },
     {
       "title": "Integrated Virus Detection and Optical Trapping with a Plasmonic Bowtie Nanoantenna: Performance in Scattering Biological Media",
       "citations": 1,
       "year": 2025,
-      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ"
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:UeHWp8X0CEIC"
     },
     {
-      "title": "Advancing perovskite solar cells: Unveiling the superior efficiency of copper-doped Strontium Titanate as a novel ETL",
-      "citations": 33,
-      "year": 2024,
-      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ"
-    },
-    {
-      "title": "Metal-Doped perovskite oxide Ba1-xSrxTiO3 as electron transport layer for enhanced photovoltaic performance: An FDTD study",
-      "citations": 8,
-      "year": 2024,
-      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ"
-    },
-    {
-      "title": "Optimizing lead-free Cs2AgBiBr6 double perovskite solar cells: insights from SCAPS and FDTD simulations",
-      "citations": 17,
-      "year": 2024,
-      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ"
-    },
-    {
-      "title": "Exploration of ZnO:SiC composite material for photovoltaic applications",
+      "title": "Exploration of ZnO: SiC composite material for photovoltaic applications",
       "citations": 1,
       "year": 2024,
-      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ"
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:9yKSN-GCB0IC"
+    },
+    {
+      "title": "Optimizing amorphous BaTiO3 as an electron transport Layer: A study of competing optical and electronic properties under Low-Power sputtering",
+      "citations": 0,
+      "year": 2026,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:IjCSPb-OGe4C"
     }
   ],
-  "previousSource": ""
+  "previousSource": "local_seed_snapshot"
 }

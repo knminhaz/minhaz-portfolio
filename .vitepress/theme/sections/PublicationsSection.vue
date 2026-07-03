@@ -10,6 +10,10 @@ const scholarTimestamp = PUBLICATION_METRICS.lastSyncedAt
       day: 'numeric',
     })
   : 'local dataset'
+
+const scholarCoverage = PUBLICATION_METRICS.totalScholarPapers
+  ? `${Math.round(PUBLICATION_METRICS.scholarCoverageRatio * 100)}% match coverage`
+  : 'no Scholar records matched yet'
 </script>
 
 <template>
@@ -45,7 +49,9 @@ const scholarTimestamp = PUBLICATION_METRICS.lastSyncedAt
 
       <p class="pub-footnote">
         Citation source: {{ PUBLICATION_METRICS.scholarSource }} |
+        Status: {{ PUBLICATION_METRICS.syncStatus }} |
         Last synced: {{ scholarTimestamp }} |
+        {{ scholarCoverage }} |
         Request full text:
         <a href="mailto:p129271@siswa.ukm.edu.my">p129271@siswa.ukm.edu.my</a>
       </p>
