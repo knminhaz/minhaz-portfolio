@@ -10,6 +10,6 @@ provide('activeSection', activeSection)
 <template>
   <div class="portfolio-layout">
     <Sidebar />
-    <ScrollContainer :active-section="activeSection" @section-change="activeSection = $event" />
+    <ScrollContainer @section-change="activeSection = $event" />
   </div>
 </template>

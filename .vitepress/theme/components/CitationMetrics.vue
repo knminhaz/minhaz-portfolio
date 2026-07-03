@@ -1,14 +1,10 @@
 <script setup>
-/**
- * CitationMetrics.vue
- * Displays a clean scholar-stats banner above the publication list.
- * Data sourced from Google Scholar (yMHoydQAAAAJ) as of mid-2026.
- * Update the values below after each scrape.
- */
+import { PUBLICATION_METRICS } from '../data/publications'
+
 const metrics = [
-  { value: 67,  label: 'Total Citations' },
-  { value: 4,   label: 'h-index' },
-  { value: 2,   label: 'i10-index' },
+  { value: PUBLICATION_METRICS.totalCitations, label: 'Total Citations' },
+  { value: PUBLICATION_METRICS.hIndex, label: 'h-index' },
+  { value: PUBLICATION_METRICS.i10Index, label: 'i10-index' },
 ]
 
 const SCHOLAR_URL = 'https://scholar.google.com/citations?user=yMHoydQAAAAJ&hl=en'
@@ -17,12 +13,12 @@ const SCHOLAR_URL = 'https://scholar.google.com/citations?user=yMHoydQAAAAJ&hl=e
 <template>
   <div class="metrics-banner" role="region" aria-label="Citation metrics">
     <div
-      v-for="m in metrics"
-      :key="m.label"
+      v-for="metric in metrics"
+      :key="metric.label"
       class="metric-item"
     >
-      <span class="metric-value">{{ m.value }}</span>
-      <span class="metric-label">{{ m.label }}</span>
+      <span class="metric-value">{{ metric.value }}</span>
+      <span class="metric-label">{{ metric.label }}</span>
     </div>
     <a
       :href="SCHOLAR_URL"
@@ -34,7 +30,7 @@ const SCHOLAR_URL = 'https://scholar.google.com/citations?user=yMHoydQAAAAJ&hl=e
       <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.828 3.38a7 7 0 0 1 14.344 0L24 9.5 12 0z"/>
       </svg>
-      Google Scholar ↗
+      Google Scholar ->
     </a>
   </div>
 </template>
@@ -61,6 +57,7 @@ const SCHOLAR_URL = 'https://scholar.google.com/citations?user=yMHoydQAAAAJ&hl=e
   border-right: 1px solid var(--vp-c-divider);
   gap: 4px;
 }
+
 .metric-item:last-of-type {
   border-right: 1px solid var(--vp-c-divider);
 }
@@ -70,7 +67,7 @@ const SCHOLAR_URL = 'https://scholar.google.com/citations?user=yMHoydQAAAAJ&hl=e
   font-weight: 700;
   color: var(--vp-c-brand-1);
   line-height: 1;
-  font-family: 'Source Serif 4', Georgia, serif;
+  font-family: var(--font-serif);
 }
 
 .metric-label {
@@ -94,6 +91,7 @@ const SCHOLAR_URL = 'https://scholar.google.com/citations?user=yMHoydQAAAAJ&hl=e
   white-space: nowrap;
   transition: background 0.15s;
 }
+
 .metric-scholar-link:hover {
   background: var(--vp-c-brand-soft);
   filter: brightness(0.9);

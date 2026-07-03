@@ -1,55 +1,72 @@
-<script setup>
-import { watch, onMounted, onBeforeUnmount } from 'vue'
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, watch } from 'vue'
 import { useActiveSection } from '../composables/useActiveSection'
-import HeroSection         from '../sections/HeroSection.vue'
-import ResearchSection     from '../sections/ResearchSection.vue'
+import HeroSection from '../sections/HeroSection.vue'
+import ResearchSection from '../sections/ResearchSection.vue'
 import PublicationsSection from '../sections/PublicationsSection.vue'
-import CVSection           from '../sections/CVSection.vue'
+import CVSection from '../sections/CVSection.vue'
+import { SECTION_IDS, scrollToSection, sectionForPath, syncUrlToSection, type SectionId } from '../utils/sectionNavigation'
 
-// Note: activeSection prop removed — ScrollContainer owns its own observation state.
-// It emits upward; Layout passes the result down to Sidebar via provide/inject.
-const emit = defineEmits(['section-change'])
+const emit = defineEmits<{
+  (event: 'section-change', section: SectionId): void
+}>()
 
-const SECTIONS = ['home', 'research', 'publications', 'cv']
-const { activeSection: observed } = useActiveSection(SECTIONS)
+const { activeSection: observed } = useActiveSection([...SECTION_IDS])
+let initialized = false
 
-watch(observed, (val) => emit('section-change', val))
+watch(observed, (sectionId) => {
+  emit('section-change', sectionId)
+  if (initialized) syncUrlToSection(sectionId)
+})
 
-// Keyboard nav: ArrowDown/Up moves between sections.
-// Only intercepts when the active section-inner is scrolled to its boundary,
-// avoiding conflicts with in-section scrolling.
-function onKeyDown(e) {
-  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
+function onKeyDown(event: KeyboardEvent) {
+  if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
 
-  const idx = SECTIONS.indexOf(observed.value)
+  const target = event.target as HTMLElement | null
+  const tagName = target?.tagName?.toLowerCase()
+  if (tagName === 'input' || tagName === 'textarea' || tagName === 'select') return
+
+  const currentIndex = SECTION_IDS.indexOf(observed.value)
   const section = document.getElementById(observed.value)
-  const inner = section?.querySelector('.section-inner')
+  const inner = section?.querySelector('.section-inner') as HTMLElement | null
 
   if (inner) {
     const atBottom = Math.abs(inner.scrollHeight - inner.scrollTop - inner.clientHeight) < 4
-    const atTop    = inner.scrollTop < 4
+    const atTop = inner.scrollTop < 4
 
-    // ArrowDown: only jump if already at the bottom of inner scroll (or no inner scroll)
-    if (e.key === 'ArrowDown') {
-      if (!atBottom) return                                      // let native scroll handle
-      if (idx < SECTIONS.length - 1) {
-        e.preventDefault()
-        document.getElementById(SECTIONS[idx + 1])?.scrollIntoView({ behavior: 'smooth' })
-      }
-    }
-    // ArrowUp: only jump if already at the top of inner scroll
-    if (e.key === 'ArrowUp') {
-      if (!atTop) return
-      if (idx > 0) {
-        e.preventDefault()
-        document.getElementById(SECTIONS[idx - 1])?.scrollIntoView({ behavior: 'smooth' })
-      }
-    }
+    if (event.key === 'ArrowDown' && !atBottom) return
+    if (event.key === 'ArrowUp' && !atTop) return
+  }
+
+  if (event.key === 'ArrowDown' && currentIndex < SECTION_IDS.length - 1) {
+    event.preventDefault()
+    scrollToSection(SECTION_IDS[currentIndex + 1])
+  }
+
+  if (event.key === 'ArrowUp' && currentIndex > 0) {
+    event.preventDefault()
+    scrollToSection(SECTION_IDS[currentIndex - 1])
   }
 }
 
-onMounted(()       => window.addEventListener('keydown', onKeyDown))
-onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown))
+onMounted(() => {
+  window.addEventListener('keydown', onKeyDown)
+
+  const initialSection = sectionForPath(window.location.pathname)
+  emit('section-change', initialSection)
+
+  requestAnimationFrame(() => {
+    if (initialSection !== 'home') {
+      scrollToSection(initialSection, 'auto')
+      syncUrlToSection(initialSection)
+    }
+    initialized = true
+  })
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKeyDown)
+})
 </script>
 
 <template>

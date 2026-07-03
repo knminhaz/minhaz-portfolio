@@ -3,6 +3,7 @@ declare module 'virtual:cv-data' {
   interface CVEntry      { org: string; location: string; role: string; date: string; bullets: string[] }
   interface CVEducation  { institution: string; location: string; degree: string; date: string }
   interface CVGrant      { title: string; date: string; role: string }
+  interface CVPublication { title: string; venue: string; year: number; url: string }
   interface CVAward      { title: string; description: string }
   interface CVReference  { name: string; role: string; dept: string; institution: string; email: string }
   interface CVData {
@@ -13,6 +14,7 @@ declare module 'virtual:cv-data' {
     certifications: string[]
     skills:     CVSkillGroup[]
     grants:     CVGrant[]
+    publications: CVPublication[]
     awards:     CVAward[]
     references: CVReference[]
   }

@@ -7,14 +7,14 @@ import PublicationList from '../components/PublicationList.vue'
   <section id="publications" class="section" aria-label="Publications">
     <div class="section-inner">
       <div class="section-header">
-        <span class="section-eyebrow">Peer-reviewed Output</span>
+        <span class="section-eyebrow">Peer-Reviewed Output</span>
         <div class="section-header-line" />
       </div>
 
       <h2 class="section-title">Publications</h2>
       <p style="color:var(--text-2);font-size:14px;margin-bottom:28px;line-height:1.7;max-width:600px;">
-        Click <strong style="color:var(--text-1)">Abstract</strong> on any entry to fetch the full abstract
-        live from Crossref. Filter by type, sort by year or citations.
+        Open any entry to fetch an abstract from Crossref, jump to the publisher page,
+        or sort the list by year and citation count.
       </p>
 
       <CitationMetrics />
@@ -24,7 +24,8 @@ import PublicationList from '../components/PublicationList.vue'
         Citation counts from
         <a href="https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ"
            target="_blank" rel="noopener" style="color:var(--brand-blue);">Google Scholar</a>.
-        Request full text: <a href="mailto:p129271@siswa.ukm.edu.my" style="color:var(--brand-blue);">p129271@siswa.ukm.edu.my</a>
+        Request full text:
+        <a href="mailto:p129271@siswa.ukm.edu.my" style="color:var(--brand-blue);">p129271@siswa.ukm.edu.my</a>
       </p>
     </div>
   </section>
