@@ -12,9 +12,7 @@ const args = [
   '--out',
   path.join('site.data', 'scholar.json'),
   '--cache',
-  path.join('site.data', 'scholar.json'),
-  '--snapshot-source',
-  'combined_scripts.txt',
+  path.join('site.data', 'scholar.cache.json'),
   ...process.argv.slice(2)
 ]
 

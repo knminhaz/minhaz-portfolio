@@ -35,6 +35,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Validate generated data
+        run: npm run data:validate
+
       - name: Build with VitePress
         run: npm run docs:build
 

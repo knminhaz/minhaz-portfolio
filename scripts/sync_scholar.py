@@ -55,9 +55,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--author-id", default=os.environ.get("SCHOLAR_AUTHOR_ID", DEFAULT_AUTHOR_ID))
     parser.add_argument("--profile-url", default=os.environ.get("SCHOLAR_PROFILE_URL", DEFAULT_PROFILE_URL))
     parser.add_argument("--out", default=str(ROOT_DIR / "site.data" / "scholar.json"))
-    parser.add_argument("--cache", default=str(ROOT_DIR / "site.data" / "scholar.json"))
+    parser.add_argument("--cache", default=str(ROOT_DIR / "site.data" / "scholar.cache.json"))
     parser.add_argument("--import-path", default=os.environ.get("SCHOLAR_IMPORT_PATH", ""))
-    parser.add_argument("--snapshot-source", default=str(ROOT_DIR / "combined_scripts.txt"))
+    parser.add_argument("--snapshot-source", default=os.environ.get("SCHOLAR_SNAPSHOT_PATH", ""))
     parser.add_argument("--browser", action="store_true", help="Launch a visible browser and wait for the Scholar profile to load.")
     parser.add_argument("--browser-timeout", type=int, default=180, help="Seconds to wait for an interactive browser fetch.")
     return parser.parse_args()
@@ -398,7 +398,7 @@ def main() -> int:
     out_path = Path(args.out).resolve()
     cache_path = Path(args.cache).resolve()
     import_path = Path(args.import_path).resolve() if args.import_path else None
-    snapshot_source = Path(args.snapshot_source).resolve()
+    snapshot_source = Path(args.snapshot_source).resolve() if args.snapshot_source else None
     author_id = args.author_id
     profile_url = args.profile_url or build_public_profile_url(author_id)
 
@@ -408,6 +408,7 @@ def main() -> int:
         if import_path and import_path.exists():
             payload = load_import_payload(import_path, author_id=author_id, profile_url=profile_url, previous_payload=previous_payload)
             write_json(out_path, payload)
+            write_json(cache_path, payload)
             print(f"Wrote {out_path.relative_to(ROOT_DIR)} from {payload['source']}")
             return 0
 
@@ -421,6 +422,7 @@ def main() -> int:
             previous_payload=previous_payload,
         )
         write_json(out_path, payload)
+        write_json(cache_path, payload)
         print(f"Wrote {out_path.relative_to(ROOT_DIR)} from direct Scholar profile HTML")
         return 0
     except Exception as request_error:
@@ -438,6 +440,7 @@ def main() -> int:
                 previous_payload=previous_payload,
             )
             write_json(out_path, payload)
+            write_json(cache_path, payload)
             print(f"Wrote {out_path.relative_to(ROOT_DIR)} from interactive browser mode")
             return 0
         except Exception as browser_error:
@@ -455,9 +458,10 @@ def main() -> int:
         print(f"Wrote {out_path.relative_to(ROOT_DIR)} using cached Scholar data")
         return 0
 
-    if snapshot_source.exists():
+    if snapshot_source and snapshot_source.exists():
         payload = load_combined_snapshot(snapshot_source, previous_payload=previous_payload)
         write_json(out_path, payload)
+        write_json(cache_path, payload)
         print(f"Wrote {out_path.relative_to(ROOT_DIR)} from combined snapshot fallback")
         return 0
 

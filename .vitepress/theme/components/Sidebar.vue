@@ -2,6 +2,7 @@
 import { computed, inject } from 'vue'
 // @ts-ignore
 import cvData from 'virtual:cv-data'
+import ThemeToggle from './ThemeToggle.vue'
 import { buildSocialLinks } from '../data/socials'
 import { scrollToSection, type SectionId } from '../utils/sectionNavigation'
 
@@ -32,9 +33,14 @@ function navigate(sectionId: SectionId) {
 <template>
   <aside class="sidebar" role="navigation" aria-label="Site navigation">
     <div class="sidebar-logo">
-      <div class="monogram" aria-hidden="true">MM</div>
-      <div class="sidebar-name">{{ header.name }}</div>
-      <div class="sidebar-affil">PhD Candidate | UKM</div>
+      <div class="sidebar-brand-row">
+        <div>
+          <div class="monogram" aria-hidden="true">MM</div>
+          <div class="sidebar-name">{{ header.name }}</div>
+          <div class="sidebar-affil">PhD Candidate | UKM</div>
+        </div>
+        <ThemeToggle />
+      </div>
     </div>
 
     <nav class="sidebar-nav">
@@ -78,6 +84,10 @@ function navigate(sectionId: SectionId) {
       <a :href="orcidLink" target="_blank" rel="noopener" class="contact-pill">
         ORCID
       </a>
+    </div>
+
+    <div class="sidebar-mobile-theme">
+      <ThemeToggle />
     </div>
   </aside>
 </template>

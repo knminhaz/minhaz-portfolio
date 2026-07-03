@@ -14,15 +14,17 @@ const displayRole = ref('')
 
 let cleanupCanvas: (() => void) | null = null
 let typeTimer: ReturnType<typeof setTimeout> | null = null
+let visibilityHandler: (() => void) | null = null
 
-function startCanvas(canvas: HTMLCanvasElement) {
+function createCanvasAnimation(canvas: HTMLCanvasElement) {
   const context = canvas.getContext('2d')
-  if (!context) return () => {}
+  if (!context) return null
 
   let animationFrame: number | null = null
   let tick = 0
   let width = 0
   let height = 0
+  let running = false
   const particles: Array<{ x: number; y: number; vx: number; vy: number; r: number }> = []
   let previousWidth = 0
   let previousHeight = 0
@@ -59,6 +61,8 @@ function startCanvas(canvas: HTMLCanvasElement) {
   }
 
   function frame() {
+    if (!running) return
+
     context.clearRect(0, 0, width, height)
 
     for (let wave = 0; wave < 3; wave += 1) {
@@ -115,13 +119,28 @@ function startCanvas(canvas: HTMLCanvasElement) {
     animationFrame = requestAnimationFrame(frame)
   }
 
+  function start() {
+    if (running) return
+    running = true
+    frame()
+  }
+
+  function stop() {
+    running = false
+    if (animationFrame !== null) cancelAnimationFrame(animationFrame)
+    animationFrame = null
+  }
+
   resize()
   window.addEventListener('resize', resize)
-  frame()
 
-  return () => {
-    if (animationFrame !== null) cancelAnimationFrame(animationFrame)
-    window.removeEventListener('resize', resize)
+  return {
+    start,
+    stop,
+    destroy() {
+      stop()
+      window.removeEventListener('resize', resize)
+    },
   }
 }
 
@@ -135,6 +154,12 @@ const roles = [
 let roleIndex = 0
 let characterIndex = 0
 let deleting = false
+
+function clearTypeTimer() {
+  if (!typeTimer) return
+  clearTimeout(typeTimer)
+  typeTimer = null
+}
 
 function typeStep() {
   const target = roles[roleIndex]
@@ -179,15 +204,33 @@ const socials = computed(() => buildSocialLinks([
 
 onMounted(() => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const canvasAnimation = canvasRef.value && !prefersReducedMotion ? createCanvasAnimation(canvasRef.value) : null
 
-  if (canvasRef.value && !prefersReducedMotion) {
-    cleanupCanvas = startCanvas(canvasRef.value)
+  cleanupCanvas = () => canvasAnimation?.destroy()
+
+  if (canvasAnimation && !document.hidden) {
+    canvasAnimation.start()
   }
 
   displayRole.value = roles[0]
-  if (!prefersReducedMotion) {
+  if (!prefersReducedMotion && !document.hidden) {
     typeTimer = setTimeout(typeStep, 600)
   }
+
+  visibilityHandler = () => {
+    if (document.hidden) {
+      canvasAnimation?.stop()
+      clearTypeTimer()
+      return
+    }
+
+    canvasAnimation?.start()
+    if (!prefersReducedMotion && typeTimer === null) {
+      typeTimer = setTimeout(typeStep, 300)
+    }
+  }
+
+  document.addEventListener('visibilitychange', visibilityHandler)
 
   setTimeout(() => {
     startPaperCount()
@@ -198,7 +241,8 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   cleanupCanvas?.()
-  if (typeTimer) clearTimeout(typeTimer)
+  clearTypeTimer()
+  if (visibilityHandler) document.removeEventListener('visibilitychange', visibilityHandler)
 })
 </script>
 
@@ -216,9 +260,14 @@ onBeforeUnmount(() => {
       </h1>
 
       <p class="hero-role-wrap" aria-live="polite">
-        <span class="hero-role-prefix">Research in </span>
+        <span class="hero-role-prefix">Research in</span>
         <span class="hero-role-text">{{ displayRole }}</span>
         <span class="hero-cursor" aria-hidden="true" />
+      </p>
+
+      <p class="hero-summary">
+        Bridging electromagnetic simulation, nanophotonic light management, and transport-layer
+        engineering to improve perovskite device efficiency and thermal stability.
       </p>
 
       <div class="hero-stats" role="list">

@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { PUBLICATION_METRICS } from '../data/publications'
 
 const metrics = [
@@ -30,7 +30,7 @@ const SCHOLAR_URL = 'https://scholar.google.com/citations?user=yMHoydQAAAAJ&hl=e
       <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.828 3.38a7 7 0 0 1 14.344 0L24 9.5 12 0z"/>
       </svg>
-      Google Scholar ->
+      Google Scholar
     </a>
   </div>
 </template>
@@ -38,21 +38,23 @@ const SCHOLAR_URL = 'https://scholar.google.com/citations?user=yMHoydQAAAAJ&hl=e
 <style scoped>
 .metrics-banner {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   flex-wrap: wrap;
   gap: 0;
   border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
+  border-radius: 14px;
   overflow: hidden;
   margin-bottom: 32px;
+  background: var(--vp-c-bg-soft);
 }
 
 .metric-item {
   flex: 1;
-  min-width: 100px;
+  min-width: 120px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   padding: 18px 16px;
   border-right: 1px solid var(--vp-c-divider);
   gap: 4px;
@@ -89,11 +91,10 @@ const SCHOLAR_URL = 'https://scholar.google.com/citations?user=yMHoydQAAAAJ&hl=e
   text-decoration: none;
   background: var(--vp-c-brand-soft);
   white-space: nowrap;
-  transition: background 0.15s;
+  transition: background 0.15s, color 0.15s;
 }
 
 .metric-scholar-link:hover {
-  background: var(--vp-c-brand-soft);
-  filter: brightness(0.9);
+  background: var(--vp-c-default-soft);
 }
 </style>

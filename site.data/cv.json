@@ -1,0 +1,255 @@
+{
+  "header": {
+    "name": "Minhaz Mahmood",
+    "address": "Residensi Zamrud, Seminyih, Selangor-43500",
+    "phone": "+(60) 14-682-2820",
+    "email": "p129271@siswa.ukm.edu.my",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/minhaz-mahmood-a5a9a7171/"
+      },
+      {
+        "label": "ORCID",
+        "url": "https://orcid.org/0009-0000-8116-424X"
+      },
+      {
+        "label": "ResearchGate",
+        "url": "https://www.researchgate.net/profile/Minhaz-Mahmood"
+      },
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ"
+      }
+    ]
+  },
+  "summary": "Innovative Electrical and Electronic Engineer and Ph.D. candidate specializing in photovoltaic technologies, perovskite solar cells, and numerical modeling. Demonstrated success in bridging advanced academic research with practical engineering solutions. Adept at data analysis, cross-functional collaboration, and project management, with a proven track record of delivering high-impact results in both academic and corporate environments.",
+  "experience": [
+    {
+      "org": "Universiti Kebangsaan Malaysia (UKM)",
+      "location": "Selangor, Malaysia",
+      "role": "Graduate Research Assistant | Faculty of Engineering & Built Environment",
+      "date": "May 2024 - Present",
+      "bullets": [
+        "Advanced research on the photovoltaic properties of perovskite-based Electron Transport Layers (ETLs) to significantly enhance solar cell efficiency and thermal stability.",
+        "Laboratory operations, overseeing research planning, experimental execution, and the maintenance of high-precision equipment.",
+        "Mentored and supervised undergraduate students, guiding them through complex experimental designs and simulation best practices."
+      ]
+    },
+    {
+      "org": "Unicode Technology",
+      "location": "Dhaka, Bangladesh",
+      "role": "Engineering Consultant",
+      "date": "Mar 2019 - May 2021",
+      "bullets": [
+        "Directed client procurement strategies, successfully expanding the company's portfolio across foreign, government, and military sectors.",
+        "Consulted with high-profile clients to identify technical requirements, delivering tailored engineering service packages that met stringent specifications.",
+        "Drafted comprehensive project quotations, designed technical layouts, and oversaw the end-to-end delivery of complex engineering projects."
+      ]
+    },
+    {
+      "org": "Chattermill Analytics",
+      "location": "London, UK (Remote/Global)",
+      "role": "Data Analyst",
+      "date": "Aug 2017 - Jul 2018",
+      "bullets": [
+        "Analyzed large-scale datasets for major multinational organizations, including UBER and British Customs, utilizing advanced data processing techniques.",
+        "Generated and presented actionable, data-driven reports to stakeholders, providing critical insights into customer reception and market trends."
+      ]
+    },
+    {
+      "org": "Bangladesh Erector's Ltd.",
+      "location": "Bheramara, Bangladesh",
+      "role": "Electrical Engineer Intern",
+      "date": "2017",
+      "bullets": [
+        "Supervised a multidisciplinary team of workers and engineers during the critical phases of the Bheramara-HVDC power plant project.",
+        "Ensured strict adherence to safety protocols and engineering standards in a high-stakes operational environment."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Universiti Kebangsaan Malaysia (UKM)",
+      "location": "Selangor, Malaysia",
+      "degree": "Doctor of Philosophy in Electrical Electronic & Systems Engineering",
+      "date": "2023 - Present"
+    },
+    {
+      "institution": "United International University (UIU)",
+      "location": "Dhaka, Bangladesh",
+      "degree": "Master of Business Administration (MBA) in Finance",
+      "date": "2019 - 2021"
+    },
+    {
+      "institution": "Independent University Bangladesh (IUB)",
+      "location": "Dhaka, Bangladesh",
+      "degree": "Bachelor of Science in Electrical and Electronic Engineering",
+      "date": "2012 - 2017"
+    }
+  ],
+  "certifications": [
+    "IELTS (Score: 7.5, 2020)"
+  ],
+  "skills": [
+    {
+      "category": "Research Areas",
+      "items": [
+        "Thin-Film Solar Cells",
+        "Inorganic-Organic Perovskite Solar Cells",
+        "Numerical Modeling & DFT Simulation."
+      ]
+    },
+    {
+      "category": "Laboratory Equipment",
+      "items": [
+        "RF-Magnetron Sputtering",
+        "Spin Coating",
+        "Glovebox Operations",
+        "Ozone Cleaners."
+      ]
+    },
+    {
+      "category": "Modeling & Simulation",
+      "items": [
+        "Lumerical FDTD",
+        "Lumerical CHARGE",
+        "Silvaco Atlas",
+        "SCAPS-1D",
+        "Materials Studio-CASTEP (DFT)."
+      ]
+    },
+    {
+      "category": "Data Visualization & Graphing",
+      "items": [
+        "VESTA",
+        "CrystalMaker",
+        "OriginLab",
+        "SigmaPlot",
+        "ImageJ."
+      ]
+    },
+    {
+      "category": "Software & Programming",
+      "items": [
+        "Python",
+        "SPSS",
+        "Microsoft Excel",
+        "Adobe Photoshop",
+        "Adobe Illustrator."
+      ]
+    }
+  ],
+  "grants": [
+    {
+      "title": "Comb Structured Wearable Metamaterial With Electrical Conductivity For Health Monitoring",
+      "date": "May 2024 - Present",
+      "role": "Role: Graduate Research Assistant | Garment Of Severe Patients"
+    }
+  ],
+  "publications": [
+    {
+      "title": "Dielectric shells as resonant mode tuners: unlocking superior visible-spectrum photon capture in plasmonic perovskite solar cells",
+      "venue": "Journal of Materials Chemistry A",
+      "year": 2026,
+      "publisherUrl": "https://pubs.rsc.org/en/content/articlelanding/2026/ta/d5ta08034g",
+      "key": "dielectricshellsasresonantmodetunersunlockingsuperiorvisiblespectrumphotoncaptureinplasmonicperovskitesolarcells",
+      "slug": "dielectric-shells-as-resonant-mode-tuners-unlocking-superior-visible-spectrum-photon-capture-in-plasmonic-perovskite-solar-cells"
+    },
+    {
+      "title": "Optimizing amorphous BaTiO3 as an electron transport layer: A study of competing optical and electronic properties under low-power sputtering",
+      "venue": "Solar Energy",
+      "year": 2026,
+      "publisherUrl": "https://www.sciencedirect.com/science/article/abs/pii/S0038092X25009119",
+      "key": "optimizingamorphousbatio3asanelectrontransportlayerastudyofcompetingopticalandelectronicpropertiesunderlowpowersputtering",
+      "slug": "optimizing-amorphous-batio3-as-an-electron-transport-layer-a-study-of-competing-optical-and-electronic-properties-under-low-power-sputtering"
+    },
+    {
+      "title": "Superiority of Strontium-Doped Barium Titanate as an Electron Transport for Perovskite Solar Cells for Enhanced Efficiency and Thermal Stability",
+      "venue": "Transactions of Tianjin University",
+      "year": 2025,
+      "publisherUrl": "https://link.springer.com/article/10.1007/s12209-024-00423-z",
+      "key": "superiorityofstrontiumdopedbariumtitanateasanelectrontransportforperovskitesolarcellsforenhancedefficiencyandthermalstability",
+      "slug": "superiority-of-strontium-doped-barium-titanate-as-an-electron-transport-for-perovskite-solar-cells-for-enhanced-efficiency-and-thermal-stability"
+    },
+    {
+      "title": "Flow reactor-assisted hot injection method for the synthesis of high-quality cesium bismuth iodide ink",
+      "venue": "Interactions",
+      "year": 2025,
+      "publisherUrl": "https://link.springer.com/article/10.1007/s10751-025-02248-1",
+      "key": "flowreactorassistedhotinjectionmethodforthesynthesisofhighqualitycesiumbismuthiodideink",
+      "slug": "flow-reactor-assisted-hot-injection-method-for-the-synthesis-of-high-quality-cesium-bismuth-iodide-ink"
+    },
+    {
+      "title": "Integrated Virus Detection and Optical Trapping with a Plasmonic Bowtie Nanoantenna: Performance in Scattering Biological Media",
+      "venue": "Research Square",
+      "year": 2025,
+      "publisherUrl": "https://www.researchsquare.com/article/rs-6874110/v1",
+      "key": "integratedvirusdetectionandopticaltrappingwithaplasmonicbowtienanoantennaperformanceinscatteringbiologicalmedia",
+      "slug": "integrated-virus-detection-and-optical-trapping-with-a-plasmonic-bowtie-nanoantenna-performance-in-scattering-biological-media"
+    },
+    {
+      "title": "Advancing perovskite solar cells: Unveiling the superior efficiency of copper-doped Strontium Titanate as a novel ETL",
+      "venue": "Solar Energy",
+      "year": 2024,
+      "publisherUrl": "https://www.sciencedirect.com/science/article/abs/pii/S0038092X24005012",
+      "key": "advancingperovskitesolarcellsunveilingthesuperiorefficiencyofcopperdopedstrontiumtitanateasanoveletl",
+      "slug": "advancing-perovskite-solar-cells-unveiling-the-superior-efficiency-of-copper-doped-strontium-titanate-as-a-novel-etl"
+    },
+    {
+      "title": "Metal-Doped perovskite oxide Ba1-xSrxTiO3 as electron transport layer for enhanced photovoltaic performance: An FDTD study",
+      "venue": "Solar Energy",
+      "year": 2024,
+      "publisherUrl": "https://www.sciencedirect.com/science/article/abs/pii/S0038092X24006820",
+      "key": "metaldopedperovskiteoxideba1xsrxtio3aselectrontransportlayerforenhancedphotovoltaicperformanceanfdtdstudy",
+      "slug": "metal-doped-perovskite-oxide-ba1-xsrxtio3-as-electron-transport-layer-for-enhanced-photovoltaic-performance-an-fdtd-study"
+    },
+    {
+      "title": "Optimizing lead-free Cs2AgBiBr6 double perovskite solar cells: insights from SCAPS and FDTD simulations",
+      "venue": "Sustainable Energy & Fuels",
+      "year": 2024,
+      "publisherUrl": "https://pubs.rsc.org/en/content/articlelanding/2024/se/d4se00958d/unauth",
+      "key": "optimizingleadfreecs2agbibr6doubleperovskitesolarcellsinsightsfromscapsandfdtdsimulations",
+      "slug": "optimizing-lead-free-cs2agbibr6-double-perovskite-solar-cells-insights-from-scaps-and-fdtd-simulations"
+    },
+    {
+      "title": "Exploration of ZnO:SiC composite material for photovoltaic applications",
+      "venue": "Interactions",
+      "year": 2024,
+      "publisherUrl": "https://link.springer.com/article/10.1007/s10751-024-02223-2",
+      "key": "explorationofznosiccompositematerialforphotovoltaicapplications",
+      "slug": "exploration-of-zno-sic-composite-material-for-photovoltaic-applications"
+    }
+  ],
+  "awards": [],
+  "personalInfo": {
+    "nationality": "Bangladeshi",
+    "date_of_birth": "28/11/1991",
+    "gender": "Male",
+    "marital_status": "Married",
+    "disability": "None"
+  },
+  "references": [
+    {
+      "name": "Prof. Dr. Mohammad Tariqul Islam",
+      "role": "Professor",
+      "dept": "Dept. of Electrical, Electronic & Systems Engineering",
+      "institution": "Universiti Kebangsaan Malaysia (UKM)",
+      "email": "tariqul@ukm.edu.my"
+    },
+    {
+      "name": "Dr. Md Khan Sobayel Bin Rafiq",
+      "role": "Senior Lecturer & Research Fellow",
+      "dept": "Solar Energy Research Institute",
+      "institution": "Universiti Kebangsaan Malaysia (UKM)",
+      "email": "sobayel@ukm.edu.my"
+    },
+    {
+      "name": "Prof. Dr. Feroz Ahmed",
+      "role": "Professor",
+      "dept": "Dept. of Electrical and Electronic Engineering",
+      "institution": "Independent University, Bangladesh (IUB)",
+      "email": "fahmed@iub.edu.bd"
+    }
+  ]
+}

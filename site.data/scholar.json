@@ -1,0 +1,82 @@
+{
+  "authorId": "yMHoydQAAAAJ",
+  "profileUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ",
+  "source": "local_seed_snapshot",
+  "fetchMethod": "seed",
+  "syncStatus": "seed",
+  "lastAttemptedAt": "2026-07-03T00:00:00Z",
+  "lastSyncedAt": "2026-07-03T00:00:00Z",
+  "warning": "",
+  "warnings": [],
+  "scholarProfile": {
+    "name": "Minhaz Mahmood",
+    "affiliation": "Universiti Kebangsaan Malaysia (UKM)",
+    "email": "p129271@siswa.ukm.edu.my",
+    "interests": [
+      "Computational electromagnetics",
+      "Perovskite photovoltaics",
+      "Nanophotonics"
+    ]
+  },
+  "totalCitations": 67,
+  "hIndex": 4,
+  "i10Index": 2,
+  "yearlyCitations": [],
+  "papers": [
+    {
+      "title": "Dielectric shells as resonant mode tuners: unlocking superior visible-spectrum photon capture in plasmonic perovskite solar cells",
+      "citations": 0,
+      "year": 2026,
+      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ"
+    },
+    {
+      "title": "Optimizing amorphous BaTiO3 as an electron transport layer: A study of competing optical and electronic properties under low-power sputtering",
+      "citations": 0,
+      "year": 2026,
+      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ"
+    },
+    {
+      "title": "Superiority of Strontium-Doped Barium Titanate as an Electron Transport for Perovskite Solar Cells for Enhanced Efficiency and Thermal Stability",
+      "citations": 4,
+      "year": 2025,
+      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ"
+    },
+    {
+      "title": "Flow reactor-assisted hot injection method for the synthesis of high-quality cesium bismuth iodide ink",
+      "citations": 3,
+      "year": 2025,
+      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ"
+    },
+    {
+      "title": "Integrated Virus Detection and Optical Trapping with a Plasmonic Bowtie Nanoantenna: Performance in Scattering Biological Media",
+      "citations": 1,
+      "year": 2025,
+      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ"
+    },
+    {
+      "title": "Advancing perovskite solar cells: Unveiling the superior efficiency of copper-doped Strontium Titanate as a novel ETL",
+      "citations": 33,
+      "year": 2024,
+      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ"
+    },
+    {
+      "title": "Metal-Doped perovskite oxide Ba1-xSrxTiO3 as electron transport layer for enhanced photovoltaic performance: An FDTD study",
+      "citations": 8,
+      "year": 2024,
+      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ"
+    },
+    {
+      "title": "Optimizing lead-free Cs2AgBiBr6 double perovskite solar cells: insights from SCAPS and FDTD simulations",
+      "citations": 17,
+      "year": 2024,
+      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ"
+    },
+    {
+      "title": "Exploration of ZnO:SiC composite material for photovoltaic applications",
+      "citations": 1,
+      "year": 2024,
+      "scholarUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ"
+    }
+  ],
+  "previousSource": ""
+}

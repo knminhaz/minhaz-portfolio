@@ -3,24 +3,29 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Academic portfolio — Minhaz Mahmood | Computational Electromagnetics & Perovskite Photovoltaics, UKM",
+  "description": "Academic portfolio - Minhaz Mahmood | Computational Electromagnetics & Perovskite Photovoltaics, UKM",
   "scripts": {
-    "dev":          "vitepress dev",
-    "build":        "vitepress build",
-    "preview":      "vitepress preview",
-    "docs:dev":     "vitepress dev",
-    "docs:build":   "vitepress build",
+    "data:extract-cv": "node scripts/extract-cv.mjs",
+    "data:merge-publications": "node scripts/merge-publications.mjs",
+    "data:sync-scholar": "node scripts/sync-scholar.mjs",
+    "data:build": "node scripts/build-site-data.mjs",
+    "data:validate": "node scripts/validate-data.mjs",
+    "dev": "vitepress dev",
+    "build": "npm run data:build && npm run data:validate && vitepress build",
+    "preview": "vitepress preview",
+    "docs:dev": "vitepress dev",
+    "docs:build": "npm run build",
     "docs:preview": "vitepress preview"
   },
   "devDependencies": {
-    "katex":               "^0.16.11",
-    "markdown-it-mathjax3":"^4.3.2",
-    "vitepress":           "^1.6.4",
-    "vue":                 "^3.4.38"
+    "katex": "^0.16.11",
+    "markdown-it-mathjax3": "^4.3.2",
+    "vitepress": "^1.6.4",
+    "vue": "^3.4.38"
   },
   "overrides": {
     "esbuild": "^0.25.0",
-    "vite":    "^6.4.3"
+    "vite": "^6.4.3"
   },
   "allowScripts": {
     "esbuild": true

@@ -6,15 +6,23 @@ import { CV_SOURCE_PATH } from '../data/site'
 
 const header = cvData.header
 const summary = cvData.summary
-const experience = cvData.experience.map((entry, index) => ({ ...entry, current: index === 0 }))
+const experience = cvData.experience.map((entry: any, index: number) => ({ ...entry, current: index === 0 }))
 const education = cvData.education
 const certifications = cvData.certifications
 const skills = cvData.skills
 const grants = cvData.grants
 const publications = cvData.publications
 const awards = cvData.awards
+const personalInfoEntries = Object.entries(cvData.personalInfo ?? {})
 const references = cvData.references
 const awardMarkers = ['01', '02', '03']
+
+function labelize(value: string) {
+  return value
+    .split('_')
+    .map((token) => token.charAt(0).toUpperCase() + token.slice(1))
+    .join(' ')
+}
 </script>
 
 <template>
@@ -25,14 +33,14 @@ const awardMarkers = ['01', '02', '03']
         <div class="section-header-line" />
       </div>
 
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:28px;">
+      <div class="cv-heading">
         <div>
           <h2 class="section-title" style="margin-bottom:4px;">Curriculum Vitae</h2>
-          <p style="font-size:13px;color:var(--text-3);">
+          <p class="cv-heading-meta">
             {{ header.name }} | {{ header.email }} | {{ header.phone }}
           </p>
         </div>
-        <a :href="CV_SOURCE_PATH" target="_blank" rel="noopener" class="cv-download-btn" style="width:auto;min-width:0;">
+        <a :href="CV_SOURCE_PATH" target="_blank" rel="noopener" class="cv-download-btn cv-download-btn--inline">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
           </svg>
@@ -40,7 +48,7 @@ const awardMarkers = ['01', '02', '03']
         </a>
       </div>
 
-      <p v-if="summary" style="font-size:13px;color:var(--text-2);line-height:1.75;max-width:760px;margin-bottom:28px;">
+      <p v-if="summary" class="cv-summary-copy">
         {{ summary }}
       </p>
 
@@ -81,7 +89,7 @@ const awardMarkers = ['01', '02', '03']
             </div>
           </div>
 
-          <p v-if="certifications.length" style="font-size:12px;color:var(--text-3);padding-left:28px;margin-top:8px;">
+          <p v-if="certifications.length" class="cv-inline-note">
             Certification: {{ certifications.join(', ') }}
           </p>
         </div>
@@ -99,31 +107,35 @@ const awardMarkers = ['01', '02', '03']
 
           <div v-if="grants.length" class="cv-side-card">
             <div class="cv-side-label">Research Funding</div>
-            <div v-for="grant in grants" :key="grant.title + grant.date" style="margin-bottom:14px;">
-              <div style="font-size:12.5px;color:var(--text-1);font-weight:500;line-height:1.4;margin-bottom:4px;">
-                {{ grant.title }}
-              </div>
-              <div style="font-size:11.5px;color:var(--text-3);">
-                {{ grant.date }} | {{ grant.role }}
-              </div>
+            <div v-for="grant in grants" :key="grant.title + grant.date" class="cv-card-entry">
+              <div class="cv-card-title">{{ grant.title }}</div>
+              <div class="cv-card-meta">{{ grant.date }} | {{ grant.role }}</div>
             </div>
           </div>
 
           <div class="cv-side-card">
             <div class="cv-side-label">Publication Snapshot</div>
-            <div style="font-size:12px;color:var(--text-2);line-height:1.7;margin-bottom:14px;">
+            <div class="cv-card-copy">
               {{ PUBLICATION_METRICS.total }} publications |
               {{ PUBLICATION_METRICS.totalCitations }} citations |
               h-index {{ PUBLICATION_METRICS.hIndex }} |
               i10-index {{ PUBLICATION_METRICS.i10Index }}
             </div>
-            <div v-for="publication in publications.slice(0, 3)" :key="publication.url" class="cv-ref-item">
+            <div v-for="publication in publications.slice(0, 3)" :key="publication.publisherUrl" class="cv-ref-item">
               <div class="cv-ref-name">
-                <a :href="publication.url" target="_blank" rel="noopener" class="cv-ref-email">
+                <a :href="publication.publisherUrl" target="_blank" rel="noopener" class="cv-ref-email">
                   {{ publication.title }}
                 </a>
               </div>
               <div class="cv-ref-role">{{ publication.venue }} | {{ publication.year }}</div>
+            </div>
+          </div>
+
+          <div v-if="personalInfoEntries.length" class="cv-side-card">
+            <div class="cv-side-label">Personal Information</div>
+            <div v-for="[key, value] in personalInfoEntries" :key="key" class="cv-personal-row">
+              <span class="cv-personal-label">{{ labelize(key) }}</span>
+              <span class="cv-personal-value">{{ value }}</span>
             </div>
           </div>
 

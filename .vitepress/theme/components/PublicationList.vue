@@ -5,6 +5,7 @@ import { PUBLICATIONS, PUBLICATION_METRICS } from '../data/publications'
 const currentFilter = ref<'all' | 'journal' | 'preprint'>('all')
 const currentSort = ref<'year' | 'citations'>('year')
 const abstracts = ref<Record<string, { open: boolean; text: string | null; loading: boolean; error: boolean }>>({})
+const copiedBibtexKey = ref<string | null>(null)
 
 const displayed = computed(() => {
   const list = currentFilter.value === 'all'
@@ -13,7 +14,7 @@ const displayed = computed(() => {
 
   return list.sort((left, right) =>
     currentSort.value === 'citations'
-      ? right.citations - left.citations
+      ? right.citations - left.citations || right.year - left.year
       : right.year - left.year || right.citations - left.citations
   )
 })
@@ -24,19 +25,24 @@ const counts = {
   preprint: PUBLICATION_METRICS.preprintCount,
 }
 
-function getState(doi: string) {
-  if (!abstracts.value[doi]) {
-    abstracts.value[doi] = { open: false, text: null, loading: false, error: false }
+function getState(key: string) {
+  if (!abstracts.value[key]) {
+    abstracts.value[key] = { open: false, text: null, loading: false, error: false }
   }
 
-  return abstracts.value[doi]
+  return abstracts.value[key]
 }
 
-async function toggleAbstract(doi: string) {
+async function toggleAbstract(doi: string, localAbstract = '') {
   const state = getState(doi)
   state.open = !state.open
 
   if (!state.open || state.text !== null || state.loading) return
+
+  if (localAbstract) {
+    state.text = localAbstract
+    return
+  }
 
   state.loading = true
   state.error = false
@@ -65,6 +71,34 @@ const LABELS = {
 
 function mailto(title: string) {
   return `mailto:${REQUEST_EMAIL}?subject=${encodeURIComponent(`Full Text Request: ${title}`)}`
+}
+
+function buildBibtex(publication: typeof PUBLICATIONS[number]) {
+  const entryType = publication.category === 'preprint' ? 'misc' : 'article'
+  const containerKey = publication.slug.replace(/-/g, '')
+  const containerField = publication.category === 'preprint' ? 'howpublished' : 'journal'
+  const url = publication.doiUrl || publication.publisherUrl
+
+  return [
+    `@${entryType}{${containerKey},`,
+    `  author = {${publication.authors.join(' and ')}},`,
+    `  title = {${publication.title}},`,
+    `  ${containerField} = {${publication.venue}},`,
+    `  year = {${publication.year}},`,
+    publication.doi ? `  doi = {${publication.doi}},` : '',
+    url ? `  url = {${url}},` : '',
+    '}',
+  ].filter(Boolean).join('\n')
+}
+
+async function copyBibtex(publication: typeof PUBLICATIONS[number]) {
+  if (!navigator?.clipboard) return
+
+  await navigator.clipboard.writeText(buildBibtex(publication))
+  copiedBibtexKey.value = publication.key
+  window.setTimeout(() => {
+    if (copiedBibtexKey.value === publication.key) copiedBibtexKey.value = null
+  }, 1600)
 }
 </script>
 
@@ -95,9 +129,9 @@ function mailto(title: string) {
   <ul class="pub-list">
     <li
       v-for="publication in displayed"
-      :key="publication.doi"
+      :key="publication.key"
       class="pub-item"
-      :class="{ 'pub-item--highlight': publication.highlight }"
+      :class="{ 'pub-item--featured': publication.featured }"
     >
       <div class="pub-meta-row">
         <span class="pub-badge" :class="publication.category">{{ LABELS[publication.category] }}</span>
@@ -113,18 +147,24 @@ function mailto(title: string) {
       </div>
 
       <h3 class="pub-title">
-        <a :href="publication.doiUrl" target="_blank" rel="noopener noreferrer">{{ publication.title }}</a>
+        <a :href="publication.doiUrl || publication.publisherUrl" target="_blank" rel="noopener noreferrer">{{ publication.title }}</a>
       </h3>
 
-      <p class="pub-authors">{{ publication.authors }}</p>
+      <p class="pub-authors">{{ publication.authorsLabel }}</p>
       <p class="pub-venue"><em>{{ publication.venue }}</em></p>
+      <p v-if="publication.summary" class="pub-summary">{{ publication.summary }}</p>
+
+      <div v-if="publication.topics.length" class="pub-topic-row">
+        <span v-for="topic in publication.topics" :key="topic" class="pub-topic">{{ topic }}</span>
+      </div>
 
       <div class="pub-actions">
         <button
+          v-if="publication.doi"
           class="pub-action-btn"
           :class="{ active: getState(publication.doi).open }"
           :aria-expanded="String(getState(publication.doi).open)"
-          @click="toggleAbstract(publication.doi)"
+          @click="toggleAbstract(publication.doi, publication.abstract)"
         >
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -146,9 +186,18 @@ function mailto(title: string) {
           Publisher Page
         </a>
 
-        <a :href="publication.doiUrl" target="_blank" rel="noopener noreferrer" class="pub-action-btn">
-          DOI ->
+        <a v-if="publication.doiUrl" :href="publication.doiUrl" target="_blank" rel="noopener noreferrer" class="pub-action-btn">
+          DOI
         </a>
+
+        <button class="pub-action-btn" @click="copyBibtex(publication)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          {{ copiedBibtexKey === publication.key ? 'Copied BibTeX' : 'Copy BibTeX' }}
+        </button>
 
         <a :href="mailto(publication.title)" class="pub-action-btn">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -161,7 +210,7 @@ function mailto(title: string) {
       </div>
 
       <Transition name="abstract-slide">
-        <div v-if="getState(publication.doi).open" class="pub-abstract">
+        <div v-if="publication.doi && getState(publication.doi).open" class="pub-abstract">
           <p v-if="getState(publication.doi).loading" class="pub-abstract-status">
             Fetching abstract from Crossref...
           </p>
@@ -203,7 +252,7 @@ function mailto(title: string) {
   align-items: center;
   gap: 6px;
   padding: 6px 14px;
-  border-radius: 6px;
+  border-radius: 999px;
   border: 1px solid var(--vp-c-divider);
   background: transparent;
   color: var(--vp-c-text-2);
@@ -233,12 +282,6 @@ function mailto(title: string) {
   font-size: 0.75rem;
   padding: 0 7px;
   line-height: 1.6;
-  transition: background 0.15s, color 0.15s;
-}
-
-.pub-filter-btn.active .filter-count {
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
 }
 
 .pub-sort {
@@ -251,7 +294,7 @@ function mailto(title: string) {
 
 .pub-sort select {
   padding: 5px 28px 5px 10px;
-  border-radius: 6px;
+  border-radius: 8px;
   border: 1px solid var(--vp-c-divider);
   background: var(--vp-c-bg);
   color: var(--vp-c-text-1);
@@ -277,7 +320,7 @@ function mailto(title: string) {
 }
 
 .pub-item {
-  padding: 22px 0;
+  padding: 24px 0;
   border-bottom: 1px solid var(--vp-c-divider);
 }
 
@@ -285,9 +328,9 @@ function mailto(title: string) {
   padding-top: 4px;
 }
 
-.pub-item--highlight {
+.pub-item--featured {
   border-left: 3px solid var(--accent-gold, #b98b2e);
-  padding-left: 16px;
+  padding-left: 18px;
 }
 
 .pub-meta-row {
@@ -360,17 +403,37 @@ function mailto(title: string) {
   border-bottom-color: var(--vp-c-brand-1);
 }
 
-.pub-authors {
+.pub-authors,
+.pub-summary {
   margin: 0;
   font-size: 0.88rem;
   color: var(--vp-c-text-2);
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 .pub-venue {
   margin: 2px 0 10px;
   font-size: 0.86rem;
   color: var(--vp-c-text-2);
+}
+
+.pub-summary {
+  margin-bottom: 10px;
+}
+
+.pub-topic-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.pub-topic {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--vp-c-default-soft);
+  color: var(--vp-c-text-2);
+  font-size: 0.75rem;
 }
 
 .pub-actions {
@@ -385,7 +448,7 @@ function mailto(title: string) {
   align-items: center;
   gap: 5px;
   padding: 4px 11px;
-  border-radius: 5px;
+  border-radius: 8px;
   border: 1px solid var(--vp-c-divider);
   background: transparent;
   color: var(--vp-c-text-2);
@@ -406,7 +469,7 @@ function mailto(title: string) {
 .pub-abstract {
   margin-top: 14px;
   padding: 14px 16px;
-  border-radius: 6px;
+  border-radius: 10px;
   background: var(--vp-c-default-soft);
   border-left: 3px solid var(--vp-c-brand-soft);
   font-size: 0.88rem;

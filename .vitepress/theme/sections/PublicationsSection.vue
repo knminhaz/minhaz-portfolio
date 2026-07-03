@@ -1,6 +1,15 @@
-<script setup>
+<script setup lang="ts">
 import CitationMetrics from '../components/CitationMetrics.vue'
 import PublicationList from '../components/PublicationList.vue'
+import { PUBLICATION_SPOTLIGHTS, PUBLICATION_METRICS } from '../data/publications'
+
+const scholarTimestamp = PUBLICATION_METRICS.lastSyncedAt
+  ? new Date(PUBLICATION_METRICS.lastSyncedAt).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+    })
+  : 'local dataset'
 </script>
 
 <template>
@@ -12,20 +21,33 @@ import PublicationList from '../components/PublicationList.vue'
       </div>
 
       <h2 class="section-title">Publications</h2>
-      <p style="color:var(--text-2);font-size:14px;margin-bottom:28px;line-height:1.7;max-width:600px;">
-        Open any entry to fetch an abstract from Crossref, jump to the publisher page,
-        or sort the list by year and citation count.
+      <p class="section-copy">
+        The list below is built from <code>CV_2026.tex</code>, publication overrides, and the
+        local Scholar snapshot. Open abstracts on demand, sort by date or citations, and copy a
+        BibTeX-ready reference when needed.
       </p>
+
+      <div class="pub-spotlights">
+        <article v-if="PUBLICATION_SPOTLIGHTS.latest" class="pub-spotlight-card">
+          <div class="pub-spotlight-label">Latest paper</div>
+          <h3>{{ PUBLICATION_SPOTLIGHTS.latest.title }}</h3>
+          <p>{{ PUBLICATION_SPOTLIGHTS.latest.summary }}</p>
+        </article>
+        <article v-if="PUBLICATION_SPOTLIGHTS.mostCited" class="pub-spotlight-card">
+          <div class="pub-spotlight-label">Most cited</div>
+          <h3>{{ PUBLICATION_SPOTLIGHTS.mostCited.title }}</h3>
+          <p>{{ PUBLICATION_SPOTLIGHTS.mostCited.citations }} citations | {{ PUBLICATION_SPOTLIGHTS.mostCited.venue }}</p>
+        </article>
+      </div>
 
       <CitationMetrics />
       <PublicationList />
 
-      <p style="font-size:12px;color:var(--text-3);margin-top:24px;border-top:1px solid var(--border);padding-top:16px;">
-        Citation counts from
-        <a href="https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ"
-           target="_blank" rel="noopener" style="color:var(--brand-blue);">Google Scholar</a>.
+      <p class="pub-footnote">
+        Citation source: {{ PUBLICATION_METRICS.scholarSource }} |
+        Last synced: {{ scholarTimestamp }} |
         Request full text:
-        <a href="mailto:p129271@siswa.ukm.edu.my" style="color:var(--brand-blue);">p129271@siswa.ukm.edu.my</a>
+        <a href="mailto:p129271@siswa.ukm.edu.my">p129271@siswa.ukm.edu.my</a>
       </p>
     </div>
   </section>
