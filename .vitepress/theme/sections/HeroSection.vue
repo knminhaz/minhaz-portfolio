@@ -276,9 +276,23 @@ onBeforeUnmount(() => {
             PhD Candidate | Universiti Kebangsaan Malaysia (UKM)
           </div>
 
-          <h1 class="hero-name">
-            {{ header.name.split(' ')[0] }} <em>{{ header.name.split(' ').slice(1).join(' ') }}</em>
-          </h1>
+          <div class="hero-name-row">
+            <figure class="hero-profile-frame" aria-hidden="true">
+              <div class="hero-profile-ring">
+                <img
+                  :src="profileImage"
+                  :alt="`Portrait of ${header.name}`"
+                  class="hero-profile-image"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+            </figure>
+
+            <h1 class="hero-name">
+              {{ header.name.split(' ')[0] }} <em>{{ header.name.split(' ').slice(1).join(' ') }}</em>
+            </h1>
+          </div>
 
           <p class="hero-role-wrap" aria-live="polite">
             <span class="hero-role-prefix">Research in</span>
@@ -334,20 +348,6 @@ onBeforeUnmount(() => {
               </svg>
             </a>
           </div>
-        </div>
-
-        <div class="hero-profile-column">
-          <figure class="hero-profile-frame">
-            <div class="hero-profile-ring">
-              <img
-                :src="profileImage"
-                :alt="`Portrait of ${header.name}`"
-                class="hero-profile-image"
-                loading="eager"
-                decoding="async"
-              />
-            </div>
-          </figure>
         </div>
       </div>
     </div>
