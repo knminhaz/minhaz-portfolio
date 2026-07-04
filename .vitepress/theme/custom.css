@@ -385,6 +385,8 @@ code {
   text-decoration: none;
   padding: 3px 0;
   transition: color var(--t-base);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .contact-pill:hover {
@@ -411,12 +413,16 @@ code {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .mobile-header-affil {
   font-size: 11px;
   color: var(--text-3);
   margin-top: 2px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .mobile-nav-item {
@@ -436,6 +442,12 @@ code {
   letter-spacing: 0.02em;
   cursor: pointer;
   transition: color var(--t-base), transform var(--t-base) var(--ease-out);
+}
+
+.mobile-nav-item span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .mobile-nav-item:hover {
@@ -626,6 +638,10 @@ code {
   border-radius: 20px;
   margin-bottom: 28px;
   width: fit-content;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 :root[data-theme='light'] .hero-badge {
@@ -983,7 +999,11 @@ code {
   padding: 4px 8px;
   border-radius: 999px;
   border: 1px solid transparent;
-  white-space: nowrap;
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .research-figure-pill.published {
@@ -1023,6 +1043,8 @@ code {
   line-height: 1.1;
   color: var(--text-1);
   margin-bottom: 4px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .research-figure-label {
@@ -1032,6 +1054,8 @@ code {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--text-3);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .research-figure-caption {
@@ -1125,6 +1149,11 @@ code {
   background: var(--bg-elevated);
   color: var(--text-2);
   border: 1px solid var(--border);
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .rc-tag.blue {
@@ -1178,6 +1207,7 @@ code {
   padding: 11px 12px;
   background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
   transition: border-color var(--t-base), background var(--t-base), transform var(--t-base) var(--ease-out);
+  min-width: 0;
 }
 
 .research-source-link:hover {
@@ -1192,6 +1222,8 @@ code {
   line-height: 1.55;
   color: var(--text-1);
   margin-bottom: 4px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .research-source-meta,
@@ -1200,6 +1232,8 @@ code {
   font-size: 11.5px;
   line-height: 1.65;
   color: var(--text-3);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .equation-block {
@@ -1465,6 +1499,11 @@ code {
   background: var(--bg-elevated);
   color: var(--text-2);
   border: 1px solid var(--border);
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .cv-card-entry {
@@ -1478,6 +1517,8 @@ code {
   font-weight: 600;
   color: var(--text-1);
   line-height: 1.4;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .cv-card-meta,
@@ -1487,6 +1528,8 @@ code {
   font-size: 11.5px;
   color: var(--text-2);
   line-height: 1.6;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .cv-ref-item {
@@ -1502,6 +1545,8 @@ code {
   font-size: 11px;
   color: var(--brand-blue);
   text-decoration: none;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .cv-ref-email:hover {

@@ -377,6 +377,11 @@ async function copyBibtex(publication: typeof PUBLICATIONS[number]) {
   border: 1px solid var(--vp-c-divider);
   background: var(--vp-c-default-soft);
   color: var(--vp-c-text-2);
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .pub-badge.journal {
@@ -403,7 +408,11 @@ async function copyBibtex(publication: typeof PUBLICATIONS[number]) {
   gap: 4px;
   font-size: 0.8rem;
   color: var(--vp-c-text-2);
-  white-space: nowrap;
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .pub-title {
@@ -420,6 +429,8 @@ async function copyBibtex(publication: typeof PUBLICATIONS[number]) {
   text-decoration: none;
   border-bottom: 1px solid transparent;
   transition: color 0.15s, border-color 0.15s;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .pub-title a:hover {
@@ -458,6 +469,11 @@ async function copyBibtex(publication: typeof PUBLICATIONS[number]) {
   background: var(--vp-c-default-soft);
   color: var(--vp-c-text-2);
   font-size: 0.75rem;
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .pub-actions {
@@ -481,6 +497,11 @@ async function copyBibtex(publication: typeof PUBLICATIONS[number]) {
   cursor: pointer;
   text-decoration: none;
   transition: border-color 0.15s, color 0.15s, background 0.15s;
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .pub-action-btn:hover,
@@ -513,6 +534,8 @@ async function copyBibtex(publication: typeof PUBLICATIONS[number]) {
 
 .pub-abstract-text {
   margin: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .abstract-slide-enter-active,
