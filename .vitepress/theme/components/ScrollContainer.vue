@@ -11,6 +11,10 @@ const emit = defineEmits<{
   (event: 'section-change', section: SectionId): void
 }>()
 
+const props = defineProps<{
+  isMobile: boolean
+}>()
+
 const { activeSection: observed } = useActiveSection([...SECTION_IDS])
 let initialized = false
 
@@ -20,6 +24,7 @@ watch(observed, (sectionId) => {
 })
 
 function onKeyDown(event: KeyboardEvent) {
+  if (props.isMobile) return
   if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
 
   const target = event.target as HTMLElement | null
