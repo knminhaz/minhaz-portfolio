@@ -43,7 +43,7 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
   },
   'publications.md': {
     title: `Publications | ${profile.name}`,
-    description: `${publications.summary.total} peer-reviewed publications by ${profile.name}, with DOIs, abstracts and BibTeX.`,
+    description: `${publications.summary.journalCount} journal articles${publications.summary.preprintCount ? ` and ${publications.summary.preprintCount} preprints` : ''} by ${profile.name}, with DOIs, abstracts and BibTeX.`,
   },
   'cv.md': {
     title: `Curriculum Vitae | ${profile.name}`,

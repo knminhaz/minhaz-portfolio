@@ -5,13 +5,10 @@
   "lastAttemptedAt": "2026-12-25T04:27:45Z",
   "lastSyncedAt": "2026-12-25T04:27:45Z",
   "totalScholarPapers": 13,
-  "matchedScholarPapers": 11,
-  "unmatchedScholarTitles": [
-    "Integrated Virus Detection and Optical Trapping with a Plasmonic Bowtie Nanoantenna: Performance in Scattering Biological Media",
-    "Unlocking High-Efficiency in Low-Mobility Materials: A Bio-Inspired Photovoltaic Nano-architecture for Integrated Light Funneling and Convergent Charge Collection"
-  ],
+  "matchedScholarPapers": 13,
+  "unmatchedScholarTitles": [],
   "unmatchedCvPublications": [],
-  "coverageRatio": 0.8461538461538461,
+  "coverageRatio": 1,
   "profileUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ",
   "authorName": "Minhaz Mahmood",
   "warnings": [],

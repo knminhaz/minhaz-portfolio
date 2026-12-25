@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import { CITATION_STYLES, canCite, formatCitation, parseAuthorName } from '../lib/academic-data/citation.mjs'
 import { buildSearchIndex, foldText, searchIndex } from '../lib/academic-data/search.mjs'
 import { OPTIONAL_SECTIONS, dateSortKey, loadOptionalSections, normalizeOptionalSection, validateOptionalSection } from '../lib/academic-data/sections.mjs'
+import { authorPosition, authorshipSummary, buildImpactLookup, buildRankingLookup, citationGrowth, validateRankings } from '../lib/academic-data/metrics.mjs'
+import { crossrefToOverride } from '../lib/academic-data/crossref.mjs'
 import { buildResearch, normalizeYearlyCitations, validateResearch } from '../lib/academic-data/build-site-data.mjs'
 
 const paper = {
@@ -137,4 +139,51 @@ test('deploy status: GitHub remotes parse and workflow runs collapse to one stat
   assert.equal(summarizeRuns([{ name: 'Deploy', status: 'completed', conclusion: 'success' }, { name: 'CI', status: 'completed', conclusion: 'skipped' }]).state, 'success')
   const failed = summarizeRuns([{ name: 'Deploy', status: 'completed', conclusion: 'failure' }])
   assert.deepEqual([failed.state, failed.lines], ['failure', ['Deploy: failure']])
+})
+
+test('metrics: author position needs a complete list; first-author citations and share are derived', () => {
+  const isSelf = (author) => author === 'Me'
+  assert.equal(authorPosition(['Me', 'et al.'], isSelf), 'first')
+  assert.equal(authorPosition(['A', 'Me', 'et al.'], isSelf), 'unknown')
+  assert.equal(authorPosition(['A', 'Me', 'B'], isSelf), 'middle')
+  assert.equal(authorPosition(['A', 'Me'], isSelf), 'last')
+  assert.equal(authorPosition(['A'], isSelf), 'unknown')
+  const items = [
+    { authorPosition: 'first', authorRole: 'first', citations: 6 },
+    { authorPosition: 'first', authorRole: 'first', citations: null },
+    { authorPosition: 'middle', authorRole: 'co', citations: 4 },
+  ]
+  assert.deepEqual(authorshipSummary(items, 10), { positions: { first: 2, middle: 1, last: 0, unknown: 0 }, firstAuthorCitations: 6, firstAuthorCitationShare: 60 })
+  assert.equal(authorshipSummary(items, null).firstAuthorCitationShare, null)
+})
+
+test('metrics: a running year is compared only when already ahead, else the last complete years', () => {
+  const series = [{ year: 2024, citations: 5 }, { year: 2025, citations: 43 }, { year: 2026, citations: 78 }]
+  assert.deepEqual(citationGrowth(series, '2026-12-25T00:00:00Z'), { year: 2026, citations: 78, previous: 43, percent: 81, partial: true })
+  assert.equal(citationGrowth([...series, { year: 2027, citations: 3 }], '2027-01-10T00:00:00Z').partial, false)
+  assert.equal(citationGrowth([], '2026-12-25T00:00:00Z'), null)
+  assert.equal(citationGrowth(series, null), null)
+})
+
+test('metrics: journal quartiles stay hidden until approved and are validated', () => {
+  const raw = { source: 'SCImago', year: 2024, journals: [{ venue: 'Solar Energy', quartile: 'Q1' }, { venue: 'Interactions', quartile: '' }] }
+  assert.equal(buildRankingLookup({ ...raw, approved: false }).size, 0)
+  assert.equal(buildRankingLookup({ ...raw, approved: 'true' }).size, 0)
+  assert.equal(buildRankingLookup({ ...raw, approved: true }).size, 1)
+  assert.equal(validateRankings({ ...raw, approved: true }, ['Solar Energy', 'Interactions']).errors.length, 0)
+  assert.ok(validateRankings({ approved: true, journals: [{ venue: 'X', quartile: 'Q9' }] }).errors.length >= 2)
+})
+
+test('metrics: JCR impact factors use the latest year and have their own approval switch', () => {
+  const jcr = { source: 'JCR', journals: [{ venue: 'Solar Energy', quartile: 'Q2', impactFactor: { 2025: 7.9, 2024: 6.6 } }] }
+  assert.equal(buildImpactLookup({ approved: true, journals: [], jcr }).size, 0)
+  const [impact] = buildImpactLookup({ journals: [], jcr: { ...jcr, approved: true } }).values()
+  assert.deepEqual(impact, { year: 2025, value: 7.9, quartile: 'Q2', source: 'JCR' })
+  assert.ok(validateRankings({ journals: [], jcr: { journals: [{ venue: 'X', impactFactor: { 2025: '4,6' } }] } }).errors.some((error) => error.includes('impactFactor')))
+})
+
+test('preprints: Authorea venue is recognised and APA marks them as preprints', () => {
+  const entry = crossrefToOverride({ title: ['T'], DOI: '10.22541/au.1', type: 'posted-content', publisher: 'Wiley', issued: { 'date-parts': [[2026]] }, author: [{ given: 'A', family: 'B' }] })
+  assert.deepEqual([entry.venue, entry.category], ['Authorea', 'preprint'])
+  assert.match(formatCitation(entry, 'apa'), /T \[Preprint\]\. Authorea\./)
 })

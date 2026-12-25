@@ -21,6 +21,9 @@ export interface PublicationRecord {
   sourceTitle: string
   abstract: string
   authorRole: 'first' | 'co' | 'unknown'
+  authorPosition: 'first' | 'middle' | 'last' | 'unknown'
+  ranking: { quartile: string; source: string; year: number } | null
+  impact: { year: number; value: number; quartile: string; source: string } | null
   selfAuthors: string[]
 }
 

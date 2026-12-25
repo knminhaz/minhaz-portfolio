@@ -8,6 +8,7 @@ export interface ResearchPublicationEvidence {
   year: number
   citations: number | null
   authorRole: 'first' | 'co' | 'unknown'
+  category: 'journal' | 'preprint'
   href: string
 }
 

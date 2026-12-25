@@ -96,9 +96,9 @@ function labelize(value: string) {
       <h3 class="cv-heading">Publications</h3>
       <div class="cv-entries">
         <div class="cv-entry">
-          <p class="cv-date">{{ PUBLICATION_METRICS.total }} articles</p>
+          <p class="cv-date">{{ PUBLICATION_METRICS.total }} papers</p>
           <p>
-            {{ PUBLICATION_METRICS.firstAuthorCount }} as first author. The complete, searchable list is in the
+            {{ PUBLICATION_METRICS.journalCount }} journal articles<template v-if="PUBLICATION_METRICS.preprintCount"> and {{ PUBLICATION_METRICS.preprintCount }} preprints</template>, {{ PUBLICATION_METRICS.firstAuthorCount }} as first author. The complete, searchable list is in the
             <a :href="pathForSection('publications')" @click.prevent="scrollToSection('publications')">Publications</a> section.
           </p>
         </div>

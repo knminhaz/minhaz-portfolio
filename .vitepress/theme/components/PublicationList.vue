@@ -203,6 +203,8 @@ function citationLabel(count: number | null) {
           <em>{{ publication.venue }}</em>, {{ publication.year }}.
           <span v-if="publication.authorRole === 'first'" class="tag">First author</span>
           <span v-if="publication.category === 'preprint'" class="tag">Preprint</span>
+          <span v-if="publication.ranking" class="tag" :title="`${publication.ranking.source} ${publication.ranking.year}, best category quartile`">SJR {{ publication.ranking.quartile }}<span class="visually-hidden"> journal, {{ publication.ranking.source }} {{ publication.ranking.year }}</span></span>
+          <span v-if="publication.impact" class="tag" :title="`Journal Impact Factor, ${publication.impact.source}`">IF {{ publication.impact.value.toFixed(1) }} · JCR {{ publication.impact.year }}{{ publication.impact.quartile ? ` ${publication.impact.quartile}` : '' }}</span>
           <span v-if="citationLabel(publication.citations)" class="muted">
             <a v-if="publication.scholarUrl" :href="publication.scholarUrl" target="_blank" rel="noopener" class="quiet-link">{{ citationLabel(publication.citations) }}</a>
             <template v-else>{{ citationLabel(publication.citations) }}</template>

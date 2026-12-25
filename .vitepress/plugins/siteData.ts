@@ -69,6 +69,7 @@ export function siteData(): Plugin {
         paths.profilePath,
         paths.newsPath,
         paths.researchPath,
+        path.join(rootDir, 'data', 'journal-rankings.json'),
         ...Object.values(OPTIONAL_SECTIONS).map((spec: any) => path.join(rootDir, 'data', spec.file)),
       ].filter((filePath) => fs.existsSync(filePath))
       server.watcher.add(watchedFiles)

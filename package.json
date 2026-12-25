@@ -16,6 +16,7 @@
     "deploy:status": "node scripts/deploy-status.mjs",
     "deploy:wait": "node scripts/deploy-status.mjs --wait",
     "pub:add": "node scripts/add-publication.mjs",
+    "pub:authors": "node scripts/sync-authors.mjs",
     "og-image": "python scripts/make_og_image.py",
     "data:build": "node scripts/build-site-data.mjs",
     "data:build:fast": "node scripts/build-site-data.mjs --pdf=skip",

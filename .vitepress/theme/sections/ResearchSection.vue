@@ -104,7 +104,7 @@ onBeforeUnmount(() => window.removeEventListener(SHOW_RESEARCH_EVENT, showProjec
                   <li v-for="paper in project.publications" :key="paper.slug">
                     <a :href="paper.href" target="_blank" rel="noopener noreferrer" v-html="formatChem(paper.title)" />
                     <span class="muted">
-                      <em>{{ paper.venue }}</em>, {{ paper.year }}<template v-if="paper.authorRole === 'first'"> · first author</template>
+                      <em>{{ paper.venue }}</em>, {{ paper.year }}<template v-if="paper.authorRole === 'first'"> · first author</template><template v-if="paper.category === 'preprint'"> · preprint</template>
                     </span>
                   </li>
                 </ul>
@@ -118,7 +118,7 @@ onBeforeUnmount(() => window.removeEventListener(SHOW_RESEARCH_EVENT, showProjec
     <div v-if="ongoing.length" v-reveal class="research-ongoing">
       <div class="block-head">
         <h3 class="minor-heading">Ongoing work</h3>
-        <p class="muted small">Directions under active development; no publication is linked yet.</p>
+        <p class="muted small">Directions under active development, with preprints where available.</p>
       </div>
       <ul class="ongoing-grid">
         <li v-for="project in ongoing" :id="`research-${project.id}`" :key="project.id" class="card ongoing-card" tabindex="-1">
@@ -130,6 +130,14 @@ onBeforeUnmount(() => window.removeEventListener(SHOW_RESEARCH_EVENT, showProjec
             <p class="status-badge"><span aria-hidden="true" />In progress</p>
             <h4 class="card-title" data-focus-target tabindex="-1" v-html="formatChem(project.title)" />
             <p class="card-text" v-html="formatChem(`${project.question} ${project.approach}`)" />
+            <div v-if="project.publications.length" class="research-papers">
+              <ul>
+                <li v-for="paper in project.publications" :key="paper.slug">
+                  <a :href="paper.href" target="_blank" rel="noopener noreferrer" v-html="formatChem(paper.title)" />
+                  <span class="muted"><em>{{ paper.venue }}</em>, {{ paper.year }}<template v-if="paper.authorRole === 'first'"> · first author</template><template v-if="paper.category === 'preprint'"> · preprint</template></span>
+                </li>
+              </ul>
+            </div>
           </div>
         </li>
       </ul>

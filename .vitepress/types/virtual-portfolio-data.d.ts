@@ -61,6 +61,10 @@ declare module 'virtual:publications-data' {
     hIndex: number
     i10Index: number
     citationsPerYear: { year: number; citations: number }[]
+    citationGrowth: { year: number; citations: number; previous: number; percent: number; partial: boolean } | null
+    positions: { first: number; middle: number; last: number; unknown: number }
+    firstAuthorCitations: number
+    firstAuthorCitationShare: number | null
     lastSyncedAt: string | null
     syncStatus: string
     scholarSource: string

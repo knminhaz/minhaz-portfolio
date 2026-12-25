@@ -1,7 +1,60 @@
 [
   {
+    "title": "Integrated Virus Detection and Optical Trapping with a Plasmonic Bowtie Nanoantenna: Performance in Scattering Biological Media",
+    "authors": [
+      "Noor K.",
+      "Islam M.T.",
+      "Alawad M.A.",
+      "Minhaz Mahmood",
+      "Kirawanich P.",
+      "Alkhrijah Y.",
+      "Misran N."
+    ],
+    "venue": "Research Square",
+    "year": 2025,
+    "doi": "10.21203/rs.3.rs-6874110/v1",
+    "publisherUrl": "https://www.researchsquare.com/article/rs-6874110/v1",
+    "category": "preprint",
+    "topics": [
+      "Bowtie nanoantenna",
+      "Plasmonic sensing",
+      "FDTD"
+    ],
+    "summary": "FDTD study of a gold bowtie nanoantenna for virus sensing and optical trapping in media that scatter light, such as blood."
+  },
+  {
+    "title": "Unlocking High-Efficiency in Low-Mobility Materials: A Bio-Inspired Photovoltaic Nano-architecture for Integrated Light Funneling and Convergent Charge Collection",
+    "authors": [
+      "Minhaz Mahmood",
+      "Islam M.T.",
+      "Alam M.N.E.",
+      "Alharthi A.",
+      "Chelvanathan P.",
+      "Alenezi A.M."
+    ],
+    "venue": "Authorea",
+    "year": 2026,
+    "doi": "10.22541/au.176851761.15539204/v1",
+    "publisherUrl": "https://www.authorea.com/doi/full/10.22541/au.176851761.15539204/v1",
+    "category": "preprint",
+    "topics": [
+      "Bio-inspired photonics",
+      "Photon management",
+      "Device simulation"
+    ],
+    "summary": "Models a brittlestar-inspired cell that pairs a light-concentrating microlens with an embedded nanoscale contact to shorten carrier collection in low-mobility absorbers."
+  },
+  {
     "title": "Dielectric shells as resonant mode tuners: unlocking superior visible-spectrum photon capture in plasmonic perovskite solar cells",
-    "authors": ["Minhaz Mahmood", "et al."],
+    "authors": [
+      "Minhaz Mahmood",
+      "Islam M.T.",
+      "Alawad M.A.",
+      "Chelvanathan P.",
+      "Alenezi A.M.",
+      "Ouda M.",
+      "Islam M.S."
+    ],
     "venue": "Journal of Materials Chemistry A",
     "year": 2026,
     "doi": "10.1039/D5TA08034G",
@@ -9,48 +62,107 @@
     "citations": 0,
     "category": "journal",
     "featured": true,
-    "topics": ["Plasmonics", "Photon management", "Perovskite solar cells"],
+    "topics": [
+      "Plasmonics",
+      "Photon management",
+      "Perovskite solar cells"
+    ],
     "summary": "Introduces dielectric-shell resonant tuning to improve visible-spectrum photon capture in plasmonic perovskite solar-cell architectures."
   },
   {
     "title": "Optimizing amorphous BaTiO3 as an electron transport layer: A study of competing optical and electronic properties under low-power sputtering",
-    "authors": ["Minhaz Mahmood", "Islam M.T.", "Alawad D.M.A.", "Alenezi A.M.", "Alkhrijah Y.", "Alam M.N.E.", "et al."],
+    "authors": [
+      "Minhaz Mahmood",
+      "Islam M.T.",
+      "Alawad M.A.",
+      "Alenezi A.M.",
+      "Alkhrijah Y.",
+      "Alam M.N.E.",
+      "Baharuddin M.H.B.",
+      "Soliman M.S."
+    ],
     "venue": "Solar Energy",
     "year": 2026,
     "doi": "10.1016/j.solener.2025.114148",
     "publisherUrl": "https://www.sciencedirect.com/science/article/abs/pii/S0038092X25009119",
     "citations": 0,
     "category": "journal",
-    "topics": ["BaTiO3", "Electron transport layer", "Sputtering"],
+    "topics": [
+      "BaTiO3",
+      "Electron transport layer",
+      "Sputtering"
+    ],
     "summary": "Balances optical and electronic tradeoffs in amorphous BaTiO3 transport layers fabricated under low-power sputtering conditions."
   },
   {
     "title": "Superiority of Strontium-Doped Barium Titanate as an Electron Transport for Perovskite Solar Cells for Enhanced Efficiency and Thermal Stability",
-    "authors": ["Minhaz Mahmood", "Islam M.T.", "Islam M.S.", "Sultan S.M.", "Noor K.", "Islam M.A.", "Sopian K.", "et al."],
+    "authors": [
+      "Minhaz Mahmood",
+      "Islam M.T.",
+      "Islam M.S.",
+      "Sultan S.M.",
+      "Noor K.",
+      "Islam M.A.",
+      "Sopian K.",
+      "Alghafis A.",
+      "Ibrahim M.A.",
+      "Sobayel K."
+    ],
     "venue": "Transactions of Tianjin University",
     "year": 2025,
     "doi": "10.1007/s12209-024-00423-z",
     "publisherUrl": "https://link.springer.com/article/10.1007/s12209-024-00423-z",
     "citations": 4,
     "category": "journal",
-    "topics": ["Perovskite solar cells", "BST", "Thermal stability"],
+    "topics": [
+      "Perovskite solar cells",
+      "BST",
+      "Thermal stability"
+    ],
     "summary": "Shows the photovoltaic and thermal-stability advantages of Sr-doped barium titanate as an electron transport layer."
   },
   {
     "title": "Flow reactor-assisted hot injection method for the synthesis of high-quality cesium bismuth iodide ink",
-    "authors": ["Shaikh G.U.A.", "Azmi F.F.A.", "Sadek M.S.", "Zulhafizhazuan W.", "Mosabbir A.S.M.", "Minhaz Mahmood", "et al."],
-    "venue": "Hyperfine Interactions",
+    "authors": [
+      "Shaikh G.U.A.",
+      "Azmi F.A.",
+      "Sadek M.S.",
+      "Zulhafizhazuan W.",
+      "Mosabbir A.S.M.",
+      "Minhaz Mahmood",
+      "Chelvanathan P.",
+      "Ibrahim M.A.",
+      "Sobayel K.",
+      "Khan M.",
+      "Rafiq S.B."
+    ],
+    "venue": "Interactions",
     "year": 2025,
     "doi": "10.1007/s10751-025-02248-1",
     "publisherUrl": "https://link.springer.com/article/10.1007/s10751-025-02248-1",
     "citations": 3,
     "category": "journal",
-    "topics": ["Ink synthesis", "Flow reactor", "Cesium bismuth iodide"],
+    "topics": [
+      "Ink synthesis",
+      "Flow reactor",
+      "Cesium bismuth iodide"
+    ],
     "summary": "Details a flow-reactor-assisted hot-injection route for producing higher-quality cesium bismuth iodide precursor ink."
   },
   {
     "title": "Advancing perovskite solar cells: Unveiling the superior efficiency of copper-doped Strontium Titanate as a novel ETL",
-    "authors": ["Minhaz Mahmood", "Islam M.T.", "Sadek M.S.", "Noor K.", "Baharuddin M.H.B.", "Ibrahim M.", "et al."],
+    "authors": [
+      "Minhaz Mahmood",
+      "Islam M.T.",
+      "Sadek M.S.",
+      "Noor K.",
+      "Baharuddin M.H.B.",
+      "Ibrahim M.",
+      "Sheikh G.U.A.",
+      "Ibrahim M.A.",
+      "Soliman M.S.",
+      "Sobayel K."
+    ],
     "venue": "Solar Energy",
     "year": 2024,
     "doi": "10.1016/j.solener.2024.112806",
@@ -58,24 +170,53 @@
     "citations": 33,
     "category": "journal",
     "featured": true,
-    "topics": ["Cu-doped SrTiO3", "Electron transport layer", "Perovskite solar cells"],
+    "topics": [
+      "Cu-doped SrTiO3",
+      "Electron transport layer",
+      "Perovskite solar cells"
+    ],
     "summary": "Demonstrates the efficiency gains unlocked by copper-doped strontium titanate as a novel electron transport layer."
   },
   {
     "title": "Metal-Doped perovskite oxide Ba1-xSrxTiO3 as electron transport layer for enhanced photovoltaic performance: An FDTD study",
-    "authors": ["Minhaz Mahmood", "Sobayel K.", "Noor K.", "Sapeli M.M.I.", "Hossain M.M.", "Alam M.N.E.", "et al."],
+    "authors": [
+      "Minhaz Mahmood",
+      "Sobayel K.",
+      "Noor K.",
+      "Sapeli M.M.I.",
+      "Hossain M.M.",
+      "Alam M.N.E.",
+      "Ibrahim M.A.",
+      "Soliman M.S.",
+      "Islam M.T."
+    ],
     "venue": "Solar Energy",
     "year": 2024,
     "doi": "10.1016/j.solener.2024.112987",
     "publisherUrl": "https://www.sciencedirect.com/science/article/abs/pii/S0038092X24006820",
     "citations": 8,
     "category": "journal",
-    "topics": ["BST", "FDTD", "Perovskite oxide"],
+    "topics": [
+      "BST",
+      "FDTD",
+      "Perovskite oxide"
+    ],
     "summary": "Uses FDTD simulation to characterize Ba1-xSrxTiO3 as an electron transport layer for improved photovoltaic response."
   },
   {
     "title": "Optimizing lead-free Cs2AgBiBr6 double perovskite solar cells: insights from SCAPS and FDTD simulations",
-    "authors": ["Mosabbir A.S.M.", "Sadek M.S.", "Minhaz Mahmood", "Hosain M.M.", "Sepeai S.", "et al."],
+    "authors": [
+      "Mosabbir A.S.M.",
+      "Sadek M.S.",
+      "Minhaz Mahmood",
+      "Hosain M.M.",
+      "Sepeai S.",
+      "Chelvanathan P.",
+      "Sultan S.M.",
+      "Sopian K.",
+      "Ibrahim M.A.",
+      "Sobayel K."
+    ],
     "venue": "Sustainable Energy & Fuels",
     "year": 2024,
     "doi": "10.1039/D4SE00958D",
@@ -83,49 +224,106 @@
     "citations": 17,
     "category": "journal",
     "featured": true,
-    "topics": ["Lead-free perovskites", "SCAPS-1D", "FDTD"],
+    "topics": [
+      "Lead-free perovskites",
+      "SCAPS-1D",
+      "FDTD"
+    ],
     "summary": "Combines SCAPS and FDTD to map optical and electronic behavior in lead-free Cs2AgBiBr6 double-perovskite solar cells."
   },
   {
     "title": "Exploration of ZnO:SiC composite material for photovoltaic applications",
-    "authors": ["Mosabbir A.S.M.", "Sadek M.S.", "Minhaz Mahmood", "Sultan S.M.", "Alshammari F.", "et al."],
-    "venue": "Hyperfine Interactions",
+    "authors": [
+      "Mosabbir A.S.M.",
+      "Sadek M.S.",
+      "Minhaz Mahmood",
+      "Sultan S.M.",
+      "Alshammari F.",
+      "Alobaid M.",
+      "Alghafis A.A.",
+      "Ibrahim M.A.",
+      "Sobayel K."
+    ],
+    "venue": "Interactions",
     "year": 2024,
     "doi": "10.1007/s10751-024-02223-2",
     "publisherUrl": "https://link.springer.com/article/10.1007/s10751-024-02223-2",
     "citations": 1,
     "category": "journal",
-    "topics": ["ZnO", "SiC", "Photovoltaic materials"],
+    "topics": [
+      "ZnO",
+      "SiC",
+      "Photovoltaic materials"
+    ],
     "summary": "Studies ZnO:SiC composite behavior for photovoltaic applications and supporting material-platform exploration."
   },
   {
     "title": "Computational design rules for grayscale LWIR signature control in a voltage-programmable VO2 metasurface",
-    "authors": ["Minhaz Mahmood", "et al."],
+    "authors": [
+      "Minhaz Mahmood",
+      "Alam M.N.E.",
+      "Chelvanathan P.",
+      "Alawad M.A.",
+      "Alenezi A.M.",
+      "Islam M.S.",
+      "Soliman M.S.",
+      "Islam M.T."
+    ],
     "venue": "Materials & Design",
     "year": 2026,
     "doi": "10.1016/j.matdes.2026.117471",
     "publisherUrl": "https://www.sciencedirect.com/science/article/pii/S0264127526020472",
     "category": "journal",
-    "topics": ["VO2 metasurfaces", "Infrared photonics", "Computational design"]
+    "topics": [
+      "VO2 metasurfaces",
+      "Infrared photonics",
+      "Computational design"
+    ]
   },
   {
     "title": "Anapole mediated superchiral field enhancement in a graphene hybridized asymmetric split-ring resonator metasurface: Design and terahertz thin-film characterization limits",
-    "authors": ["K. Noor", "Minhaz Mahmood", "et al."],
+    "authors": [
+      "Noor K.",
+      "Alam M.N.E.",
+      "Larguech S.",
+      "Alenezi A.M.",
+      "Alawad M.A.",
+      "Minhaz Mahmood",
+      "Misran N.B.",
+      "Bais B.B.",
+      "Islam M.T."
+    ],
     "venue": "Materials Today Communications",
     "year": 2026,
     "doi": "10.1016/j.mtcomm.2026.116342",
     "publisherUrl": "https://www.sciencedirect.com/science/article/pii/S2352492826017319",
     "category": "journal",
-    "topics": ["Terahertz metasurfaces", "Superchiral fields", "Graphene"]
+    "topics": [
+      "Terahertz metasurfaces",
+      "Superchiral fields",
+      "Graphene"
+    ]
   },
   {
     "title": "Dual-function gold bowtie nanoantenna for NIR photothermal conversion and label-free plasmonic detection: A coupled FDTD-FEM design study",
-    "authors": ["K. Noor", "Minhaz Mahmood", "et al."],
+    "authors": [
+      "Noor K.",
+      "Islam M.T.",
+      "Kirawanich P.",
+      "Minhaz Mahmood",
+      "Alenezi A.M.",
+      "Misran N.B.",
+      "Islam M.S."
+    ],
     "venue": "Materials Today Communications",
     "year": 2026,
     "doi": "10.1016/j.mtcomm.2026.115815",
     "publisherUrl": "https://www.sciencedirect.com/science/article/pii/S2352492826012043",
     "category": "journal",
-    "topics": ["Bowtie nanoantenna", "Photothermal conversion", "Plasmonic sensing"]
+    "topics": [
+      "Bowtie nanoantenna",
+      "Photothermal conversion",
+      "Plasmonic sensing"
+    ]
   }
 ]

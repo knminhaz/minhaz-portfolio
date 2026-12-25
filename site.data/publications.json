@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-25T04:27:45.769Z",
+  "generatedAt": "2026-12-25T06:06:00.230Z",
   "source": {
     "cv": "assets/CV_2026.tex",
     "scholar": "google_scholar_browser_session",
     "overrides": "data/publication-overrides.json"
   },
   "summary": {
-    "total": 11,
-    "firstAuthorCount": 6,
+    "total": 13,
+    "firstAuthorCount": 7,
     "journalCount": 11,
-    "preprintCount": 0,
+    "preprintCount": 2,
     "totalCitations": 127,
     "hIndex": 5,
     "i10Index": 4,
@@ -27,13 +27,28 @@
         "citations": 78
       }
     ],
+    "citationGrowth": {
+      "year": 2026,
+      "citations": 78,
+      "previous": 43,
+      "percent": 81,
+      "partial": true
+    },
+    "positions": {
+      "first": 7,
+      "middle": 6,
+      "last": 0,
+      "unknown": 0
+    },
+    "firstAuthorCitations": 88,
+    "firstAuthorCitationShare": 69,
     "lastSyncedAt": "2026-12-25T04:27:45Z",
     "syncStatus": "fresh",
     "scholarSource": "google_scholar_browser_session",
     "scholarProfileUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ",
-    "matchedScholarPapers": 11,
+    "matchedScholarPapers": 13,
     "totalScholarPapers": 13,
-    "scholarCoverageRatio": 0.8461538461538461
+    "scholarCoverageRatio": 1
   },
   "scholarDiagnostics": {
     "source": "google_scholar_browser_session",
@@ -42,13 +57,10 @@
     "lastAttemptedAt": "2026-12-25T04:27:45Z",
     "lastSyncedAt": "2026-12-25T04:27:45Z",
     "totalScholarPapers": 13,
-    "matchedScholarPapers": 11,
-    "unmatchedScholarTitles": [
-      "Integrated Virus Detection and Optical Trapping with a Plasmonic Bowtie Nanoantenna: Performance in Scattering Biological Media",
-      "Unlocking High-Efficiency in Low-Mobility Materials: A Bio-Inspired Photovoltaic Nano-architecture for Integrated Light Funneling and Convergent Charge Collection"
-    ],
+    "matchedScholarPapers": 13,
+    "unmatchedScholarTitles": [],
     "unmatchedCvPublications": [],
-    "coverageRatio": 0.8461538461538461,
+    "coverageRatio": 1,
     "profileUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ",
     "authorName": "Minhaz Mahmood",
     "warnings": [],
@@ -67,13 +79,28 @@
         "Noor K.",
         "Baharuddin M.H.B.",
         "Ibrahim M.",
-        "et al."
+        "Sheikh G.U.A.",
+        "Ibrahim M.A.",
+        "Soliman M.S.",
+        "Sobayel K."
       ],
-      "authorsLabel": "Minhaz Mahmood, Islam M.T., Sadek M.S., Noor K., Baharuddin M.H.B., Ibrahim M., et al.",
+      "authorsLabel": "Minhaz Mahmood, Islam M.T., Sadek M.S., Noor K., Baharuddin M.H.B., Ibrahim M., Sheikh G.U.A., Ibrahim M.A., Soliman M.S., Sobayel K.",
       "selfAuthors": [
         "Minhaz Mahmood"
       ],
       "authorRole": "first",
+      "authorPosition": "first",
+      "ranking": {
+        "quartile": "Q1",
+        "source": "SCImago Journal Rank",
+        "year": 2024
+      },
+      "impact": {
+        "year": 2025,
+        "value": 7.9,
+        "quartile": "Q2",
+        "source": "Journal Citation Reports (Clarivate)"
+      },
       "venue": "Solar Energy",
       "year": 2024,
       "category": "journal",
@@ -108,13 +135,25 @@
         "Minhaz Mahmood",
         "Hosain M.M.",
         "Sepeai S.",
-        "et al."
+        "Chelvanathan P.",
+        "Sultan S.M.",
+        "Sopian K.",
+        "Ibrahim M.A.",
+        "Sobayel K."
       ],
-      "authorsLabel": "Mosabbir A.S.M., Sadek M.S., Minhaz Mahmood, Hosain M.M., Sepeai S., et al.",
+      "authorsLabel": "Mosabbir A.S.M., Sadek M.S., Minhaz Mahmood, Hosain M.M., Sepeai S., Chelvanathan P., Sultan S.M., Sopian K., Ibrahim M.A., Sobayel K.",
       "selfAuthors": [
         "Minhaz Mahmood"
       ],
       "authorRole": "co",
+      "authorPosition": "middle",
+      "ranking": null,
+      "impact": {
+        "year": 2025,
+        "value": 4.6,
+        "quartile": "Q2",
+        "source": "Journal Citation Reports (Clarivate)"
+      },
       "venue": "Sustainable Energy & Fuels",
       "year": 2024,
       "category": "journal",
@@ -145,13 +184,30 @@
       "shortTitle": "Dielectric shells as resonant mode tuners",
       "authors": [
         "Minhaz Mahmood",
-        "et al."
+        "Islam M.T.",
+        "Alawad M.A.",
+        "Chelvanathan P.",
+        "Alenezi A.M.",
+        "Ouda M.",
+        "Islam M.S."
       ],
-      "authorsLabel": "Minhaz Mahmood, et al.",
+      "authorsLabel": "Minhaz Mahmood, Islam M.T., Alawad M.A., Chelvanathan P., Alenezi A.M., Ouda M., Islam M.S.",
       "selfAuthors": [
         "Minhaz Mahmood"
       ],
       "authorRole": "first",
+      "authorPosition": "first",
+      "ranking": {
+        "quartile": "Q1",
+        "source": "SCImago Journal Rank",
+        "year": 2024
+      },
+      "impact": {
+        "year": 2025,
+        "value": 9.2,
+        "quartile": "Q1",
+        "source": "Journal Citation Reports (Clarivate)"
+      },
       "venue": "Journal of Materials Chemistry A",
       "year": 2026,
       "category": "journal",
@@ -178,11 +234,13 @@
   ],
   "topics": [
     "BaTiO3",
+    "Bio-inspired photonics",
     "Bowtie nanoantenna",
     "BST",
     "Cesium bismuth iodide",
     "Computational design",
     "Cu-doped SrTiO3",
+    "Device simulation",
     "Electron transport layer",
     "FDTD",
     "Flow reactor",
@@ -219,17 +277,30 @@
     "authors": [
       "Minhaz Mahmood",
       "Islam M.T.",
-      "Alawad D.M.A.",
+      "Alawad M.A.",
       "Alenezi A.M.",
       "Alkhrijah Y.",
       "Alam M.N.E.",
-      "et al."
+      "Baharuddin M.H.B.",
+      "Soliman M.S."
     ],
-    "authorsLabel": "Minhaz Mahmood, Islam M.T., Alawad D.M.A., Alenezi A.M., Alkhrijah Y., Alam M.N.E., et al.",
+    "authorsLabel": "Minhaz Mahmood, Islam M.T., Alawad M.A., Alenezi A.M., Alkhrijah Y., Alam M.N.E., Baharuddin M.H.B., Soliman M.S.",
     "selfAuthors": [
       "Minhaz Mahmood"
     ],
     "authorRole": "first",
+    "authorPosition": "first",
+    "ranking": {
+      "quartile": "Q1",
+      "source": "SCImago Journal Rank",
+      "year": 2024
+    },
+    "impact": {
+      "year": 2025,
+      "value": 7.9,
+      "quartile": "Q2",
+      "source": "Journal Citation Reports (Clarivate)"
+    },
     "venue": "Solar Energy",
     "year": 2026,
     "category": "journal",
@@ -265,13 +336,28 @@
       "Noor K.",
       "Baharuddin M.H.B.",
       "Ibrahim M.",
-      "et al."
+      "Sheikh G.U.A.",
+      "Ibrahim M.A.",
+      "Soliman M.S.",
+      "Sobayel K."
     ],
-    "authorsLabel": "Minhaz Mahmood, Islam M.T., Sadek M.S., Noor K., Baharuddin M.H.B., Ibrahim M., et al.",
+    "authorsLabel": "Minhaz Mahmood, Islam M.T., Sadek M.S., Noor K., Baharuddin M.H.B., Ibrahim M., Sheikh G.U.A., Ibrahim M.A., Soliman M.S., Sobayel K.",
     "selfAuthors": [
       "Minhaz Mahmood"
     ],
     "authorRole": "first",
+    "authorPosition": "first",
+    "ranking": {
+      "quartile": "Q1",
+      "source": "SCImago Journal Rank",
+      "year": 2024
+    },
+    "impact": {
+      "year": 2025,
+      "value": 7.9,
+      "quartile": "Q2",
+      "source": "Journal Citation Reports (Clarivate)"
+    },
     "venue": "Solar Energy",
     "year": 2024,
     "category": "journal",
@@ -304,17 +390,30 @@
       "authors": [
         "Minhaz Mahmood",
         "Islam M.T.",
-        "Alawad D.M.A.",
+        "Alawad M.A.",
         "Alenezi A.M.",
         "Alkhrijah Y.",
         "Alam M.N.E.",
-        "et al."
+        "Baharuddin M.H.B.",
+        "Soliman M.S."
       ],
-      "authorsLabel": "Minhaz Mahmood, Islam M.T., Alawad D.M.A., Alenezi A.M., Alkhrijah Y., Alam M.N.E., et al.",
+      "authorsLabel": "Minhaz Mahmood, Islam M.T., Alawad M.A., Alenezi A.M., Alkhrijah Y., Alam M.N.E., Baharuddin M.H.B., Soliman M.S.",
       "selfAuthors": [
         "Minhaz Mahmood"
       ],
       "authorRole": "first",
+      "authorPosition": "first",
+      "ranking": {
+        "quartile": "Q1",
+        "source": "SCImago Journal Rank",
+        "year": 2024
+      },
+      "impact": {
+        "year": 2025,
+        "value": 7.9,
+        "quartile": "Q2",
+        "source": "Journal Citation Reports (Clarivate)"
+      },
       "venue": "Solar Energy",
       "year": 2026,
       "category": "journal",
@@ -345,13 +444,30 @@
       "shortTitle": "Dielectric shells as resonant mode tuners",
       "authors": [
         "Minhaz Mahmood",
-        "et al."
+        "Islam M.T.",
+        "Alawad M.A.",
+        "Chelvanathan P.",
+        "Alenezi A.M.",
+        "Ouda M.",
+        "Islam M.S."
       ],
-      "authorsLabel": "Minhaz Mahmood, et al.",
+      "authorsLabel": "Minhaz Mahmood, Islam M.T., Alawad M.A., Chelvanathan P., Alenezi A.M., Ouda M., Islam M.S.",
       "selfAuthors": [
         "Minhaz Mahmood"
       ],
       "authorRole": "first",
+      "authorPosition": "first",
+      "ranking": {
+        "quartile": "Q1",
+        "source": "SCImago Journal Rank",
+        "year": 2024
+      },
+      "impact": {
+        "year": 2025,
+        "value": 9.2,
+        "quartile": "Q1",
+        "source": "Journal Citation Reports (Clarivate)"
+      },
       "venue": "Journal of Materials Chemistry A",
       "year": 2026,
       "category": "journal",
@@ -381,15 +497,31 @@
       "title": "Dual-function gold bowtie nanoantenna for NIR photothermal conversion and label-free plasmonic detection: A coupled FDTD-FEM design study",
       "shortTitle": "Dual-function gold bowtie nanoantenna for NIR photothermal conversion and label-free plasmonic detection",
       "authors": [
-        "K. Noor",
+        "Noor K.",
+        "Islam M.T.",
+        "Kirawanich P.",
         "Minhaz Mahmood",
-        "et al."
+        "Alenezi A.M.",
+        "Misran N.B.",
+        "Islam M.S."
       ],
-      "authorsLabel": "K. Noor, Minhaz Mahmood, et al.",
+      "authorsLabel": "Noor K., Islam M.T., Kirawanich P., Minhaz Mahmood, Alenezi A.M., Misran N.B., Islam M.S.",
       "selfAuthors": [
         "Minhaz Mahmood"
       ],
       "authorRole": "co",
+      "authorPosition": "middle",
+      "ranking": {
+        "quartile": "Q1",
+        "source": "SCImago Journal Rank",
+        "year": 2024
+      },
+      "impact": {
+        "year": 2025,
+        "value": 4.9,
+        "quartile": "Q2",
+        "source": "Journal Citation Reports (Clarivate)"
+      },
       "venue": "Materials Today Communications",
       "year": 2026,
       "category": "journal",
@@ -414,19 +546,81 @@
       }
     },
     {
+      "slug": "unlocking-high-efficiency-in-low-mobility-materials-a-bio-inspired-photovoltaic-nano-architecture-for-integrated-light-funneling-and-convergent-charge-collection",
+      "key": "unlockinghighefficiencyinlowmobilitymaterialsabioinspiredphotovoltaicnanoarchitectureforintegratedlightfunnelingandconvergentchargecollection",
+      "title": "Unlocking High-Efficiency in Low-Mobility Materials: A Bio-Inspired Photovoltaic Nano-architecture for Integrated Light Funneling and Convergent Charge Collection",
+      "shortTitle": "Unlocking High-Efficiency in Low-Mobility Materials",
+      "authors": [
+        "Minhaz Mahmood",
+        "Islam M.T.",
+        "Alam M.N.E.",
+        "Alharthi A.",
+        "Chelvanathan P.",
+        "Alenezi A.M."
+      ],
+      "authorsLabel": "Minhaz Mahmood, Islam M.T., Alam M.N.E., Alharthi A., Chelvanathan P., Alenezi A.M.",
+      "selfAuthors": [
+        "Minhaz Mahmood"
+      ],
+      "authorRole": "first",
+      "authorPosition": "first",
+      "ranking": null,
+      "impact": null,
+      "venue": "Authorea",
+      "year": 2026,
+      "category": "preprint",
+      "doi": "10.22541/au.176851761.15539204/v1",
+      "doiUrl": "https://doi.org/10.22541/au.176851761.15539204/v1",
+      "publisherUrl": "https://www.authorea.com/doi/full/10.22541/au.176851761.15539204/v1",
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:Y0pCki6q_DkC",
+      "citations": null,
+      "topics": [
+        "Bio-inspired photonics",
+        "Photon management",
+        "Device simulation"
+      ],
+      "summary": "Models a brittlestar-inspired cell that pairs a light-concentrating microlens with an embedded nanoscale contact to shorten carrier collection in low-mobility absorbers.",
+      "featured": false,
+      "sourceTitle": "Unlocking High-Efficiency in Low-Mobility Materials: A Bio-Inspired Photovoltaic Nano-architecture for Integrated Light Funneling and Convergent Charge Collection",
+      "abstract": "",
+      "scholarMatch": {
+        "matched": true,
+        "matchType": "exact",
+        "scholarTitle": "Unlocking High-Efficiency in Low-Mobility Materials: A Bio-Inspired Photovoltaic Nano-architecture for Integrated Light Funneling and Convergent Charge Collection"
+      }
+    },
+    {
       "slug": "computational-design-rules-for-grayscale-lwir-signature-control-in-a-voltage-programmable-vo2-metasurface",
       "key": "computationaldesignrulesforgrayscalelwirsignaturecontrolinavoltageprogrammablevo2metasurface",
       "title": "Computational design rules for grayscale LWIR signature control in a voltage-programmable VO2 metasurface",
       "shortTitle": "Computational design rules for grayscale LWIR signature control in a voltage-programmable VO2 metasurface",
       "authors": [
         "Minhaz Mahmood",
-        "et al."
+        "Alam M.N.E.",
+        "Chelvanathan P.",
+        "Alawad M.A.",
+        "Alenezi A.M.",
+        "Islam M.S.",
+        "Soliman M.S.",
+        "Islam M.T."
       ],
-      "authorsLabel": "Minhaz Mahmood, et al.",
+      "authorsLabel": "Minhaz Mahmood, Alam M.N.E., Chelvanathan P., Alawad M.A., Alenezi A.M., Islam M.S., Soliman M.S., Islam M.T.",
       "selfAuthors": [
         "Minhaz Mahmood"
       ],
       "authorRole": "first",
+      "authorPosition": "first",
+      "ranking": {
+        "quartile": "Q1",
+        "source": "SCImago Journal Rank",
+        "year": 2024
+      },
+      "impact": {
+        "year": 2025,
+        "value": 8.2,
+        "quartile": "Q1",
+        "source": "Journal Citation Reports (Clarivate)"
+      },
       "venue": "Materials & Design",
       "year": 2026,
       "category": "journal",
@@ -456,15 +650,33 @@
       "title": "Anapole mediated superchiral field enhancement in a graphene hybridized asymmetric split-ring resonator metasurface: Design and terahertz thin-film characterization limits",
       "shortTitle": "Anapole mediated superchiral field enhancement in a graphene hybridized asymmetric split-ring resonator metasurface",
       "authors": [
-        "K. Noor",
+        "Noor K.",
+        "Alam M.N.E.",
+        "Larguech S.",
+        "Alenezi A.M.",
+        "Alawad M.A.",
         "Minhaz Mahmood",
-        "et al."
+        "Misran N.B.",
+        "Bais B.B.",
+        "Islam M.T."
       ],
-      "authorsLabel": "K. Noor, Minhaz Mahmood, et al.",
+      "authorsLabel": "Noor K., Alam M.N.E., Larguech S., Alenezi A.M., Alawad M.A., Minhaz Mahmood, Misran N.B., Bais B.B., Islam M.T.",
       "selfAuthors": [
         "Minhaz Mahmood"
       ],
       "authorRole": "co",
+      "authorPosition": "middle",
+      "ranking": {
+        "quartile": "Q1",
+        "source": "SCImago Journal Rank",
+        "year": 2024
+      },
+      "impact": {
+        "year": 2025,
+        "value": 4.9,
+        "quartile": "Q2",
+        "source": "Journal Citation Reports (Clarivate)"
+      },
       "venue": "Materials Today Communications",
       "year": 2026,
       "category": "journal",
@@ -501,13 +713,27 @@
         "Noor K.",
         "Islam M.A.",
         "Sopian K.",
-        "et al."
+        "Alghafis A.",
+        "Ibrahim M.A.",
+        "Sobayel K."
       ],
-      "authorsLabel": "Minhaz Mahmood, Islam M.T., Islam M.S., Sultan S.M., Noor K., Islam M.A., Sopian K., et al.",
+      "authorsLabel": "Minhaz Mahmood, Islam M.T., Islam M.S., Sultan S.M., Noor K., Islam M.A., Sopian K., Alghafis A., Ibrahim M.A., Sobayel K.",
       "selfAuthors": [
         "Minhaz Mahmood"
       ],
       "authorRole": "first",
+      "authorPosition": "first",
+      "ranking": {
+        "quartile": "Q1",
+        "source": "SCImago Journal Rank",
+        "year": 2024
+      },
+      "impact": {
+        "year": 2025,
+        "value": 7.8,
+        "quartile": "Q1",
+        "source": "Journal Citation Reports (Clarivate)"
+      },
       "venue": "Transactions of Tianjin University",
       "year": 2025,
       "category": "journal",
@@ -538,19 +764,26 @@
       "shortTitle": "Flow reactor-assisted hot injection method for the synthesis of high-quality cesium bismuth iodide ink",
       "authors": [
         "Shaikh G.U.A.",
-        "Azmi F.F.A.",
+        "Azmi F.A.",
         "Sadek M.S.",
         "Zulhafizhazuan W.",
         "Mosabbir A.S.M.",
         "Minhaz Mahmood",
-        "et al."
+        "Chelvanathan P.",
+        "Ibrahim M.A.",
+        "Sobayel K.",
+        "Khan M.",
+        "Rafiq S.B."
       ],
-      "authorsLabel": "Shaikh G.U.A., Azmi F.F.A., Sadek M.S., Zulhafizhazuan W., Mosabbir A.S.M., Minhaz Mahmood, et al.",
+      "authorsLabel": "Shaikh G.U.A., Azmi F.A., Sadek M.S., Zulhafizhazuan W., Mosabbir A.S.M., Minhaz Mahmood, Chelvanathan P., Ibrahim M.A., Sobayel K., Khan M., Rafiq S.B.",
       "selfAuthors": [
         "Minhaz Mahmood"
       ],
       "authorRole": "co",
-      "venue": "Hyperfine Interactions",
+      "authorPosition": "middle",
+      "ranking": null,
+      "impact": null,
+      "venue": "Interactions",
       "year": 2025,
       "category": "journal",
       "doi": "10.1007/s10751-025-02248-1",
@@ -574,6 +807,51 @@
       }
     },
     {
+      "slug": "integrated-virus-detection-and-optical-trapping-with-a-plasmonic-bowtie-nanoantenna-performance-in-scattering-biological-media",
+      "key": "integratedvirusdetectionandopticaltrappingwithaplasmonicbowtienanoantennaperformanceinscatteringbiologicalmedia",
+      "title": "Integrated Virus Detection and Optical Trapping with a Plasmonic Bowtie Nanoantenna: Performance in Scattering Biological Media",
+      "shortTitle": "Integrated Virus Detection and Optical Trapping with a Plasmonic Bowtie Nanoantenna",
+      "authors": [
+        "Noor K.",
+        "Islam M.T.",
+        "Alawad M.A.",
+        "Minhaz Mahmood",
+        "Kirawanich P.",
+        "Alkhrijah Y.",
+        "Misran N."
+      ],
+      "authorsLabel": "Noor K., Islam M.T., Alawad M.A., Minhaz Mahmood, Kirawanich P., Alkhrijah Y., Misran N.",
+      "selfAuthors": [
+        "Minhaz Mahmood"
+      ],
+      "authorRole": "co",
+      "authorPosition": "middle",
+      "ranking": null,
+      "impact": null,
+      "venue": "Research Square",
+      "year": 2025,
+      "category": "preprint",
+      "doi": "10.21203/rs.3.rs-6874110/v1",
+      "doiUrl": "https://doi.org/10.21203/rs.3.rs-6874110/v1",
+      "publisherUrl": "https://www.researchsquare.com/article/rs-6874110/v1",
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:UeHWp8X0CEIC",
+      "citations": 1,
+      "topics": [
+        "Bowtie nanoantenna",
+        "Plasmonic sensing",
+        "FDTD"
+      ],
+      "summary": "FDTD study of a gold bowtie nanoantenna for virus sensing and optical trapping in media that scatter light, such as blood.",
+      "featured": false,
+      "sourceTitle": "Integrated Virus Detection and Optical Trapping with a Plasmonic Bowtie Nanoantenna: Performance in Scattering Biological Media",
+      "abstract": "",
+      "scholarMatch": {
+        "matched": true,
+        "matchType": "exact",
+        "scholarTitle": "Integrated Virus Detection and Optical Trapping with a Plasmonic Bowtie Nanoantenna: Performance in Scattering Biological Media"
+      }
+    },
+    {
       "slug": "advancing-perovskite-solar-cells-unveiling-the-superior-efficiency-of-copper-doped-strontium-titanate-as-a-novel-etl",
       "key": "advancingperovskitesolarcellsunveilingthesuperiorefficiencyofcopperdopedstrontiumtitanateasanoveletl",
       "title": "Advancing perovskite solar cells: Unveiling the superior efficiency of copper-doped Strontium Titanate as a novel ETL",
@@ -585,13 +863,28 @@
         "Noor K.",
         "Baharuddin M.H.B.",
         "Ibrahim M.",
-        "et al."
+        "Sheikh G.U.A.",
+        "Ibrahim M.A.",
+        "Soliman M.S.",
+        "Sobayel K."
       ],
-      "authorsLabel": "Minhaz Mahmood, Islam M.T., Sadek M.S., Noor K., Baharuddin M.H.B., Ibrahim M., et al.",
+      "authorsLabel": "Minhaz Mahmood, Islam M.T., Sadek M.S., Noor K., Baharuddin M.H.B., Ibrahim M., Sheikh G.U.A., Ibrahim M.A., Soliman M.S., Sobayel K.",
       "selfAuthors": [
         "Minhaz Mahmood"
       ],
       "authorRole": "first",
+      "authorPosition": "first",
+      "ranking": {
+        "quartile": "Q1",
+        "source": "SCImago Journal Rank",
+        "year": 2024
+      },
+      "impact": {
+        "year": 2025,
+        "value": 7.9,
+        "quartile": "Q2",
+        "source": "Journal Citation Reports (Clarivate)"
+      },
       "venue": "Solar Energy",
       "year": 2024,
       "category": "journal",
@@ -626,13 +919,25 @@
         "Minhaz Mahmood",
         "Hosain M.M.",
         "Sepeai S.",
-        "et al."
+        "Chelvanathan P.",
+        "Sultan S.M.",
+        "Sopian K.",
+        "Ibrahim M.A.",
+        "Sobayel K."
       ],
-      "authorsLabel": "Mosabbir A.S.M., Sadek M.S., Minhaz Mahmood, Hosain M.M., Sepeai S., et al.",
+      "authorsLabel": "Mosabbir A.S.M., Sadek M.S., Minhaz Mahmood, Hosain M.M., Sepeai S., Chelvanathan P., Sultan S.M., Sopian K., Ibrahim M.A., Sobayel K.",
       "selfAuthors": [
         "Minhaz Mahmood"
       ],
       "authorRole": "co",
+      "authorPosition": "middle",
+      "ranking": null,
+      "impact": {
+        "year": 2025,
+        "value": 4.6,
+        "quartile": "Q2",
+        "source": "Journal Citation Reports (Clarivate)"
+      },
       "venue": "Sustainable Energy & Fuels",
       "year": 2024,
       "category": "journal",
@@ -668,13 +973,27 @@
         "Sapeli M.M.I.",
         "Hossain M.M.",
         "Alam M.N.E.",
-        "et al."
+        "Ibrahim M.A.",
+        "Soliman M.S.",
+        "Islam M.T."
       ],
-      "authorsLabel": "Minhaz Mahmood, Sobayel K., Noor K., Sapeli M.M.I., Hossain M.M., Alam M.N.E., et al.",
+      "authorsLabel": "Minhaz Mahmood, Sobayel K., Noor K., Sapeli M.M.I., Hossain M.M., Alam M.N.E., Ibrahim M.A., Soliman M.S., Islam M.T.",
       "selfAuthors": [
         "Minhaz Mahmood"
       ],
       "authorRole": "first",
+      "authorPosition": "first",
+      "ranking": {
+        "quartile": "Q1",
+        "source": "SCImago Journal Rank",
+        "year": 2024
+      },
+      "impact": {
+        "year": 2025,
+        "value": 7.9,
+        "quartile": "Q2",
+        "source": "Journal Citation Reports (Clarivate)"
+      },
       "venue": "Solar Energy",
       "year": 2024,
       "category": "journal",
@@ -709,14 +1028,20 @@
         "Minhaz Mahmood",
         "Sultan S.M.",
         "Alshammari F.",
-        "et al."
+        "Alobaid M.",
+        "Alghafis A.A.",
+        "Ibrahim M.A.",
+        "Sobayel K."
       ],
-      "authorsLabel": "Mosabbir A.S.M., Sadek M.S., Minhaz Mahmood, Sultan S.M., Alshammari F., et al.",
+      "authorsLabel": "Mosabbir A.S.M., Sadek M.S., Minhaz Mahmood, Sultan S.M., Alshammari F., Alobaid M., Alghafis A.A., Ibrahim M.A., Sobayel K.",
       "selfAuthors": [
         "Minhaz Mahmood"
       ],
       "authorRole": "co",
-      "venue": "Hyperfine Interactions",
+      "authorPosition": "middle",
+      "ranking": null,
+      "impact": null,
+      "venue": "Interactions",
       "year": 2024,
       "category": "journal",
       "doi": "10.1007/s10751-024-02223-2",

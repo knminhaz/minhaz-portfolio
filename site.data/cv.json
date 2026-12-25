@@ -147,6 +147,14 @@
   ],
   "publications": [
     {
+      "title": "Unlocking High-Efficiency in Low-Mobility Materials: A Bio-Inspired Photovoltaic Nano-architecture for Integrated Light Funneling and Convergent Charge Collection",
+      "venue": "Authorea",
+      "year": 2026,
+      "publisherUrl": "https://www.authorea.com/doi/full/10.22541/au.176851761.15539204/v1",
+      "key": "unlockinghighefficiencyinlowmobilitymaterialsabioinspiredphotovoltaicnanoarchitectureforintegratedlightfunnelingandconvergentchargecollection",
+      "slug": "unlocking-high-efficiency-in-low-mobility-materials-a-bio-inspired-photovoltaic-nano-architecture-for-integrated-light-funneling-and-convergent-charge-collection"
+    },
+    {
       "title": "Computational design rules for grayscale LWIR signature control in a voltage-programmable VO2 metasurface",
       "venue": "Materials & Design",
       "year": 2026,
@@ -185,6 +193,14 @@
       "publisherUrl": "https://www.sciencedirect.com/science/article/abs/pii/S0038092X25009119",
       "key": "optimizingamorphousbatio3asanelectrontransportlayerastudyofcompetingopticalandelectronicpropertiesunderlowpowersputtering",
       "slug": "optimizing-amorphous-batio3-as-an-electron-transport-layer-a-study-of-competing-optical-and-electronic-properties-under-low-power-sputtering"
+    },
+    {
+      "title": "Integrated Virus Detection and Optical Trapping with a Plasmonic Bowtie Nanoantenna: Performance in Scattering Biological Media",
+      "venue": "Research Square",
+      "year": 2025,
+      "publisherUrl": "https://www.researchsquare.com/article/rs-6874110/v1",
+      "key": "integratedvirusdetectionandopticaltrappingwithaplasmonicbowtienanoantennaperformanceinscatteringbiologicalmedia",
+      "slug": "integrated-virus-detection-and-optical-trapping-with-a-plasmonic-bowtie-nanoantenna-performance-in-scattering-biological-media"
     },
     {
       "title": "Superiority of Strontium-Doped Barium Titanate as an Electron Transport for Perovskite Solar Cells for Enhanced Efficiency and Thermal Stability",

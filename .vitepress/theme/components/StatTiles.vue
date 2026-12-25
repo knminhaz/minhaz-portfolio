@@ -5,9 +5,12 @@ const syncedLabel = PUBLICATION_METRICS.lastSyncedAt
   ? new Date(PUBLICATION_METRICS.lastSyncedAt).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })
   : ''
 
+const plural = (count: number, noun: string) => `${count} ${noun}${count === 1 ? '' : 's'}`
+const { journalCount, preprintCount, firstAuthorCitations, firstAuthorCitationShare } = PUBLICATION_METRICS
+
 const tiles = [
-  { label: 'Publications', value: PUBLICATION_METRICS.total, note: `${PUBLICATION_METRICS.journalCount} journal articles` },
-  { label: 'First-author', value: PUBLICATION_METRICS.firstAuthorCount, note: 'papers led' },
+  { label: 'Publications', value: PUBLICATION_METRICS.total, note: [plural(journalCount, 'journal article'), preprintCount ? plural(preprintCount, 'preprint') : ''].filter(Boolean).join(', ') },
+  { label: 'First-author', value: PUBLICATION_METRICS.firstAuthorCount, note: firstAuthorCitationShare === null ? 'papers led' : `${plural(firstAuthorCitations, 'citation')}, ${firstAuthorCitationShare}% of total` },
   { label: 'Citations', value: PUBLICATION_METRICS.totalCitations, note: 'Google Scholar' },
   { label: 'h-index', value: PUBLICATION_METRICS.hIndex, note: 'Google Scholar' },
   { label: 'i10-index', value: PUBLICATION_METRICS.i10Index, note: 'papers with 10+ citations' },

@@ -1125,6 +1125,17 @@ kbd {
   transition: transform 0.35s var(--ease);
 }
 
+.authorship { margin-top: 16px; font-family: var(--font-sans); }
+.authorship-bar { display: flex; gap: 2px; height: 10px; margin-top: 6px; }
+.authorship-bar span { border-radius: 3px; background: var(--rule-strong); }
+.authorship-bar .first { background: var(--accent); }
+.authorship-bar .last { background: color-mix(in srgb, var(--accent) 55%, var(--card)); }
+.authorship-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; font-size: 0.8rem; color: var(--ink-2); }
+.authorship-key i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; background: var(--rule-strong); }
+.authorship-key .first i { background: var(--accent); }
+.authorship-key .last i { background: color-mix(in srgb, var(--accent) 55%, var(--card)); }
+.metrics-growth { margin-top: 10px; font-size: 0.95rem; }
+
 /* Citation chart */
 
 .citation-chart {

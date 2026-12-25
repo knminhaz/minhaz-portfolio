@@ -11,6 +11,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { loadPortfolioData, resolvePortfolioPaths } from '../lib/academic-data/build-site-data.mjs'
 import { crossrefToOverride, findDuplicate, insertTexItem, isDoi, normalizeDoi, texItemFor } from '../lib/academic-data/crossref.mjs'
+import { fetchCrossref } from '../lib/academic-data/crossref-client.mjs'
 
 function parseArgs(argv) {
   const options = { doi: '', topics: [], summary: '', featured: false, dryRun: false, tex: true }
@@ -25,19 +26,6 @@ function parseArgs(argv) {
     else throw new Error(`Unknown option: ${argument}`)
   }
   return options
-}
-
-async function fetchCrossref(doi) {
-  const mailto = process.env.CROSSREF_MAILTO
-  const userAgent = `academic-portfolio-maintenance/1.0${mailto ? ` (mailto:${mailto})` : ''}`
-  const response = await fetch(`https://api.crossref.org/works/${encodeURIComponent(doi)}`, {
-    headers: { 'User-Agent': userAgent, Accept: 'application/json' },
-    signal: AbortSignal.timeout(20000),
-  })
-  if (response.status === 404) throw new Error(`Crossref has no record for DOI ${doi}. Check the DOI or add the entry by hand.`)
-  if (!response.ok) throw new Error(`Crossref request failed: HTTP ${response.status}`)
-  const body = await response.json()
-  return body.message
 }
 
 async function main() {

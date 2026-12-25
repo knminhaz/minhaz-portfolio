@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import CitationChart from './CitationChart.vue'
+import AuthorshipBar from './AuthorshipBar.vue'
 import { PUBLICATION_METRICS } from '../data/publications'
 import { BIBTEX_HREF } from '../data/profile'
 
@@ -15,6 +16,7 @@ const syncedLabel = PUBLICATION_METRICS.lastSyncedAt
   ? new Date(PUBLICATION_METRICS.lastSyncedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
   : ''
 const series = PUBLICATION_METRICS.citationsPerYear ?? []
+const growth = PUBLICATION_METRICS.citationGrowth
 </script>
 
 <template>
@@ -28,7 +30,11 @@ const series = PUBLICATION_METRICS.citationsPerYear ?? []
         <span v-if="index < metrics.length - 1" class="sep" aria-hidden="true">·</span>
       </template>
     </p>
+    <AuthorshipBar :positions="PUBLICATION_METRICS.positions" />
     <CitationChart v-if="series.length" :series="series" />
+    <p v-if="growth" class="metrics-growth">
+      <strong>{{ growth.citations }}</strong> citations in {{ growth.year }}<template v-if="growth.partial"> so far</template>, up {{ growth.percent }}% from {{ growth.previous }} in {{ growth.year - 1 }}.
+    </p>
     <p class="metrics-source muted small">
       Citation metrics from
       <a v-if="PUBLICATION_METRICS.scholarProfileUrl" :href="PUBLICATION_METRICS.scholarProfileUrl" target="_blank" rel="noopener">Google Scholar</a>

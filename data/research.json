@@ -26,7 +26,8 @@
     "methods": ["Lumerical FDTD / CHARGE", "FEM", "Plasmonics"],
     "publications": [
       "dielectric-shells-as-resonant-mode-tuners-unlocking-superior-visible-spectrum-photon-capture-in-plasmonic-perovskite-solar-cells",
-      "dual-function-gold-bowtie-nanoantenna-for-nir-photothermal-conversion-and-label-free-plasmonic-detection-a-coupled-fdtd-fem-design-study"
+      "dual-function-gold-bowtie-nanoantenna-for-nir-photothermal-conversion-and-label-free-plasmonic-detection-a-coupled-fdtd-fem-design-study",
+      "integrated-virus-detection-and-optical-trapping-with-a-plasmonic-bowtie-nanoantenna-performance-in-scattering-biological-media"
     ]
   },
   {
@@ -65,7 +66,9 @@
     "approach": "Moth-eye and chloroplast-inspired nanophotonic structures modelled in Lumerical FDTD.",
     "contribution": "A photon-management design path that extends optical path length without simply increasing absorber thickness.",
     "methods": ["Lumerical FDTD", "Nanophotonics"],
-    "publications": []
+    "publications": [
+      "unlocking-high-efficiency-in-low-mobility-materials-a-bio-inspired-photovoltaic-nano-architecture-for-integrated-light-funneling-and-convergent-charge-collection"
+    ]
   },
   {
     "id": "multiphysics",

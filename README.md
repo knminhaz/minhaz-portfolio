@@ -29,6 +29,8 @@ Nothing is committed or pushed without a Y/N confirmation. The same steps by han
 |---|---|---|
 | Change role after the viva / start a postdoc | `data/profile.json` → `"careerStage": "phd-graduate"` or `"postdoc"`; update `affiliation`, `researchStatement`, `availability`, `contact.email` | `npm run og-image` |
 | Add a new paper | `npm run pub:add -- <DOI> --topics "Topic A, Topic B"` (fills overrides + CV TeX from Crossref) | link it in `data/research.json` if relevant |
+| Complete author lists that end in "et al." | `npm run pub:authors` (add `-- --dry-run` to preview); check names afterwards, Crossref sometimes splits them wrongly | — |
+| Show journal quartile badges | check `data/journal-rankings.json` against scimagojr.com, then set `"approved": true` (hidden until then). JCR impact factors sit in the same file under `"jcr"` with their own `"approved"` switch | — |
 | Post news | add `{ "date": "2027-02", "text": "...", "url": "..." }` to `data/news.json` | — |
 | Edit research themes | `data/research.json` (optional `summary`, `diagram`, `figure`: see below) | — |
 | Add talks, teaching, peer review or a methods list | `data/talks.json`, `data/teaching.json`, `data/service.json`, `data/methods.json` (see [Optional sections](#optional-sections)) | — |

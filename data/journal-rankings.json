@@ -1,0 +1,26 @@
+{
+  "approved": true,
+  "source": "SCImago Journal Rank",
+  "year": 2024,
+  "journals": [
+    { "venue": "Solar Energy", "quartile": "Q1" },
+    { "venue": "Journal of Materials Chemistry A", "quartile": "Q1" },
+    { "venue": "Materials & Design", "quartile": "Q1" },
+    { "venue": "Materials Today Communications", "quartile": "Q1" },
+    { "venue": "Transactions of Tianjin University", "quartile": "Q1" },
+    { "venue": "Sustainable Energy & Fuels", "quartile": "" },
+    { "venue": "Interactions", "quartile": "" }
+  ],
+  "jcr": {
+    "approved": true,
+    "source": "Journal Citation Reports (Clarivate)",
+    "journals": [
+      { "venue": "Journal of Materials Chemistry A", "quartile": "Q1", "impactFactor": { "2024": 9.5, "2025": 9.2 } },
+      { "venue": "Materials & Design", "quartile": "Q1", "impactFactor": { "2024": 8.0, "2025": 8.2 } },
+      { "venue": "Solar Energy", "quartile": "Q2", "impactFactor": { "2024": 6.6, "2025": 7.9 } },
+      { "venue": "Transactions of Tianjin University", "quartile": "Q1", "impactFactor": { "2024": 8.5, "2025": 7.8 } },
+      { "venue": "Materials Today Communications", "quartile": "Q2", "impactFactor": { "2024": 4.5, "2025": 4.9 } },
+      { "venue": "Sustainable Energy & Fuels", "quartile": "Q2", "impactFactor": { "2024": 4.1, "2025": 4.6 } }
+    ]
+  }
+}
