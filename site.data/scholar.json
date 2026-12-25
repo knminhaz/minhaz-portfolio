@@ -4,8 +4,8 @@
   "source": "google_scholar_browser_session",
   "fetchMethod": "selenium",
   "syncStatus": "fresh",
-  "lastAttemptedAt": "2026-07-03T12:04:39Z",
-  "lastSyncedAt": "2026-07-03T12:04:39Z",
+  "lastAttemptedAt": "2026-12-25T04:27:45Z",
+  "lastSyncedAt": "2026-12-25T04:27:45Z",
   "warning": "",
   "warnings": [],
   "scholarProfile": {
@@ -18,65 +18,184 @@
       "biomedical sensors"
     ]
   },
-  "totalCitations": 87,
-  "hIndex": 4,
-  "i10Index": 3,
-  "yearlyCitations": [],
+  "totalCitations": 127,
+  "hIndex": 5,
+  "i10Index": 4,
+  "yearlyCitations": [
+    {
+      "year": 2024,
+      "citations": 5
+    },
+    {
+      "year": 2025,
+      "citations": 43
+    },
+    {
+      "year": 2026,
+      "citations": 78
+    }
+  ],
   "papers": [
     {
       "title": "Advancing perovskite solar cells: Unveiling the superior efficiency of copper-doped Strontium Titanate as a novel ETL",
-      "citations": 41,
+      "citations": 54,
       "year": 2024,
-      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:u5HHmVD_uO8C"
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:u5HHmVD_uO8C",
+      "doi": null,
+      "authors": [],
+      "venue": null,
+      "volume": null,
+      "pages": null,
+      "metadataSource": "google_scholar_profile_html"
     },
     {
       "title": "Optimizing lead-free Cs 2 AgBiBr 6 double perovskite solar cells: insights from SCAPS and FDTD simulations",
-      "citations": 20,
+      "citations": 27,
       "year": 2024,
-      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:u-x6o8ySG0sC"
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:u-x6o8ySG0sC",
+      "doi": null,
+      "authors": [],
+      "venue": null,
+      "volume": null,
+      "pages": null,
+      "metadataSource": "google_scholar_profile_html"
     },
     {
       "title": "Metal-Doped perovskite oxide Ba (1-x) Sr (x) TiO3 as electron transport layer for enhanced photovoltaic performance: An FDTD study",
-      "citations": 11,
+      "citations": 16,
       "year": 2024,
-      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:d1gkVwhDpl0C"
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:d1gkVwhDpl0C",
+      "doi": null,
+      "authors": [],
+      "venue": null,
+      "volume": null,
+      "pages": null,
+      "metadataSource": "google_scholar_profile_html"
     },
     {
       "title": "Superiority of Strontium-Doped Barium Titanate as an Electron Transport for Perovskite Solar Cells for Enhanced Efficiency and Thermal Stability",
-      "citations": 8,
+      "citations": 13,
       "year": 2025,
-      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:qjMakFHDy7sC"
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:qjMakFHDy7sC",
+      "doi": null,
+      "authors": [],
+      "venue": null,
+      "volume": null,
+      "pages": null,
+      "metadataSource": "google_scholar_profile_html"
     },
     {
       "title": "Flow reactor-assisted hot injection method for the synthesis of high-quality cesium bismuth Iodide Ink",
-      "citations": 4,
+      "citations": 7,
       "year": 2025,
-      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:2osOgNQ5qMEC"
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:2osOgNQ5qMEC",
+      "doi": null,
+      "authors": [],
+      "venue": null,
+      "volume": null,
+      "pages": null,
+      "metadataSource": "google_scholar_profile_html"
+    },
+    {
+      "title": "Optimizing amorphous BaTiO3 as an electron transport Layer: A study of competing optical and electronic properties under Low-Power sputtering",
+      "citations": 3,
+      "year": 2026,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:IjCSPb-OGe4C",
+      "doi": null,
+      "authors": [],
+      "venue": null,
+      "volume": null,
+      "pages": null,
+      "metadataSource": "google_scholar_profile_html"
+    },
+    {
+      "title": "Exploration of ZnO: SiC composite material for photovoltaic applications",
+      "citations": 3,
+      "year": 2024,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:9yKSN-GCB0IC",
+      "doi": null,
+      "authors": [],
+      "venue": null,
+      "volume": null,
+      "pages": null,
+      "metadataSource": "google_scholar_profile_html"
     },
     {
       "title": "Dielectric shells as resonant mode tuners: unlocking superior visible-spectrum photon capture in plasmonic perovskite solar cells",
+      "citations": 2,
+      "year": 2026,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:Tyk-4Ss8FVUC",
+      "doi": null,
+      "authors": [],
+      "venue": null,
+      "volume": null,
+      "pages": null,
+      "metadataSource": "google_scholar_profile_html"
+    },
+    {
+      "title": "Dual-function gold bowtie nanoantenna for NIR photothermal conversion and label-free plasmonic detection: A coupled FDTD-FEM design study",
       "citations": 1,
       "year": 2026,
-      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:Tyk-4Ss8FVUC"
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:YsMSGLbcyi4C",
+      "doi": null,
+      "authors": [],
+      "venue": null,
+      "volume": null,
+      "pages": null,
+      "metadataSource": "google_scholar_profile_html"
     },
     {
       "title": "Integrated Virus Detection and Optical Trapping with a Plasmonic Bowtie Nanoantenna: Performance in Scattering Biological Media",
       "citations": 1,
       "year": 2025,
-      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:UeHWp8X0CEIC"
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:UeHWp8X0CEIC",
+      "doi": null,
+      "authors": [],
+      "venue": null,
+      "volume": null,
+      "pages": null,
+      "metadataSource": "google_scholar_profile_html"
     },
     {
-      "title": "Exploration of ZnO: SiC composite material for photovoltaic applications",
-      "citations": 1,
-      "year": 2024,
-      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:9yKSN-GCB0IC"
-    },
-    {
-      "title": "Optimizing amorphous BaTiO3 as an electron transport Layer: A study of competing optical and electronic properties under Low-Power sputtering",
-      "citations": 0,
+      "title": "Computational design rules for grayscale LWIR signature control in a voltage-programmable VO2 metasurface",
+      "citations": null,
       "year": 2026,
-      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:IjCSPb-OGe4C"
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:WF5omc3nYNoC",
+      "doi": null,
+      "authors": [],
+      "venue": null,
+      "volume": null,
+      "pages": null,
+      "metadataSource": "google_scholar_profile_html"
+    },
+    {
+      "title": "Anapole Mediated Superchiral Field Enhancement in a Graphene Hybridized Asymmetric Split-Ring Resonator Metasurface: Design and Terahertz Thin-Film Characterization Limits",
+      "citations": null,
+      "year": 2026,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:eQOLeE2rZwMC",
+      "doi": null,
+      "authors": [],
+      "venue": null,
+      "volume": null,
+      "pages": null,
+      "metadataSource": "google_scholar_profile_html"
+    },
+    {
+      "title": "Unlocking High-Efficiency in Low-Mobility Materials: A Bio-Inspired Photovoltaic Nano-architecture for Integrated Light Funneling and Convergent Charge Collection",
+      "citations": null,
+      "year": 2026,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:Y0pCki6q_DkC",
+      "doi": null,
+      "authors": [],
+      "venue": null,
+      "volume": null,
+      "pages": null,
+      "metadataSource": "google_scholar_profile_html"
     }
   ],
-  "previousSource": "local_seed_snapshot"
+  "truncated": false,
+  "completeness": "complete",
+  "previousSource": "google_scholar_browser_session",
+  "schemaVersion": 2,
+  "snapshotId": "1798172865-40600"
 }

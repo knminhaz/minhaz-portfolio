@@ -221,20 +221,46 @@ def parse_papers(soup: Any) -> list[dict[str, Any]]:
     return papers
 
 
-def parse_yearly_citations(soup: Any) -> list[dict[str, int]]:
-    years = [text_or_empty(node) for node in soup.select("#gsc_g_x .gsc_g_t")]
-    counts = [text_or_empty(node) for node in soup.select("#gsc_g_bars .gsc_g_al")]
+Z_INDEX_PATTERN = re.compile(r"z-index\s*:\s*(\d+)")
 
-    series: list[dict[str, int]] = []
-    for year_text, count_text in zip(years, counts):
+
+def parse_yearly_citations(soup: Any) -> list[dict[str, int]]:
+    """Citations per year from the profile histogram.
+
+    Scholar renders one ``span.gsc_g_t`` label per year and one ``a.gsc_g_a`` bar per
+    year *with* citations. A bar's CSS ``z-index`` counts back from the latest year
+    (1 = last label), so years without a bar are real zeros. Pairing labels and bars
+    by position would shift every count after such a gap.
+    """
+    years: list[int] = []
+    for node in soup.select(".gsc_g_t"):
         try:
-            year = int(year_text)
-            count = int(count_text)
+            years.append(int(text_or_empty(node)))
         except ValueError:
             continue
-        series.append({"year": year, "citations": count})
+    if not years:
+        return []
 
-    return series
+    counts: dict[int, int] = {}
+    bars = soup.select("a.gsc_g_a")
+    positioned = all(Z_INDEX_PATTERN.search(bar.get("style", "")) for bar in bars)
+    for position, bar in enumerate(bars):
+        label = bar.select_one(".gsc_g_al")
+        try:
+            count = int(text_or_empty(label)) if label is not None else 0
+        except ValueError:
+            continue
+        if positioned:
+            offset = int(Z_INDEX_PATTERN.search(bar.get("style", "")).group(1))
+            if 1 <= offset <= len(years):
+                counts[years[-offset]] = count
+        elif len(bars) == len(years):
+            # Older markup without z-index: one bar per year, in order.
+            counts[years[position]] = count
+
+    if not counts:
+        return []
+    return [{"year": year, "citations": counts.get(year, 0)} for year in years]
 
 
 def fetch_via_scholarly(author_id: str) -> dict[str, Any]:

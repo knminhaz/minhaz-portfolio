@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T03:48:47.088Z",
+  "generatedAt": "2026-12-25T04:27:45.769Z",
   "source": {
     "cv": "assets/CV_2026.tex",
     "scholar": "google_scholar_browser_session",
@@ -10,35 +10,45 @@
     "firstAuthorCount": 6,
     "journalCount": 11,
     "preprintCount": 0,
-    "totalCitations": 87,
-    "hIndex": 4,
-    "i10Index": 3,
-    "citationsPerYear": [],
-    "lastSyncedAt": "2026-07-03T12:04:39Z",
+    "totalCitations": 127,
+    "hIndex": 5,
+    "i10Index": 4,
+    "citationsPerYear": [
+      {
+        "year": 2024,
+        "citations": 5
+      },
+      {
+        "year": 2025,
+        "citations": 43
+      },
+      {
+        "year": 2026,
+        "citations": 78
+      }
+    ],
+    "lastSyncedAt": "2026-12-25T04:27:45Z",
     "syncStatus": "fresh",
     "scholarSource": "google_scholar_browser_session",
     "scholarProfileUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ",
-    "matchedScholarPapers": 8,
-    "totalScholarPapers": 9,
-    "scholarCoverageRatio": 0.8888888888888888
+    "matchedScholarPapers": 11,
+    "totalScholarPapers": 13,
+    "scholarCoverageRatio": 0.8461538461538461
   },
   "scholarDiagnostics": {
     "source": "google_scholar_browser_session",
     "syncStatus": "fresh",
     "fetchMethod": "selenium",
-    "lastAttemptedAt": "2026-07-03T12:04:39Z",
-    "lastSyncedAt": "2026-07-03T12:04:39Z",
-    "totalScholarPapers": 9,
-    "matchedScholarPapers": 8,
+    "lastAttemptedAt": "2026-12-25T04:27:45Z",
+    "lastSyncedAt": "2026-12-25T04:27:45Z",
+    "totalScholarPapers": 13,
+    "matchedScholarPapers": 11,
     "unmatchedScholarTitles": [
-      "Integrated Virus Detection and Optical Trapping with a Plasmonic Bowtie Nanoantenna: Performance in Scattering Biological Media"
+      "Integrated Virus Detection and Optical Trapping with a Plasmonic Bowtie Nanoantenna: Performance in Scattering Biological Media",
+      "Unlocking High-Efficiency in Low-Mobility Materials: A Bio-Inspired Photovoltaic Nano-architecture for Integrated Light Funneling and Convergent Charge Collection"
     ],
-    "unmatchedCvPublications": [
-      "Computational design rules for grayscale LWIR signature control in a voltage-programmable VO2 metasurface",
-      "Anapole mediated superchiral field enhancement in a graphene hybridized asymmetric split-ring resonator metasurface: Design and terahertz thin-film characterization limits",
-      "Dual-function gold bowtie nanoantenna for NIR photothermal conversion and label-free plasmonic detection: A coupled FDTD-FEM design study"
-    ],
-    "coverageRatio": 0.8888888888888888,
+    "unmatchedCvPublications": [],
+    "coverageRatio": 0.8461538461538461,
     "profileUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ",
     "authorName": "Minhaz Mahmood",
     "warnings": [],
@@ -71,7 +81,7 @@
       "doiUrl": "https://doi.org/10.1016/j.solener.2024.112806",
       "publisherUrl": "https://www.sciencedirect.com/science/article/abs/pii/S0038092X24005012",
       "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:u5HHmVD_uO8C",
-      "citations": 41,
+      "citations": 54,
       "topics": [
         "Cu-doped SrTiO3",
         "Electron transport layer",
@@ -112,7 +122,7 @@
       "doiUrl": "https://doi.org/10.1039/D4SE00958D",
       "publisherUrl": "https://pubs.rsc.org/en/content/articlelanding/2024/se/d4se00958d",
       "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:u-x6o8ySG0sC",
-      "citations": 20,
+      "citations": 27,
       "topics": [
         "Lead-free perovskites",
         "SCAPS-1D",
@@ -149,7 +159,7 @@
       "doiUrl": "https://doi.org/10.1039/D5TA08034G",
       "publisherUrl": "https://pubs.rsc.org/en/content/articlelanding/2026/ta/d5ta08034g",
       "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:Tyk-4Ss8FVUC",
-      "citations": 1,
+      "citations": 2,
       "topics": [
         "Plasmonics",
         "Photon management",
@@ -202,40 +212,45 @@
     2024
   ],
   "latest": {
-    "slug": "dielectric-shells-as-resonant-mode-tuners-unlocking-superior-visible-spectrum-photon-capture-in-plasmonic-perovskite-solar-cells",
-    "key": "dielectricshellsasresonantmodetunersunlockingsuperiorvisiblespectrumphotoncaptureinplasmonicperovskitesolarcells",
-    "title": "Dielectric shells as resonant mode tuners: unlocking superior visible-spectrum photon capture in plasmonic perovskite solar cells",
-    "shortTitle": "Dielectric shells as resonant mode tuners",
+    "slug": "optimizing-amorphous-batio3-as-an-electron-transport-layer-a-study-of-competing-optical-and-electronic-properties-under-low-power-sputtering",
+    "key": "optimizingamorphousbatio3asanelectrontransportlayerastudyofcompetingopticalandelectronicpropertiesunderlowpowersputtering",
+    "title": "Optimizing amorphous BaTiO3 as an electron transport layer: A study of competing optical and electronic properties under low-power sputtering",
+    "shortTitle": "Optimizing amorphous BaTiO3 as an electron transport layer",
     "authors": [
       "Minhaz Mahmood",
+      "Islam M.T.",
+      "Alawad D.M.A.",
+      "Alenezi A.M.",
+      "Alkhrijah Y.",
+      "Alam M.N.E.",
       "et al."
     ],
-    "authorsLabel": "Minhaz Mahmood, et al.",
+    "authorsLabel": "Minhaz Mahmood, Islam M.T., Alawad D.M.A., Alenezi A.M., Alkhrijah Y., Alam M.N.E., et al.",
     "selfAuthors": [
       "Minhaz Mahmood"
     ],
     "authorRole": "first",
-    "venue": "Journal of Materials Chemistry A",
+    "venue": "Solar Energy",
     "year": 2026,
     "category": "journal",
-    "doi": "10.1039/D5TA08034G",
-    "doiUrl": "https://doi.org/10.1039/D5TA08034G",
-    "publisherUrl": "https://pubs.rsc.org/en/content/articlelanding/2026/ta/d5ta08034g",
-    "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:Tyk-4Ss8FVUC",
-    "citations": 1,
+    "doi": "10.1016/j.solener.2025.114148",
+    "doiUrl": "https://doi.org/10.1016/j.solener.2025.114148",
+    "publisherUrl": "https://www.sciencedirect.com/science/article/abs/pii/S0038092X25009119",
+    "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:IjCSPb-OGe4C",
+    "citations": 3,
     "topics": [
-      "Plasmonics",
-      "Photon management",
-      "Perovskite solar cells"
+      "BaTiO3",
+      "Electron transport layer",
+      "Sputtering"
     ],
-    "summary": "Introduces dielectric-shell resonant tuning to improve visible-spectrum photon capture in plasmonic perovskite solar-cell architectures.",
-    "featured": true,
-    "sourceTitle": "Dielectric shells as resonant mode tuners: unlocking superior visible-spectrum photon capture in plasmonic perovskite solar cells",
+    "summary": "Balances optical and electronic tradeoffs in amorphous BaTiO3 transport layers fabricated under low-power sputtering conditions.",
+    "featured": false,
+    "sourceTitle": "Optimizing amorphous BaTiO3 as an electron transport layer: A study of competing optical and electronic properties under low-power sputtering",
     "abstract": "",
     "scholarMatch": {
       "matched": true,
       "matchType": "exact",
-      "scholarTitle": "Dielectric shells as resonant mode tuners: unlocking superior visible-spectrum photon capture in plasmonic perovskite solar cells"
+      "scholarTitle": "Optimizing amorphous BaTiO3 as an electron transport Layer: A study of competing optical and electronic properties under Low-Power sputtering"
     }
   },
   "mostCited": {
@@ -264,7 +279,7 @@
     "doiUrl": "https://doi.org/10.1016/j.solener.2024.112806",
     "publisherUrl": "https://www.sciencedirect.com/science/article/abs/pii/S0038092X24005012",
     "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:u5HHmVD_uO8C",
-    "citations": 41,
+    "citations": 54,
     "topics": [
       "Cu-doped SrTiO3",
       "Electron transport layer",
@@ -281,43 +296,6 @@
     }
   },
   "items": [
-    {
-      "slug": "dielectric-shells-as-resonant-mode-tuners-unlocking-superior-visible-spectrum-photon-capture-in-plasmonic-perovskite-solar-cells",
-      "key": "dielectricshellsasresonantmodetunersunlockingsuperiorvisiblespectrumphotoncaptureinplasmonicperovskitesolarcells",
-      "title": "Dielectric shells as resonant mode tuners: unlocking superior visible-spectrum photon capture in plasmonic perovskite solar cells",
-      "shortTitle": "Dielectric shells as resonant mode tuners",
-      "authors": [
-        "Minhaz Mahmood",
-        "et al."
-      ],
-      "authorsLabel": "Minhaz Mahmood, et al.",
-      "selfAuthors": [
-        "Minhaz Mahmood"
-      ],
-      "authorRole": "first",
-      "venue": "Journal of Materials Chemistry A",
-      "year": 2026,
-      "category": "journal",
-      "doi": "10.1039/D5TA08034G",
-      "doiUrl": "https://doi.org/10.1039/D5TA08034G",
-      "publisherUrl": "https://pubs.rsc.org/en/content/articlelanding/2026/ta/d5ta08034g",
-      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:Tyk-4Ss8FVUC",
-      "citations": 1,
-      "topics": [
-        "Plasmonics",
-        "Photon management",
-        "Perovskite solar cells"
-      ],
-      "summary": "Introduces dielectric-shell resonant tuning to improve visible-spectrum photon capture in plasmonic perovskite solar-cell architectures.",
-      "featured": true,
-      "sourceTitle": "Dielectric shells as resonant mode tuners: unlocking superior visible-spectrum photon capture in plasmonic perovskite solar cells",
-      "abstract": "",
-      "scholarMatch": {
-        "matched": true,
-        "matchType": "exact",
-        "scholarTitle": "Dielectric shells as resonant mode tuners: unlocking superior visible-spectrum photon capture in plasmonic perovskite solar cells"
-      }
-    },
     {
       "slug": "optimizing-amorphous-batio3-as-an-electron-transport-layer-a-study-of-competing-optical-and-electronic-properties-under-low-power-sputtering",
       "key": "optimizingamorphousbatio3asanelectrontransportlayerastudyofcompetingopticalandelectronicpropertiesunderlowpowersputtering",
@@ -344,7 +322,7 @@
       "doiUrl": "https://doi.org/10.1016/j.solener.2025.114148",
       "publisherUrl": "https://www.sciencedirect.com/science/article/abs/pii/S0038092X25009119",
       "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:IjCSPb-OGe4C",
-      "citations": 0,
+      "citations": 3,
       "topics": [
         "BaTiO3",
         "Electron transport layer",
@@ -361,10 +339,10 @@
       }
     },
     {
-      "slug": "computational-design-rules-for-grayscale-lwir-signature-control-in-a-voltage-programmable-vo2-metasurface",
-      "key": "computationaldesignrulesforgrayscalelwirsignaturecontrolinavoltageprogrammablevo2metasurface",
-      "title": "Computational design rules for grayscale LWIR signature control in a voltage-programmable VO2 metasurface",
-      "shortTitle": "Computational design rules for grayscale LWIR signature control in a voltage-programmable VO2 metasurface",
+      "slug": "dielectric-shells-as-resonant-mode-tuners-unlocking-superior-visible-spectrum-photon-capture-in-plasmonic-perovskite-solar-cells",
+      "key": "dielectricshellsasresonantmodetunersunlockingsuperiorvisiblespectrumphotoncaptureinplasmonicperovskitesolarcells",
+      "title": "Dielectric shells as resonant mode tuners: unlocking superior visible-spectrum photon capture in plasmonic perovskite solar cells",
+      "shortTitle": "Dielectric shells as resonant mode tuners",
       "authors": [
         "Minhaz Mahmood",
         "et al."
@@ -374,65 +352,27 @@
         "Minhaz Mahmood"
       ],
       "authorRole": "first",
-      "venue": "Materials & Design",
+      "venue": "Journal of Materials Chemistry A",
       "year": 2026,
       "category": "journal",
-      "doi": "10.1016/j.matdes.2026.117471",
-      "doiUrl": "https://doi.org/10.1016/j.matdes.2026.117471",
-      "publisherUrl": "https://www.sciencedirect.com/science/article/pii/S0264127526020472",
-      "scholarUrl": "",
-      "citations": null,
+      "doi": "10.1039/D5TA08034G",
+      "doiUrl": "https://doi.org/10.1039/D5TA08034G",
+      "publisherUrl": "https://pubs.rsc.org/en/content/articlelanding/2026/ta/d5ta08034g",
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:Tyk-4Ss8FVUC",
+      "citations": 2,
       "topics": [
-        "VO2 metasurfaces",
-        "Infrared photonics",
-        "Computational design"
+        "Plasmonics",
+        "Photon management",
+        "Perovskite solar cells"
       ],
-      "summary": "",
-      "featured": false,
-      "sourceTitle": "Computational design rules for grayscale LWIR signature control in a voltage-programmable VO2 metasurface",
+      "summary": "Introduces dielectric-shell resonant tuning to improve visible-spectrum photon capture in plasmonic perovskite solar-cell architectures.",
+      "featured": true,
+      "sourceTitle": "Dielectric shells as resonant mode tuners: unlocking superior visible-spectrum photon capture in plasmonic perovskite solar cells",
       "abstract": "",
       "scholarMatch": {
-        "matched": false,
-        "matchType": "none",
-        "scholarTitle": ""
-      }
-    },
-    {
-      "slug": "anapole-mediated-superchiral-field-enhancement-in-a-graphene-hybridized-asymmetric-split-ring-resonator-metasurface-design-and-terahertz-thin-film-characterization-limits",
-      "key": "anapolemediatedsuperchiralfieldenhancementinagraphenehybridizedasymmetricsplitringresonatormetasurfacedesignandterahertzthinfilmcharacterizationlimits",
-      "title": "Anapole mediated superchiral field enhancement in a graphene hybridized asymmetric split-ring resonator metasurface: Design and terahertz thin-film characterization limits",
-      "shortTitle": "Anapole mediated superchiral field enhancement in a graphene hybridized asymmetric split-ring resonator metasurface",
-      "authors": [
-        "K. Noor",
-        "Minhaz Mahmood",
-        "et al."
-      ],
-      "authorsLabel": "K. Noor, Minhaz Mahmood, et al.",
-      "selfAuthors": [
-        "Minhaz Mahmood"
-      ],
-      "authorRole": "co",
-      "venue": "Materials Today Communications",
-      "year": 2026,
-      "category": "journal",
-      "doi": "10.1016/j.mtcomm.2026.116342",
-      "doiUrl": "https://doi.org/10.1016/j.mtcomm.2026.116342",
-      "publisherUrl": "https://www.sciencedirect.com/science/article/pii/S2352492826017319",
-      "scholarUrl": "",
-      "citations": null,
-      "topics": [
-        "Terahertz metasurfaces",
-        "Superchiral fields",
-        "Graphene"
-      ],
-      "summary": "",
-      "featured": false,
-      "sourceTitle": "Anapole mediated superchiral field enhancement in a graphene hybridized asymmetric split-ring resonator metasurface: Design and terahertz thin-film characterization limits",
-      "abstract": "",
-      "scholarMatch": {
-        "matched": false,
-        "matchType": "none",
-        "scholarTitle": ""
+        "matched": true,
+        "matchType": "exact",
+        "scholarTitle": "Dielectric shells as resonant mode tuners: unlocking superior visible-spectrum photon capture in plasmonic perovskite solar cells"
       }
     },
     {
@@ -456,8 +396,8 @@
       "doi": "10.1016/j.mtcomm.2026.115815",
       "doiUrl": "https://doi.org/10.1016/j.mtcomm.2026.115815",
       "publisherUrl": "https://www.sciencedirect.com/science/article/pii/S2352492826012043",
-      "scholarUrl": "",
-      "citations": null,
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:YsMSGLbcyi4C",
+      "citations": 1,
       "topics": [
         "Bowtie nanoantenna",
         "Photothermal conversion",
@@ -468,9 +408,84 @@
       "sourceTitle": "Dual-function gold bowtie nanoantenna for NIR photothermal conversion and label-free plasmonic detection: A coupled FDTD-FEM design study",
       "abstract": "",
       "scholarMatch": {
-        "matched": false,
-        "matchType": "none",
-        "scholarTitle": ""
+        "matched": true,
+        "matchType": "exact",
+        "scholarTitle": "Dual-function gold bowtie nanoantenna for NIR photothermal conversion and label-free plasmonic detection: A coupled FDTD-FEM design study"
+      }
+    },
+    {
+      "slug": "computational-design-rules-for-grayscale-lwir-signature-control-in-a-voltage-programmable-vo2-metasurface",
+      "key": "computationaldesignrulesforgrayscalelwirsignaturecontrolinavoltageprogrammablevo2metasurface",
+      "title": "Computational design rules for grayscale LWIR signature control in a voltage-programmable VO2 metasurface",
+      "shortTitle": "Computational design rules for grayscale LWIR signature control in a voltage-programmable VO2 metasurface",
+      "authors": [
+        "Minhaz Mahmood",
+        "et al."
+      ],
+      "authorsLabel": "Minhaz Mahmood, et al.",
+      "selfAuthors": [
+        "Minhaz Mahmood"
+      ],
+      "authorRole": "first",
+      "venue": "Materials & Design",
+      "year": 2026,
+      "category": "journal",
+      "doi": "10.1016/j.matdes.2026.117471",
+      "doiUrl": "https://doi.org/10.1016/j.matdes.2026.117471",
+      "publisherUrl": "https://www.sciencedirect.com/science/article/pii/S0264127526020472",
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:WF5omc3nYNoC",
+      "citations": null,
+      "topics": [
+        "VO2 metasurfaces",
+        "Infrared photonics",
+        "Computational design"
+      ],
+      "summary": "",
+      "featured": false,
+      "sourceTitle": "Computational design rules for grayscale LWIR signature control in a voltage-programmable VO2 metasurface",
+      "abstract": "",
+      "scholarMatch": {
+        "matched": true,
+        "matchType": "exact",
+        "scholarTitle": "Computational design rules for grayscale LWIR signature control in a voltage-programmable VO2 metasurface"
+      }
+    },
+    {
+      "slug": "anapole-mediated-superchiral-field-enhancement-in-a-graphene-hybridized-asymmetric-split-ring-resonator-metasurface-design-and-terahertz-thin-film-characterization-limits",
+      "key": "anapolemediatedsuperchiralfieldenhancementinagraphenehybridizedasymmetricsplitringresonatormetasurfacedesignandterahertzthinfilmcharacterizationlimits",
+      "title": "Anapole mediated superchiral field enhancement in a graphene hybridized asymmetric split-ring resonator metasurface: Design and terahertz thin-film characterization limits",
+      "shortTitle": "Anapole mediated superchiral field enhancement in a graphene hybridized asymmetric split-ring resonator metasurface",
+      "authors": [
+        "K. Noor",
+        "Minhaz Mahmood",
+        "et al."
+      ],
+      "authorsLabel": "K. Noor, Minhaz Mahmood, et al.",
+      "selfAuthors": [
+        "Minhaz Mahmood"
+      ],
+      "authorRole": "co",
+      "venue": "Materials Today Communications",
+      "year": 2026,
+      "category": "journal",
+      "doi": "10.1016/j.mtcomm.2026.116342",
+      "doiUrl": "https://doi.org/10.1016/j.mtcomm.2026.116342",
+      "publisherUrl": "https://www.sciencedirect.com/science/article/pii/S2352492826017319",
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:eQOLeE2rZwMC",
+      "citations": null,
+      "topics": [
+        "Terahertz metasurfaces",
+        "Superchiral fields",
+        "Graphene"
+      ],
+      "summary": "",
+      "featured": false,
+      "sourceTitle": "Anapole mediated superchiral field enhancement in a graphene hybridized asymmetric split-ring resonator metasurface: Design and terahertz thin-film characterization limits",
+      "abstract": "",
+      "scholarMatch": {
+        "matched": true,
+        "matchType": "exact",
+        "scholarTitle": "Anapole Mediated Superchiral Field Enhancement in a Graphene Hybridized Asymmetric Split-Ring Resonator Metasurface: Design and Terahertz Thin-Film Characterization Limits"
       }
     },
     {
@@ -500,7 +515,7 @@
       "doiUrl": "https://doi.org/10.1007/s12209-024-00423-z",
       "publisherUrl": "https://link.springer.com/article/10.1007/s12209-024-00423-z",
       "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:qjMakFHDy7sC",
-      "citations": 8,
+      "citations": 13,
       "topics": [
         "Perovskite solar cells",
         "BST",
@@ -542,7 +557,7 @@
       "doiUrl": "https://doi.org/10.1007/s10751-025-02248-1",
       "publisherUrl": "https://link.springer.com/article/10.1007/s10751-025-02248-1",
       "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:2osOgNQ5qMEC",
-      "citations": 4,
+      "citations": 7,
       "topics": [
         "Ink synthesis",
         "Flow reactor",
@@ -584,7 +599,7 @@
       "doiUrl": "https://doi.org/10.1016/j.solener.2024.112806",
       "publisherUrl": "https://www.sciencedirect.com/science/article/abs/pii/S0038092X24005012",
       "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:u5HHmVD_uO8C",
-      "citations": 41,
+      "citations": 54,
       "topics": [
         "Cu-doped SrTiO3",
         "Electron transport layer",
@@ -625,7 +640,7 @@
       "doiUrl": "https://doi.org/10.1039/D4SE00958D",
       "publisherUrl": "https://pubs.rsc.org/en/content/articlelanding/2024/se/d4se00958d",
       "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:u-x6o8ySG0sC",
-      "citations": 20,
+      "citations": 27,
       "topics": [
         "Lead-free perovskites",
         "SCAPS-1D",
@@ -667,7 +682,7 @@
       "doiUrl": "https://doi.org/10.1016/j.solener.2024.112987",
       "publisherUrl": "https://www.sciencedirect.com/science/article/abs/pii/S0038092X24006820",
       "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:d1gkVwhDpl0C",
-      "citations": 11,
+      "citations": 16,
       "topics": [
         "BST",
         "FDTD",
@@ -708,7 +723,7 @@
       "doiUrl": "https://doi.org/10.1007/s10751-024-02223-2",
       "publisherUrl": "https://link.springer.com/article/10.1007/s10751-024-02223-2",
       "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=yMHoydQAAAAJ&citation_for_view=yMHoydQAAAAJ:9yKSN-GCB0IC",
-      "citations": 1,
+      "citations": 3,
       "topics": [
         "ZnO",
         "SiC",

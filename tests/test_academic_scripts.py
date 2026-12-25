@@ -49,6 +49,34 @@ class ScholarParserTests(unittest.TestCase):
             self.assertEqual(list(Path(directory).glob("*.tmp")), [])
 
 
+class YearlyCitationTests(unittest.TestCase):
+    def test_histogram_bars_map_by_z_index_and_missing_years_are_zero(self):
+        html = """
+        <div class="gsc_md_hist_b">
+          <span class="gsc_g_t">2022</span><span class="gsc_g_t">2023</span>
+          <span class="gsc_g_t">2024</span><span class="gsc_g_t">2025</span>
+          <a class="gsc_g_a" style="right:200px;height:20px;z-index:4"><span class="gsc_g_al">2</span></a>
+          <a class="gsc_g_a" style="right:120px;height:40px;z-index:2"><span class="gsc_g_al">30</span></a>
+          <a class="gsc_g_a" style="right:80px;height:60px;z-index:1"><span class="gsc_g_al">41</span></a>
+        </div>"""
+        series = sync_scholar.parse_yearly_citations(BeautifulSoup(html, "html.parser"))
+        self.assertEqual(series, [
+            {"year": 2022, "citations": 2},
+            {"year": 2023, "citations": 0},
+            {"year": 2024, "citations": 30},
+            {"year": 2025, "citations": 41},
+        ])
+
+    def test_legacy_markup_without_z_index_and_empty_histogram(self):
+        legacy = """<div id="gsc_g_x"><span class="gsc_g_t">2024</span><span class="gsc_g_t">2025</span></div>
+        <div id="gsc_g_bars"><a class="gsc_g_a"><span class="gsc_g_al">5</span></a><a class="gsc_g_a"><span class="gsc_g_al">9</span></a></div>"""
+        self.assertEqual(
+            sync_scholar.parse_yearly_citations(BeautifulSoup(legacy, "html.parser")),
+            [{"year": 2024, "citations": 5}, {"year": 2025, "citations": 9}],
+        )
+        self.assertEqual(sync_scholar.parse_yearly_citations(BeautifulSoup("<div></div>", "html.parser")), [])
+
+
 class PdfRendererTests(unittest.TestCase):
     def test_failed_tex_compile_preserves_existing_pdf(self):
         with tempfile.TemporaryDirectory() as directory:
