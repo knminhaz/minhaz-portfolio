@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T18:32:51.859Z",
+  "generatedAt": "2026-12-25T03:48:47.088Z",
   "source": {
     "cv": "assets/CV_2026.tex",
     "scholar": "google_scholar_browser_session",
@@ -13,6 +13,7 @@
     "totalCitations": 87,
     "hIndex": 4,
     "i10Index": 3,
+    "citationsPerYear": [],
     "lastSyncedAt": "2026-07-03T12:04:39Z",
     "syncStatus": "fresh",
     "scholarSource": "google_scholar_browser_session",
