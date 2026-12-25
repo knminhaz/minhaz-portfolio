@@ -723,62 +723,151 @@ kbd {
 
 .research-visual {
   position: relative;
-  display: grid;
-  place-items: center;
-  height: 148px;
+  padding: 14px 16px 10px;
   border-bottom: 1px solid var(--rule);
-  background:
-    linear-gradient(var(--card), transparent 40%),
-    repeating-linear-gradient(0deg, transparent 0 15px, color-mix(in srgb, var(--rule) 70%, transparent) 15px 16px),
-    repeating-linear-gradient(90deg, transparent 0 15px, color-mix(in srgb, var(--rule) 70%, transparent) 15px 16px),
-    var(--accent-wash);
+  background: color-mix(in srgb, var(--band) 55%, var(--card));
 }
 
-.research-visual img {
+.research-visual > img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  max-height: 220px;
+  object-fit: contain;
 }
 
 .research-number {
   position: absolute;
-  top: 12px;
-  left: 16px;
+  top: 10px;
+  right: 14px;
   font-family: var(--font-sans);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--muted);
 }
 
+.research-figure {
+  margin: 0;
+}
+
 .research-diagram {
-  width: min(80%, 260px);
+  display: block;
+  width: 100%;
+  max-width: 460px;
   height: auto;
-  overflow: visible;
-  transition: transform 0.5s var(--ease);
+  margin: 0 auto;
 }
 
-@media (hover: hover) {
-  .research-card:hover .research-diagram,
-  .ongoing-card:hover .research-diagram {
-    transform: scale(1.04);
-  }
+.research-caption {
+  max-width: 460px;
+  margin: 6px auto 0;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--muted);
 }
 
-.research-diagram * {
-  vector-effect: non-scaling-stroke;
+/* Schematic palette: one material = one colour in every diagram. */
+.research-diagram {
+  --mat-glass: #e2ebf1;
+  --mat-tco: #b5c7d6;
+  --mat-etl: var(--accent);
+  --mat-pvk: #3b3542;
+  --mat-htl: #d9c27c;
+  --mat-au: #c9a23f;
+  --mat-shell: #cfe2ec;
+  --mat-substrate: #ece8de;
+  --mat-graphene: #dfe3e8;
+  --mat-texture: #c7d9e6;
+  --mat-ag: #c5ced6;
+  --mat-bi: #6f8fb3;
+  --atom-cs: #2f8f83;
+  --atom-br: #8b4a2b;
+  --ray: #c77c12;
+  --carrier-e: #5aa0e6;
+  --carrier-h: #f08a7a;
+  --box-optical: #fbf1dc;
+  --box-electrical: #e4edf6;
+  --box-thermal: #f7e2dc;
 }
 
-.dg-line { fill: none; stroke: var(--ink-2); stroke-width: 1.4; stroke-linecap: round; }
-.dg-dash { stroke-dasharray: 4 4; opacity: 0.6; }
-.dg-accent { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.dg-soft { fill: var(--card); stroke: var(--rule-strong); stroke-width: 1; }
-.dg-fill { fill: color-mix(in srgb, var(--accent) 22%, var(--card)); stroke: color-mix(in srgb, var(--accent) 55%, var(--card)); stroke-width: 1; }
-.dg-strong { fill: var(--accent); stroke: var(--accent); stroke-width: 1; }
-.dg-glow { fill: color-mix(in srgb, var(--accent) 10%, transparent); stroke: none; }
-.dg-dot { fill: var(--ink-2); }
-.dg-label { fill: var(--muted); font-family: var(--font-sans); font-size: 9px; }
-.dg-label-invert { fill: var(--bg); }
+:root[data-theme='dark'] .research-diagram {
+  --mat-glass: #2d3842;
+  --mat-tco: #46596b;
+  --mat-pvk: #2c2433;
+  --mat-htl: #9e8a52;
+  --mat-shell: #50707f;
+  --mat-substrate: #2b2d33;
+  --mat-graphene: #33373e;
+  --mat-texture: #3f5566;
+  --mat-ag: #8f99a3;
+  --mat-bi: #4f74a0;
+  --atom-cs: #3fb3a4;
+  --atom-br: #c27650;
+  --ray: #f0b04a;
+  --box-optical: #3a3220;
+  --box-electrical: #22303e;
+  --box-thermal: #3d2723;
+}
+
+.dg-layer { stroke: color-mix(in srgb, var(--ink) 35%, transparent); stroke-width: 0.6; }
+.mat-glass { fill: var(--mat-glass); }
+.mat-tco { fill: var(--mat-tco); }
+.mat-etl { fill: var(--mat-etl); }
+.mat-pvk { fill: var(--mat-pvk); }
+.mat-htl { fill: var(--mat-htl); }
+.mat-au { fill: var(--mat-au); }
+.mat-shell { fill: var(--mat-shell); }
+.mat-substrate { fill: var(--mat-substrate); }
+.mat-graphene { fill: var(--mat-graphene); }
+.mat-texture { fill: var(--mat-texture); }
+.mat-ag { fill: var(--mat-ag); }
+.mat-bi { fill: var(--mat-bi); }
+.mat-optical { fill: var(--box-optical); }
+.mat-electrical { fill: var(--box-electrical); }
+.mat-thermal { fill: var(--box-thermal); }
+
+.dg-label { fill: var(--ink-2); font-family: var(--font-sans); font-size: 9px; }
+.dg-small { font-size: 8px; }
+.dg-label-strong { fill: var(--ink); font-weight: 600; }
+.dg-label-italic { font-family: var(--font-serif); font-style: italic; }
+.dg-on-dark { fill: #f1eee8; font-family: var(--font-sans); font-size: 8px; }
+.dg-panel { fill: var(--ink); font-family: var(--font-sans); font-size: 9px; font-weight: 700; }
+.dg-leader { fill: none; stroke: var(--muted); stroke-width: 0.7; }
+.dg-leader-light { fill: none; stroke: #f1eee8; stroke-width: 0.7; opacity: 0.8; }
+.dg-line { fill: none; stroke: var(--ink-2); stroke-width: 1; }
+.dg-ray { fill: none; stroke: var(--ray); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.dg-ray-in { stroke-width: 1; opacity: 0.8; }
+.dg-ray-weak { stroke-width: 0.9; stroke-dasharray: 2.5 2.5; opacity: 0.8; }
+.dg-carrier-e { fill: none; stroke: var(--carrier-e); stroke-width: 1.3; }
+.dg-carrier-h { fill: none; stroke: var(--carrier-h); stroke-width: 1.3; }
+.dg-hotspot { fill: var(--ray); opacity: 0.55; }
+.dg-contour { fill: none; stroke: var(--ray); stroke-width: 0.8; stroke-dasharray: 2 2; opacity: 0.85; }
+.dg-hotspot-core { fill: var(--ray); }
+.dg-pixel { fill: var(--ink); stroke: color-mix(in srgb, var(--ink) 45%, transparent); stroke-width: 0.6; }
+.dg-ring { fill: none; stroke: var(--mat-au); stroke-width: 6; }
+.dg-wire { fill: none; stroke: var(--mat-au); stroke-width: 1.2; }
+.dg-source { fill: var(--card); stroke: var(--ink-2); stroke-width: 0.8; }
+.dg-honeycomb { fill: none; stroke: color-mix(in srgb, var(--ink) 18%, transparent); stroke-width: 0.5; }
+.dg-tag { fill: var(--mat-graphene); }
+.dg-octahedron { stroke: color-mix(in srgb, var(--ink) 45%, transparent); stroke-width: 0.6; }
+.dg-octahedron-edge { fill: none; stroke: color-mix(in srgb, var(--ink) 30%, transparent); stroke-width: 0.5; }
+.atom-cs { fill: var(--atom-cs); stroke: var(--card); stroke-width: 0.8; }
+.atom-br { fill: var(--atom-br); }
+.dg-index { fill: var(--ink); }
+.dg-guide { stroke-dasharray: 2 2; }
+.dg-index-frame { fill: none; stroke: var(--muted); stroke-width: 0.6; }
+.dg-box { stroke: color-mix(in srgb, var(--ink) 35%, transparent); stroke-width: 0.7; }
+.dg-box-title { fill: var(--ink); font-family: var(--font-sans); font-size: 10px; font-weight: 600; }
+.dg-flow { fill: none; stroke: var(--accent); stroke-width: 1.3; stroke-linejoin: round; }
+.dg-flow-back { stroke-dasharray: 4 3; }
+
+/* Phones render the 320-unit diagrams at ~300 px: one step larger keeps labels legible. */
+@media (max-width: 480px) {
+  .dg-label, .dg-panel { font-size: 10px; }
+  .dg-small, .dg-on-dark { font-size: 9px; }
+  .dg-box-title { font-size: 11px; }
+  .research-visual { padding: 12px 8px 10px; }
+}
 
 .research-body {
   padding: 20px 22px 18px;
@@ -908,24 +997,12 @@ kbd {
 }
 
 .ongoing-card {
-  display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
-  gap: 18px;
-  align-items: start;
-  padding: 18px;
+  overflow: hidden;
   scroll-margin-top: calc(var(--header-h) + 16px);
 }
 
-.ongoing-visual {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  border-radius: 8px;
-  background: var(--accent-wash);
-}
-
-.ongoing-visual .research-diagram {
-  width: 92%;
+.ongoing-card .research-body {
+  padding: 16px 20px 18px;
 }
 
 .ongoing-card .status-badge {
@@ -1671,14 +1748,6 @@ kbd {
     font-size: 1.7rem;
   }
 
-  .ongoing-card {
-    grid-template-columns: 72px minmax(0, 1fr);
-    gap: 14px;
-  }
-
-  .research-visual {
-    height: 124px;
-  }
 
   .modal {
     margin-top: 8vh;

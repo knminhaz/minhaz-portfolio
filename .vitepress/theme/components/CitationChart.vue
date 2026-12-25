@@ -44,14 +44,14 @@ function barPath(bar: { x: number; y: number; width: number; height: number }) {
   const base = top + height
   return `M${x},${base}V${top + r}Q${x},${top} ${x + r},${top}H${x + width - r}Q${x + width},${top} ${x + width},${top + r}V${base}Z`
 }
-const total = computed(() => props.series.reduce((sum, point) => sum + point.citations, 0))
 </script>
 
 <template>
   <figure v-if="series.length" class="citation-chart">
     <figcaption class="citation-chart-caption">
       <span class="label">Citations per year</span>
-      <span class="muted small">{{ total }} citations, {{ series[0].year }}–{{ series.at(-1)?.year }}</span>
+      <!-- Scholar's yearly bars can sum to slightly less than the profile total (undated citations), so no sum is shown. -->
+      <span class="muted small">{{ series[0].year }}–{{ series.at(-1)?.year }}, Google Scholar</span>
     </figcaption>
     <div class="citation-chart-plot">
       <svg :viewBox="`0 0 ${WIDTH} ${HEIGHT}`" role="img" :aria-label="`Bar chart of citations per year from ${series[0].year} to ${series.at(-1)?.year}`" @mouseleave="hovered = null">

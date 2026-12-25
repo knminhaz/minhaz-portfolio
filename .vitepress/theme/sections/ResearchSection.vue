@@ -122,8 +122,11 @@ onBeforeUnmount(() => window.removeEventListener(SHOW_RESEARCH_EVENT, showProjec
       </div>
       <ul class="ongoing-grid">
         <li v-for="project in ongoing" :id="`research-${project.id}`" :key="project.id" class="card ongoing-card" tabindex="-1">
-          <div class="ongoing-visual"><ResearchDiagram :kind="project.diagram" /></div>
-          <div>
+          <div class="research-visual">
+            <img v-if="project.figure" :src="figureSrc(project.figure.src)" :alt="project.figure.alt" loading="lazy" decoding="async" />
+            <ResearchDiagram v-else :kind="project.diagram" />
+          </div>
+          <div class="research-body">
             <p class="status-badge"><span aria-hidden="true" />In progress</p>
             <h4 class="card-title" data-focus-target tabindex="-1" v-html="formatChem(project.title)" />
             <p class="card-text" v-html="formatChem(`${project.question} ${project.approach}`)" />
