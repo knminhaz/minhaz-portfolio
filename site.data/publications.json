@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T06:06:00.230Z",
+  "generatedAt": "2026-12-25T06:11:36.574Z",
   "source": {
     "cv": "assets/CV_2026.tex",
     "scholar": "google_scholar_browser_session",
@@ -93,7 +93,7 @@
       "ranking": {
         "quartile": "Q1",
         "source": "SCImago Journal Rank",
-        "year": 2024
+        "year": 2025
       },
       "impact": {
         "year": 2025,
@@ -147,7 +147,11 @@
       ],
       "authorRole": "co",
       "authorPosition": "middle",
-      "ranking": null,
+      "ranking": {
+        "quartile": "Q2",
+        "source": "SCImago Journal Rank",
+        "year": 2025
+      },
       "impact": {
         "year": 2025,
         "value": 4.6,
@@ -200,7 +204,7 @@
       "ranking": {
         "quartile": "Q1",
         "source": "SCImago Journal Rank",
-        "year": 2024
+        "year": 2025
       },
       "impact": {
         "year": 2025,
@@ -293,7 +297,7 @@
     "ranking": {
       "quartile": "Q1",
       "source": "SCImago Journal Rank",
-      "year": 2024
+      "year": 2025
     },
     "impact": {
       "year": 2025,
@@ -350,7 +354,7 @@
     "ranking": {
       "quartile": "Q1",
       "source": "SCImago Journal Rank",
-      "year": 2024
+      "year": 2025
     },
     "impact": {
       "year": 2025,
@@ -406,7 +410,7 @@
       "ranking": {
         "quartile": "Q1",
         "source": "SCImago Journal Rank",
-        "year": 2024
+        "year": 2025
       },
       "impact": {
         "year": 2025,
@@ -460,7 +464,7 @@
       "ranking": {
         "quartile": "Q1",
         "source": "SCImago Journal Rank",
-        "year": 2024
+        "year": 2025
       },
       "impact": {
         "year": 2025,
@@ -514,7 +518,7 @@
       "ranking": {
         "quartile": "Q1",
         "source": "SCImago Journal Rank",
-        "year": 2024
+        "year": 2025
       },
       "impact": {
         "year": 2025,
@@ -613,7 +617,7 @@
       "ranking": {
         "quartile": "Q1",
         "source": "SCImago Journal Rank",
-        "year": 2024
+        "year": 2025
       },
       "impact": {
         "year": 2025,
@@ -669,7 +673,7 @@
       "ranking": {
         "quartile": "Q1",
         "source": "SCImago Journal Rank",
-        "year": 2024
+        "year": 2025
       },
       "impact": {
         "year": 2025,
@@ -726,7 +730,7 @@
       "ranking": {
         "quartile": "Q1",
         "source": "SCImago Journal Rank",
-        "year": 2024
+        "year": 2025
       },
       "impact": {
         "year": 2025,
@@ -781,7 +785,11 @@
       ],
       "authorRole": "co",
       "authorPosition": "middle",
-      "ranking": null,
+      "ranking": {
+        "quartile": "Q2",
+        "source": "SCImago Journal Rank",
+        "year": 2025
+      },
       "impact": null,
       "venue": "Interactions",
       "year": 2025,
@@ -877,7 +885,7 @@
       "ranking": {
         "quartile": "Q1",
         "source": "SCImago Journal Rank",
-        "year": 2024
+        "year": 2025
       },
       "impact": {
         "year": 2025,
@@ -931,7 +939,11 @@
       ],
       "authorRole": "co",
       "authorPosition": "middle",
-      "ranking": null,
+      "ranking": {
+        "quartile": "Q2",
+        "source": "SCImago Journal Rank",
+        "year": 2025
+      },
       "impact": {
         "year": 2025,
         "value": 4.6,
@@ -986,7 +998,7 @@
       "ranking": {
         "quartile": "Q1",
         "source": "SCImago Journal Rank",
-        "year": 2024
+        "year": 2025
       },
       "impact": {
         "year": 2025,
@@ -1039,7 +1051,11 @@
       ],
       "authorRole": "co",
       "authorPosition": "middle",
-      "ranking": null,
+      "ranking": {
+        "quartile": "Q2",
+        "source": "SCImago Journal Rank",
+        "year": 2025
+      },
       "impact": null,
       "venue": "Interactions",
       "year": 2024,
