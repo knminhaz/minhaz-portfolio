@@ -19,6 +19,9 @@ export interface ResearchProject {
   approach: string
   contribution: string
   methods: string[]
+  summary: string
+  figure: { src: string; alt: string } | null
+  diagram: '' | 'layers' | 'nanoparticle' | 'metasurface' | 'lattice' | 'waves' | 'pipeline'
   publications: ResearchPublicationEvidence[]
 }
 

@@ -8,10 +8,11 @@ The scripts in this directory build, validate and maintain the data behind the s
 |---|---|
 | `assets/CV_2026.tex` | CV entries the website parses: experience, education, skills, grants, publications, awards |
 | `data/profile.json` | Career stage, headline, affiliation, research statement, thesis, availability, contact, privacy, CV documents |
-| `data/research.json` | Research themes (question / approach / contribution / methods) and the publication slugs supporting them |
+| `data/research.json` | Research themes (question / approach / contribution / methods, optional `summary`, `diagram`, `figure`) and the publication slugs supporting them |
 | `data/news.json` | Dated news items (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`) |
+| `data/talks.json`, `teaching.json`, `service.json`, `methods.json` | Optional CV / Research blocks, hidden while empty (field reference in the main README) |
 | `data/publication-overrides.json` | DOI, authors, topics, summaries and featured flags the TeX does not carry |
-| `site.data/scholar.json` | Last good Google Scholar snapshot (citations, h-index) |
+| `site.data/scholar.json` | Last good Google Scholar snapshot (citations, h-index, citations per year) |
 | `assets/*_CV_v3_1.tex` | TeX sources of the downloadable PDFs (listed under `cvDocuments`) |
 
 `site.data/cv.json`, `publications.json` and `scholar-diagnostics.json` are generated. They are rewritten only when their content changes (a new `generatedAt` alone does not count), which keeps git diffs meaningful.

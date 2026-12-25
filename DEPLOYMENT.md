@@ -66,7 +66,7 @@ The site already emits schema.org `Person` and `ScholarlyArticle` structured dat
 
 ## Keeping it updated without hassle
 
-**From any browser, no installs:** open the repository on GitHub, press `.` to open the web editor (or use the pencil icon on a file), edit `data/news.json`, `data/profile.json` or `data/research.json`, and commit. The site redeploys in about two minutes. If a JSON mistake breaks validation, the deploy stops and the live site stays as it was. GitHub emails you about the failed run.
+**From any browser, no installs:** open the repository on GitHub, press `.` to open the web editor (or use the pencil icon on a file), edit `data/news.json`, `data/profile.json`, `data/research.json` or one of the optional section files (`data/talks.json`, `data/teaching.json`, `data/service.json`, `data/methods.json`; formats in the README), and commit. An empty optional file simply keeps its block hidden. The site redeploys in about two minutes. If a JSON mistake breaks validation, the deploy stops and the live site stays as it was. GitHub emails you about the failed run.
 
 **On your computer**, for new papers and CV changes:
 
@@ -77,11 +77,13 @@ npm run check
 git add -A && git commit -m "Add new paper" && git push
 ```
 
-**Citations** refresh weekly by themselves. Google Scholar sometimes blocks cloud servers with a CAPTCHA. The Action then commits nothing and shows a warning, and the tooling never tries to get around the CAPTCHA. When that happens, run `npm run data:sync-scholar` (or `npm run data:sync-scholar:browser`) on your own computer and push.
+**Citations** refresh weekly by themselves. A live sync also stores citations per year, which switches on the citations-per-year chart in the Publications section; until then the chart stays hidden. Google Scholar sometimes blocks cloud servers with a CAPTCHA. The Action then commits nothing and shows a warning, and the tooling never tries to get around the CAPTCHA. When that happens, run `npm run data:sync-scholar` (or `npm run data:sync-scholar:browser`) on your own computer and push.
 
 **When the PhD is conferred:**
 1. `data/profile.json`: set `careerStage` to `phd-graduate` (or `postdoc` once appointed); update the role headlines, `affiliation`, `researchStatement`, `thesis.status` and `availability`; replace the student email with a permanent one.
 2. Update the education entry ("2023–present" becomes the award year) in the CV TeX files.
 3. `npm run og-image`, then `npm run check`, commit and push.
+
+**After a conference, a teaching term or a review:** add one entry to `data/talks.json`, `data/teaching.json` or `data/service.json` (from the GitHub web editor is fine). The CV section shows the new block on the next deploy.
 
 **Before an application deadline:** run `npm run data:validate:strict` and `npm run doctor` to catch missing DOIs, unknown citation counts, unbuilt PDFs or an empty `site.url`.

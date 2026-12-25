@@ -60,6 +60,7 @@ declare module 'virtual:publications-data' {
     totalCitations: number
     hIndex: number
     i10Index: number
+    citationsPerYear: { year: number; citations: number }[]
     lastSyncedAt: string | null
     syncStatus: string
     scholarSource: string
@@ -112,5 +113,10 @@ declare module 'virtual:profile-data' {
 
 declare module 'virtual:research-data' {
   const data: import('../theme/data/research').ResearchProject[]
+  export default data
+}
+
+declare module 'virtual:sections-data' {
+  const data: import('../theme/data/sections').OptionalSections
   export default data
 }

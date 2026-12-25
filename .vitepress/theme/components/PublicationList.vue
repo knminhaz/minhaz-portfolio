@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef } from 'vue'
+import CiteDialog from './CiteDialog.vue'
 import { PUBLICATIONS, PUBLICATION_METRICS, PUBLICATION_TOPICS, type PublicationRecord } from '../data/publications'
 import { PROFILE } from '../data/profile'
 import { formatChem } from '../utils/chem'
+import { SHOW_PUBLICATION_EVENT, focusAndHighlight } from '../utils/motion'
 // @ts-ignore
-import { buildBibtex, canExportBibtex } from '../../../lib/academic-data/bibtex.mjs'
+import { canCite } from '../../../lib/academic-data/citation.mjs'
 
 type Category = 'all' | 'journal' | 'preprint'
 type AbstractState = { open: boolean; text: string | null; loading: boolean; error: boolean }
@@ -17,7 +19,7 @@ const topic = ref('')
 const firstAuthorOnly = ref(false)
 const sort = ref<'year' | 'citations'>('year')
 const abstracts = reactive<Record<string, AbstractState>>({})
-const bibtexStatus = reactive<Record<string, { message: string; fallback: string }>>({})
+const citing = shallowRef<PublicationRecord | null>(null)
 
 const categories = computed(() =>
   (['all', 'journal', 'preprint'] as Category[])
@@ -111,17 +113,17 @@ function fullTextMailto(title: string) {
   return email ? `mailto:${email}?subject=${encodeURIComponent(`Full-text request: ${title}`)}` : ''
 }
 
-async function copyBibtex(publication: PublicationRecord) {
-  const entry = buildBibtex(publication)
-  try {
-    if (!navigator.clipboard) throw new Error('Clipboard API unavailable')
-    await navigator.clipboard.writeText(entry)
-    bibtexStatus[publication.key] = { message: 'BibTeX copied to clipboard.', fallback: '' }
-    window.setTimeout(() => { delete bibtexStatus[publication.key] }, 2500)
-  } catch {
-    bibtexStatus[publication.key] = { message: 'Copy failed. Select the entry below and copy it manually.', fallback: entry }
-  }
+// Opened from the quick search or a "Selected publications" card: clear filters that would hide it.
+async function showPublication(event: Event) {
+  const slug = (event as CustomEvent<string>).detail
+  if (!PUBLICATIONS.some((publication) => publication.slug === slug)) return
+  if (!filtered.value.some((publication) => publication.slug === slug)) resetFilters()
+  await nextTick()
+  focusAndHighlight(document.getElementById(`pub-${slug}`))
 }
+
+onMounted(() => window.addEventListener(SHOW_PUBLICATION_EVENT, showPublication))
+onBeforeUnmount(() => window.removeEventListener(SHOW_PUBLICATION_EVENT, showPublication))
 
 function citationLabel(count: number | null) {
   // Zero is stored as a real count (distinct from unknown) but not advertised.
@@ -177,12 +179,13 @@ function citationLabel(count: number | null) {
       · <button type="button" class="text-button" @click="resetFilters">Clear filters</button></template>
   </p>
 
+  <TransitionGroup name="pub-group" tag="div" class="pub-groups">
   <div v-for="group in groups" :key="group.heading || 'all'" class="pub-group">
     <h3 v-if="group.heading" class="pub-year">{{ group.heading }}</h3>
-    <ol class="pub-list">
-      <li v-for="publication in group.items" :id="`pub-${publication.slug}`" :key="publication.key" class="pub">
+    <TransitionGroup name="pub" tag="ol" class="pub-list">
+      <li v-for="publication in group.items" :id="`pub-${publication.slug}`" :key="publication.key" class="pub" tabindex="-1">
         <p class="pub-title">
-          <a :href="publication.doiUrl || publication.publisherUrl" target="_blank" rel="noopener noreferrer" v-html="formatChem(publication.title)" />
+          <a data-focus-target :href="publication.doiUrl || publication.publisherUrl" target="_blank" rel="noopener noreferrer" v-html="formatChem(publication.title)" />
         </p>
 
         <p class="pub-authors">
@@ -219,21 +222,12 @@ function citationLabel(count: number | null) {
           >{{ abstractState(publication.key).open ? 'Hide abstract' : 'Abstract' }}</button>
           <a v-if="publication.doiUrl" :href="publication.doiUrl" target="_blank" rel="noopener noreferrer">DOI</a>
           <a v-if="publication.publisherUrl" :href="publication.publisherUrl" target="_blank" rel="noopener noreferrer">Publisher</a>
-          <button v-if="canExportBibtex(publication)" type="button" class="text-button" @click="copyBibtex(publication)">BibTeX</button>
+          <button v-if="canCite(publication)" type="button" class="text-button cite-trigger" aria-haspopup="dialog" @click="citing = publication">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6" /></svg>
+            Cite<span class="visually-hidden">: {{ publication.title }}</span>
+          </button>
           <a v-if="fullTextMailto(publication.title)" :href="fullTextMailto(publication.title)">Request full text</a>
         </p>
-
-        <div v-if="bibtexStatus[publication.key]" class="pub-status" role="status">
-          {{ bibtexStatus[publication.key].message }}
-          <textarea
-            v-if="bibtexStatus[publication.key].fallback"
-            :value="bibtexStatus[publication.key].fallback"
-            readonly
-            rows="7"
-            aria-label="BibTeX entry"
-            @focus="($event.target as HTMLTextAreaElement).select()"
-          />
-        </div>
 
         <div v-if="abstractState(publication.key).open" :id="`abstract-${publication.slug}`" class="pub-abstract">
           <p v-if="abstractState(publication.key).loading" class="muted">Loading abstract from Crossref…</p>
@@ -244,10 +238,13 @@ function citationLabel(count: number | null) {
           <p v-else>{{ abstractState(publication.key).text }}</p>
         </div>
       </li>
-    </ol>
+    </TransitionGroup>
   </div>
+  </TransitionGroup>
 
   <p v-if="!filtered.length" class="pub-empty">
     No publications match these filters. <button type="button" class="text-button" @click="resetFilters">Clear filters</button>
   </p>
+
+  <CiteDialog :publication="citing" @close="citing = null" />
 </template>

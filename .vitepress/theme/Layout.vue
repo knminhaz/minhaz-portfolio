@@ -3,6 +3,8 @@ import { nextTick, onMounted, provide, watch } from 'vue'
 import { useData, withBase } from 'vitepress'
 import SiteHeader from './components/SiteHeader.vue'
 import SiteFooter from './components/SiteFooter.vue'
+import QuickSearch from './components/QuickSearch.vue'
+import BackToTop from './components/BackToTop.vue'
 import AboutSection from './sections/AboutSection.vue'
 import ResearchSection from './sections/ResearchSection.vue'
 import PublicationsSection from './sections/PublicationsSection.vue'
@@ -71,5 +73,9 @@ onMounted(async () => {
   </main>
 
   <SiteFooter />
+  <template v-if="!page.isNotFound">
+    <QuickSearch />
+    <BackToTop />
+  </template>
   </div>
 </template>

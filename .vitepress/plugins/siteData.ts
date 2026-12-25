@@ -5,12 +5,15 @@ import type { Plugin, ViteDevServer } from 'vite'
 import { loadPortfolioData, resolvePortfolioPaths } from '../../lib/academic-data/build-site-data.mjs'
 // @ts-ignore
 import { buildBibliography } from '../../lib/academic-data/bibtex.mjs'
+// @ts-ignore
+import { OPTIONAL_SECTIONS } from '../../lib/academic-data/sections.mjs'
 
 const VIRTUAL_MODULES = {
   'virtual:cv-data': (data: any) => data.cv,
   'virtual:publications-data': (data: any) => data.publications,
   'virtual:profile-data': (data: any) => ({ profile: data.profile, news: data.news }),
   'virtual:research-data': (data: any) => data.research,
+  'virtual:sections-data': (data: any) => data.sections,
 } as const
 
 type VirtualId = keyof typeof VIRTUAL_MODULES
@@ -66,6 +69,7 @@ export function siteData(): Plugin {
         paths.profilePath,
         paths.newsPath,
         paths.researchPath,
+        ...Object.values(OPTIONAL_SECTIONS).map((spec: any) => path.join(rootDir, 'data', spec.file)),
       ].filter((filePath) => fs.existsSync(filePath))
       server.watcher.add(watchedFiles)
       server.watcher.on('change', (changedFilePath) => {

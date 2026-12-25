@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CitationChart from './CitationChart.vue'
 import { PUBLICATION_METRICS } from '../data/publications'
 import { BIBTEX_HREF } from '../data/profile'
 
@@ -13,6 +14,7 @@ const metrics = [
 const syncedLabel = PUBLICATION_METRICS.lastSyncedAt
   ? new Date(PUBLICATION_METRICS.lastSyncedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
   : ''
+const series = PUBLICATION_METRICS.citationsPerYear ?? []
 </script>
 
 <template>
@@ -26,11 +28,15 @@ const syncedLabel = PUBLICATION_METRICS.lastSyncedAt
         <span v-if="index < metrics.length - 1" class="sep" aria-hidden="true">·</span>
       </template>
     </p>
+    <CitationChart v-if="series.length" :series="series" />
     <p class="metrics-source muted small">
       Citation metrics from
       <a v-if="PUBLICATION_METRICS.scholarProfileUrl" :href="PUBLICATION_METRICS.scholarProfileUrl" target="_blank" rel="noopener">Google Scholar</a>
       <template v-else>Google Scholar</template><template v-if="syncedLabel">, updated {{ syncedLabel }}</template>.
-      <a :href="BIBTEX_HREF" download>Download all as BibTeX</a>
+      <a class="metrics-download" :href="BIBTEX_HREF" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14" /></svg>
+        Download all as BibTeX
+      </a>
     </p>
   </div>
 </template>
