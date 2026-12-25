@@ -1,5 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MM monogram">
-  <rect width="64" height="64" rx="14" fill="#0d1117"/>
-  <rect x="4" y="4" width="56" height="56" rx="12" fill="#161b22" stroke="#2f81f7" stroke-width="2"/>
-  <path d="M16 44V20h6l10 12 10-12h6v24h-6V29l-10 11-10-11v15h-6z" fill="#e6edf3"/>
+  <rect width="64" height="64" rx="8" fill="#1e4b7a"/>
+  <text x="32" y="43" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="700" fill="#fbfaf7">MM</text>
 </svg>

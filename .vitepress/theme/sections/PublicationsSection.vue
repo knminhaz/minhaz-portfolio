@@ -1,44 +1,18 @@
 <script setup lang="ts">
 import CitationMetrics from '../components/CitationMetrics.vue'
 import PublicationList from '../components/PublicationList.vue'
-import { PUBLICATION_SPOTLIGHTS, PUBLICATION_METRICS } from '../data/publications'
 </script>
 
 <template>
-  <section id="publications" class="section" aria-label="Publications">
-    <div class="section-inner">
-      <div class="section-header">
-        <span class="section-eyebrow">Peer-Reviewed Output</span>
-        <div class="section-header-line" />
-      </div>
-
-      <h2 class="section-title">Publications</h2>
-      <p class="section-copy">
-        A curated publication record spanning device physics, nanophotonics, and computational
-        photovoltaics. Open abstracts on demand, sort by date or citations, and copy a
-        BibTeX-ready reference when needed.
+  <section id="publications" class="section" aria-labelledby="publications-title">
+    <header class="section-head">
+      <h2 id="publications-title" tabindex="-1">Publications</h2>
+      <p class="section-lede">
+        Peer-reviewed articles in materials science, photovoltaics and computational photonics.
+        Abstracts load from Crossref; every entry links to its DOI and can be exported as BibTeX.
       </p>
-
-      <div class="pub-spotlights">
-        <article v-if="PUBLICATION_SPOTLIGHTS.latest" class="pub-spotlight-card">
-          <div class="pub-spotlight-label">Latest paper</div>
-          <h3>{{ PUBLICATION_SPOTLIGHTS.latest.title }}</h3>
-          <p>{{ PUBLICATION_SPOTLIGHTS.latest.summary }}</p>
-        </article>
-        <article v-if="PUBLICATION_SPOTLIGHTS.mostCited" class="pub-spotlight-card">
-          <div class="pub-spotlight-label">Most cited</div>
-          <h3>{{ PUBLICATION_SPOTLIGHTS.mostCited.title }}</h3>
-          <p>{{ PUBLICATION_SPOTLIGHTS.mostCited.citations }} citations | {{ PUBLICATION_SPOTLIGHTS.mostCited.venue }}</p>
-        </article>
-      </div>
-
-      <CitationMetrics />
-      <PublicationList />
-
-      <p class="pub-footnote">
-        Request full text:
-        <a href="mailto:p129271@siswa.ukm.edu.my">p129271@siswa.ukm.edu.my</a>
-      </p>
-    </div>
+    </header>
+    <CitationMetrics />
+    <PublicationList />
   </section>
 </template>

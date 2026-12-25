@@ -1,0 +1,75 @@
+[
+  {
+    "id": "oxide-etl",
+    "title": "Functional oxide electron-transport layers",
+    "status": "published",
+    "question": "Conventional electron-transport layers still limit the efficiency and thermal stability of perovskite solar cells.",
+    "approach": "RF magnetron sputtering of BaTiO3-based films, including Nb-doped BaTiO3 (doctoral thesis), combined with SCAPS-1D and FDTD modelling of Cu-doped SrTiO3 and Sr-doped BaTiO3 transport layers.",
+    "contribution": "Identified deposition–property trade-offs in amorphous BaTiO3 and oxide ETL candidates that improve carrier transport, photon harvesting and thermal robustness.",
+    "methods": ["RF magnetron sputtering", "SCAPS-1D", "Lumerical FDTD", "XRD / FESEM interpretation"],
+    "publications": [
+      "optimizing-amorphous-batio3-as-an-electron-transport-layer-a-study-of-competing-optical-and-electronic-properties-under-low-power-sputtering",
+      "superiority-of-strontium-doped-barium-titanate-as-an-electron-transport-for-perovskite-solar-cells-for-enhanced-efficiency-and-thermal-stability",
+      "metal-doped-perovskite-oxide-ba1-xsrxtio3-as-electron-transport-layer-for-enhanced-photovoltaic-performance-an-fdtd-study",
+      "advancing-perovskite-solar-cells-unveiling-the-superior-efficiency-of-copper-doped-strontium-titanate-as-a-novel-etl"
+    ]
+  },
+  {
+    "id": "plasmonics",
+    "title": "Plasmonic light management and resonant mode tuning",
+    "status": "published",
+    "question": "Plasmonic nanostructures can boost absorption, but their resonances are hard to control without parasitic loss.",
+    "approach": "Dielectric-shell resonant tuning of plasmonic inclusions in perovskite absorbers and bowtie nanoantenna design, linking optical generation to semiconductor transport with coupled FDTD–FEM models.",
+    "contribution": "Turned plasmonic enhancement from intuition-driven tuning into deliberate spectral design for photovoltaic and photothermal sensing applications.",
+    "methods": ["Lumerical FDTD / CHARGE", "FEM", "Plasmonics"],
+    "publications": [
+      "dielectric-shells-as-resonant-mode-tuners-unlocking-superior-visible-spectrum-photon-capture-in-plasmonic-perovskite-solar-cells",
+      "dual-function-gold-bowtie-nanoantenna-for-nir-photothermal-conversion-and-label-free-plasmonic-detection-a-coupled-fdtd-fem-design-study"
+    ]
+  },
+  {
+    "id": "metasurfaces",
+    "title": "Reconfigurable infrared and terahertz metasurfaces",
+    "status": "published",
+    "question": "Dynamic control of infrared signatures and terahertz chiral fields needs metasurfaces whose response can be programmed after fabrication.",
+    "approach": "Full-wave simulation of voltage-programmable VO2 metasurfaces for long-wave infrared emission control and graphene-hybridised asymmetric split-ring resonators supporting anapole modes.",
+    "contribution": "Derived computational design rules for grayscale LWIR signature control and quantified superchiral field enhancement together with thin-film characterisation limits.",
+    "methods": ["Full-wave EM simulation", "Phase-change materials", "Graphene photonics"],
+    "publications": [
+      "computational-design-rules-for-grayscale-lwir-signature-control-in-a-voltage-programmable-vo2-metasurface",
+      "anapole-mediated-superchiral-field-enhancement-in-a-graphene-hybridized-asymmetric-split-ring-resonator-metasurface-design-and-terahertz-thin-film-characterization-limits"
+    ]
+  },
+  {
+    "id": "lead-free",
+    "title": "Lead-free double-perovskite absorbers",
+    "status": "published",
+    "question": "Lead-free alternatives such as Cs2AgBiBr6 remain limited by weak transport and optical absorption.",
+    "approach": "Coupled SCAPS-1D and FDTD studies mapping band alignment, recombination and absorption limits of full device stacks.",
+    "contribution": "Established a computational design envelope for safer double-perovskite absorber stacks.",
+    "methods": ["SCAPS-1D", "Lumerical FDTD", "Device physics"],
+    "publications": [
+      "optimizing-lead-free-cs2agbibr6-double-perovskite-solar-cells-insights-from-scaps-and-fdtd-simulations"
+    ]
+  },
+  {
+    "id": "bio-inspired",
+    "title": "Bio-inspired nano-architectures for light trapping",
+    "status": "ongoing",
+    "question": "Broadband light trapping in thin perovskite absorbers usually comes with geometry or fabrication penalties.",
+    "approach": "Moth-eye and chloroplast-inspired nanophotonic structures modelled in Lumerical FDTD.",
+    "contribution": "A photon-management design path that extends optical path length without simply increasing absorber thickness.",
+    "methods": ["Lumerical FDTD", "Nanophotonics"],
+    "publications": []
+  },
+  {
+    "id": "multiphysics",
+    "title": "Optical–electrical–thermal co-simulation pipeline",
+    "status": "ongoing",
+    "question": "Optical, electrical and thermal predictions are usually produced in disconnected simulation workflows.",
+    "approach": "Lumerical FDTD, CHARGE and HEAT orchestrated through Python automation around a shared device state.",
+    "contribution": "Groundwork for end-to-end J–V, EQE and thermal-stability prediction from one reproducible pipeline.",
+    "methods": ["Lumerical CHARGE / HEAT", "Python automation"],
+    "publications": []
+  }
+]

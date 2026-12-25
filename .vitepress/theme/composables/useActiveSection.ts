@@ -1,48 +1,42 @@
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 
-export function useActiveSection(sectionIds: string[]) {
-  const activeSection = ref(sectionIds[0])
+/**
+ * Scroll-spy over window scrolling: the active section is the last one whose
+ * top has passed a line just below the sticky header.
+ */
+export function useActiveSection<T extends string>(sectionIds: readonly T[], offset = 120) {
+  const activeSection = ref<T>(sectionIds[0])
+  let frame = 0
 
-  // Persistent ratio store — survives between callback batches.
-  // IntersectionObserver only delivers CHANGED entries per callback;
-  // we need to remember the last known ratio for every section to always
-  // pick the one with the highest visibility.
-  const ratios = new Map<string, number>(sectionIds.map(id => [id, 0]))
-  ratios.set(sectionIds[0], 1) // hero starts fully visible
+  function update() {
+    frame = 0
+    let current = sectionIds[0]
+    for (const id of sectionIds) {
+      const element = document.getElementById(id)
+      if (element && element.getBoundingClientRect().top - offset <= 0) current = id
+    }
+    // At the very bottom the last section is active even if it is short.
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      current = sectionIds[sectionIds.length - 1]
+    }
+    activeSection.value = current
+  }
 
-  let observer: IntersectionObserver | null = null
+  function onScroll() {
+    if (!frame) frame = window.requestAnimationFrame(update)
+  }
 
   onMounted(() => {
-    // Root = the scroll container (parent of the first section)
-    const firstEl = document.getElementById(sectionIds[0])
-    const root = firstEl?.parentElement ?? null
-
-    observer = new IntersectionObserver(
-      (entries) => {
-        // Update only the entries that changed
-        for (const e of entries) {
-          if (e.target.id) ratios.set(e.target.id, e.intersectionRatio)
-        }
-
-        // Pick section with highest current ratio
-        let best = -1
-        let bestId = activeSection.value
-        for (const [id, ratio] of ratios) {
-          if (ratio > best) { best = ratio; bestId = id }
-        }
-        // Only commit if at least 10% visible to avoid ghost activations
-        if (best >= 0.1) activeSection.value = bestId
-      },
-      { root, threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] }
-    )
-
-    for (const id of sectionIds) {
-      const el = document.getElementById(id)
-      if (el) observer.observe(el)
-    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+    update()
   })
 
-  onBeforeUnmount(() => observer?.disconnect())
+  onBeforeUnmount(() => {
+    window.removeEventListener('scroll', onScroll)
+    window.removeEventListener('resize', onScroll)
+    if (frame) window.cancelAnimationFrame(frame)
+  })
 
   return { activeSection }
 }

@@ -4,11 +4,11 @@ export type ThemeName = 'dark' | 'light'
 
 const STORAGE_KEY = 'academic-portfolio-theme'
 const THEME_COLORS: Record<ThemeName, string> = {
-  dark: '#0d1117',
-  light: '#edf3fb',
+  dark: '#14161a',
+  light: '#fbfaf7',
 }
 
-const theme = ref<ThemeName>('dark')
+const theme = ref<ThemeName>('light')
 const hasMounted = ref(false)
 
 let mediaQuery: MediaQueryList | null = null

@@ -1,0 +1,54 @@
+# Remediation Specifications
+
+All specs SPEC_READY after same-agent adversarial pass (not independent). No implementation performed. Findings S0/S1: none. AUD-11 requires owner decision, not code spec.
+
+## SPEC-01 — Publication integrity (AUD-01/02)
+Root cause supported/confirmed. Update shared builder, validator, evidence map and UI. Preserve missing citation as unknown/null, explicit zero distinct. Validate all evidence IDs against canonical publications; report stale/ambiguous references. Strict release validation fails unresolved required metadata; diagnostic mode remains. Correct plasmonic IDs only after DOI/title verification; never guess. MUST NOT BREAK IDs/routes, explicit zeros, filters, source inputs. Tests: null-vs-zero, valid/missing/duplicate refs, current CV fixture, rendered unknown state, strict fail/valid pass. Acceptance: no unknown becomes zero; every evidence ref resolves; invalid release exits nonzero.
+
+## SPEC-02 — Atomic truthful PDF build (AUD-03)
+Root supported. Render to unique same-directory temp; validate exit, existence, size, PDF signature; atomically replace final only on success. On required-render failure return nonzero and preserve prior PDF byte-for-byte. Optional mode must be explicit; stale file never represents fresh output. Preserve PDF name/path/content. Test success/nonzero/empty/partial renderer, old-hash preservation, cleanup, concurrent unique temp names, integration. Acceptance: successful required build is fresh/validated; failure nonzero, old final intact, no temp residue.
+
+## SPEC-03 — Structured BibTeX (AUD-04)
+Root supported. Serialize structured fields/authors and escape BibTeX special syntax; deterministic key. If only “et al.” display data exists, do not claim it is a real author; disable export with explanation or use verified authors under explicit truncation policy. Preserve display formatting/filter/clipboard fallback. Test special chars, Unicode, multiple/incomplete authors, parse/round-trip, clipboard denied. Acceptance: parseable output decodes to source fields; no pseudo-author.
+
+## SPEC-04 — Responsive accessible interactions (AUD-05/06/07)
+Grid minimum constrained by container; aria-pressed bound to selected filter; animated decorative text hidden from AT or separate stable phrase; respect reduced-motion. Preserve desktop layout/filter semantics/accessible hero name. Tests: widths 320/390/1440, scroll width <= viewport; keyboard and accessibility tree; stable announcement smoke test; reduced-motion. Acceptance: no overflow, state exposed and synchronized, no per-character announcement, reduced motion disables animation.
+
+## SPEC-05 — Verification and docs (AUD-08/09/10)
+Add hermetic Node tests for parser/validator, refs, unknown-vs-zero, export and PDF failure using temporary fixtures. Add documented test command. Rewrite implementation.md or label historical; align scripts/README.md with actual architecture/commands. Either normalize/omit generatedAt or document timestamp variability. Tests never overwrite tracked outputs/CV/PDF or call live Scholar/Crossref. Acceptance: deliberate invariant break fails; fixtures isolated; docs commands exist and facts match source; repeat outputs meet stated contract.
+
+## AUD-11 owner decision
+Confirm whether DOB, gender, marital/disability details, address and references are intentionally public. Then define shared HTML/PDF allowlist. No privacy-removal spec issued without disclosure intent.
+
+## SPEC-06 — Academic evidence-first visual identity
+**Finding:** AUD-18/UIQ-01. **Status:** SPEC_READY after same-agent adversarial review. **Root cause:** supported. Rework Home/Research components and CSS so scholarly identity, research question, method, result and evidence lead. Replace CSS-only panels with attributed real figures/diagrams or label conceptual illustrations; provide source/caption/alt. Lead cards with question → method → result → linked paper/DOI; only show verified meaningful metrics, distinguish in-progress work. Reduce glow/pulsing/ornamental pills where they compete. Preserve routes, theme, verified content, responsive/keyboard/screen-reader behavior and honor reduced motion. Verify at 1440/390/320; run tasks to identify research area, find a paper, understand method/result and open DOI; audit every figure's provenance/alt; accessibility scan and second visual critique. Acceptance: published projects link verified evidence; WIP is not mislabeled; no decorative graphic appears to be data; no overflow; generic-template concern is revisited. Risk: real figures require provenance, permission and legible crops; use clearly labeled diagrams if unavailable.
+
+## SPEC-07 — Trustworthy, recoverable Scholar tracking
+**Findings:** AUD-12–16. **Status:** SPEC_READY; roots supported/confirmed. Python adapter is launched through `scripts/sync-scholar.mjs`; mode order is import → scholarly → HTML → optional Selenium → cache.
+1. Normalize to versioned candidate records with DOI when available, title/year, available authors/venue, per-field source/provenance, fetched and last-success timestamps, completeness and truncation status. Preserve unknowns as null.
+2. Validate requested author identity and required response structure. Missing/malformed metrics or tables mean incomplete; retain last-good snapshot and never mark fresh or replace missing data with zero.
+3. Paginate where supported; otherwise flag truncation. A top-cited cap is not a complete bibliography.
+4. Reconcile by DOI first, conservative title/year second. Ambiguous candidates require review; never infer first-author role or remove/overwrite canonical entries automatically. Enrich from bibliographic sources only with provenance and conflict report.
+5. In automation, exit 0 means fresh complete sync; fallback/incomplete is nonzero with structured status. Keep explicit offline-display mode.
+6. Validate a temp snapshot then atomically promote one last-good source; derive output/cache projections with generation ID. Bounded retry for idempotent reads; do not aggressively retry CAPTCHA/blocked pages.
+MUST NOT BREAK: import/cache modes, author identity, last-success timestamp, current consumer schema during versioned transition. Tests: complete/malformed/changed-DOM/CAPTCHA fixtures; wrong author; null-vs-zero; caps; matching/ambiguity; fallback exit; failure between writes; wrapper forwarding. Acceptance: incomplete never fresh; cap marked; fallback nonzero in automation; provenance survives; no ambiguous record changes canonical CV; failures preserve readable last-good snapshot. No live calls in unit tests.
+
+## SPEC-08 — One canonical academic CV and TeX-backed PDF
+**Finding:** AUD-17. **Status:** SPEC_READY; root confirmed. Current contract names `assets/CV_2026.tex`; v3.1 is an unregistered candidate with richer academic sections. Preserve both until content reconciliation; do not silently promote/overwrite the dirty CV.
+1. Compare profile, sections, article/author order, DOIs, authorship claims and references; report conflicts and explicitly select one canonical path.
+2. Compile the selected `.tex` with an argument-array TeX subprocess using halt-on-error and isolated temp output. Site extraction must consume that same selected source; extend parser only for documented constructs and reject unsupported required fields.
+3. Validate process status and PDF, then atomically promote. Failure preserves old output and fails the build.
+4. Deprecate ReportLab JSON rendering only after parity, visual and accessibility checks; preserve download URL/name and disclosed fields.
+MUST NOT BREAK routes/data fields, PDF URL/name, section order, DOI links, authorship, owner privacy choices or dirty user files. Tests: special chars/links/long entries/page breaks; compile failure; paths with spaces; source-to-site/PDF parity; both-candidate conflict report; offline clean build. Acceptance: one explicit source feeds site and PDF; PDF is demonstrably TeX-compiled from it; failure is nonzero with old file intact; no unexplained author/DOI/content drift or second active authoring path.
+
+
+## SPEC-07 clarification — Google Scholar is required
+The required live source is Google Scholar, not a provider-neutral replacement. Keep the configured Scholar author ID/profile URL and import/cache modes. Add an opt-in, rate-limited live smoke check against that public profile; verify identity, valid metrics/table structure, records and fresh timestamp. A CAPTCHA/block response must stop with explicit blocked status; do not bypass it. Automation exits 0 only on fresh complete sync; stale-cache fallback is nonzero. Offline unit tests remain fixture-based. No live request was run in this audit.
+
+## SPEC-08 revision — v3.1 TeX is the PDF fidelity target
+This revision supersedes the earlier SPEC-08 requirement that website and PDF use one canonical source. The website may keep `assets/CV_2026.tex`; the downloadable PDF must match `assets/Minhaz_Mahmood_Academic_CV_v3_1.tex` and its paired reference. User confirms the PDF is TeX-generated; local metadata reports pdfTeX-1.40.26 and three pages but does not prove exact source revision.
+
+**Target fidelity:** preserve v3.1 content and ordering, 11 pt TeX Gyre Pagella, 0.75 in side/0.65 in top margins, navy uppercase ruled section headings, centered 22 pt name, dated two-column entries, DOI links, academic sections/references, footer and three-page pagination. **Preferred implementation:** compile v3.1 directly with TeX; this most closely reproduces the reference and avoids maintaining a second layout. `render_cv_pdf.py` may orchestrate TeX with an argument-array subprocess, halt-on-error and an isolated output directory. Check/document the TeX distribution and preamble packages (`tgpagella`, `fontawesome5`, `lastpage`, etc.). The local PATH lacked `pdflatex`; no rebuild occurred. ReportLab is an alternative only if TeX cannot be deployed and the result passes page-by-page fidelity review; never fall back silently.
+
+**Sequence:** add explicit source path defaulting to v3.1; preserve current output filename/URL; compile in temp dir; validate exit/PDF signature/nonzero size/page count; atomically promote; fail clearly on missing compiler/packages and preserve prior output; update package/build invocation and docs. Do not mutate TeX or website source.
+**MUST NOT BREAK:** v3.1 order/content, Unicode/symbols, links, section hierarchy, page breaks/footer, privacy choice, existing dirty/untracked files. **Tests:** TeX success/missing-package/error, paths with spaces, links/special characters/long entries/page breaks, page count, old-PDF hash on failure and rendered-page comparison to reference. **Acceptance:** generated PDF matches v3.1 content/layout and three-page reference; TeX path reproduces source exactly; failures are nonzero and preserve prior PDF; no unverified ReportLab fallback.

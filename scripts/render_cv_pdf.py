@@ -1,369 +1,228 @@
+"""Compile the TeX CV documents listed in data/profile.json to PDF.
+
+Each document is compiled in an isolated temporary directory, validated
+(exit status, PDF signature, size, page count) and only then atomically moved
+over the previous PDF. A failed compile never touches the existing file.
+
+Modes:
+  required  missing compiler or failed compile -> non-zero exit (CI release builds)
+  auto      missing compiler -> warning, keep committed PDFs, exit 0;
+            a compile error is still a failure (never silently stale)
+"""
+
 from __future__ import annotations
 
+import argparse
 import json
-from html import escape
+import logging
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from dataclasses import dataclass
 from pathlib import Path
 
-from reportlab.lib import colors
-from reportlab.lib.enums import TA_CENTER, TA_LEFT
-from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
-from reportlab.lib.units import mm
-from reportlab.platypus import HRFlowable, ListFlowable, ListItem, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
-
-
 ROOT_DIR = Path(__file__).resolve().parents[1]
-CV_JSON_PATH = ROOT_DIR / "site.data" / "cv.json"
-PUBLICATIONS_JSON_PATH = ROOT_DIR / "site.data" / "publications.json"
-OUTPUT_PATH = ROOT_DIR / "assets" / "CV_2026.pdf"
+DEFAULT_PROFILE = ROOT_DIR / "data" / "profile.json"
+DEFAULT_SOURCE = ROOT_DIR / "assets" / "Minhaz_Mahmood_Academic_CV_v3_1.tex"
+DEFAULT_OUTPUT = ROOT_DIR / "assets" / "CV_2026.pdf"
+COMPILE_TIMEOUT_SECONDS = 300
+MIN_PDF_BYTES = 5
+LOG_TAIL_LINES = 25
+
+logger = logging.getLogger("render_cv_pdf")
 
 
-def load_json(path: Path) -> dict:
-    with path.open("r", encoding="utf-8") as handle:
-        return json.load(handle)
+class MissingCompilerError(RuntimeError):
+    """No TeX engine is available on PATH."""
 
 
-def build_styles():
-    styles = getSampleStyleSheet()
-    return {
-        "name": ParagraphStyle(
-            "Name",
-            parent=styles["Title"],
-            fontName="Helvetica-Bold",
-            fontSize=22,
-            leading=26,
-            alignment=TA_CENTER,
-            textColor=colors.HexColor("#14233A"),
-            spaceAfter=6,
-        ),
-        "contact": ParagraphStyle(
-            "Contact",
-            parent=styles["BodyText"],
-            fontName="Helvetica",
-            fontSize=9.5,
-            leading=12,
-            alignment=TA_CENTER,
-            textColor=colors.HexColor("#4E617B"),
-            spaceAfter=4,
-        ),
-        "summary": ParagraphStyle(
-            "Summary",
-            parent=styles["BodyText"],
-            fontName="Helvetica",
-            fontSize=10.2,
-            leading=14,
-            alignment=TA_LEFT,
-            textColor=colors.HexColor("#20334D"),
-            spaceAfter=5,
-        ),
-        "section": ParagraphStyle(
-            "Section",
-            parent=styles["Heading2"],
-            fontName="Helvetica-Bold",
-            fontSize=11,
-            leading=13,
-            textColor=colors.HexColor("#2156A5"),
-            spaceBefore=8,
-            spaceAfter=6,
-        ),
-        "entry_title": ParagraphStyle(
-            "EntryTitle",
-            parent=styles["BodyText"],
-            fontName="Helvetica-Bold",
-            fontSize=10.5,
-            leading=13,
-            textColor=colors.HexColor("#14233A"),
-        ),
-        "entry_meta": ParagraphStyle(
-            "EntryMeta",
-            parent=styles["BodyText"],
-            fontName="Helvetica-Oblique",
-            fontSize=9.2,
-            leading=12,
-            textColor=colors.HexColor("#4E617B"),
-        ),
-        "body": ParagraphStyle(
-            "Body",
-            parent=styles["BodyText"],
-            fontName="Helvetica",
-            fontSize=9.4,
-            leading=12.5,
-            textColor=colors.HexColor("#20334D"),
-        ),
-        "bullet": ParagraphStyle(
-            "Bullet",
-            parent=styles["BodyText"],
-            fontName="Helvetica",
-            fontSize=9.2,
-            leading=12.2,
-            leftIndent=8,
-            textColor=colors.HexColor("#20334D"),
-        ),
-        "small": ParagraphStyle(
-            "Small",
-            parent=styles["BodyText"],
-            fontName="Helvetica",
-            fontSize=8.7,
-            leading=11.2,
-            textColor=colors.HexColor("#4E617B"),
-        ),
-    }
+class MissingPackageError(RuntimeError):
+    """The TeX engine exists but lacks packages the CV needs (an environment issue, not a source error)."""
 
 
-def paragraph(text: str, style: ParagraphStyle) -> Paragraph:
-    return Paragraph(escape(text), style)
+@dataclass(frozen=True)
+class CvDocument:
+    id: str
+    source: Path
+    output: Path
 
 
-def linked_paragraph(label: str, href: str, style: ParagraphStyle) -> Paragraph:
-    safe_label = escape(label)
-    safe_href = escape(href, quote=True)
-    return Paragraph(f'<link href="{safe_href}" color="#2156A5">{safe_label}</link>', style)
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Compile the academic CV TeX source(s) to PDF.")
+    parser.add_argument("--source", type=Path, help="Compile a single TeX file (overrides --profile).")
+    parser.add_argument("--output", type=Path, help="Output PDF for --source.")
+    parser.add_argument("--profile", type=Path, default=DEFAULT_PROFILE, help="profile.json listing cvDocuments.")
+    parser.add_argument("--only", action="append", default=[], help="Compile only this cvDocuments id (repeatable).")
+    parser.add_argument("--mode", choices=("required", "auto"), default=os.environ.get("CV_PDF_MODE", "required"))
+    parser.add_argument("--check", action="store_true", help="Report compiler availability and documents, then exit.")
+    parser.add_argument("--verbose", action="store_true")
+    return parser.parse_args(argv)
 
 
-def section_header(title: str, styles: dict[str, ParagraphStyle]):
-    return [
-        Spacer(1, 4),
-        Paragraph(escape(title.upper()), styles["section"]),
-        HRFlowable(width="100%", thickness=0.6, color=colors.HexColor("#D4DFEC"), spaceBefore=0, spaceAfter=6),
-    ]
+def find_compiler() -> tuple[str, str] | None:
+    """Return (engine name, executable path); Tectonic preferred because it fetches packages on demand."""
+    for name in ("tectonic", "pdflatex"):
+        executable = shutil.which(name)
+        if executable:
+            return name, executable
+    return None
 
 
-def add_experience(flow, title: str, entries: list[dict], styles: dict[str, ParagraphStyle]):
-    flow.extend(section_header(title, styles))
-    for entry in entries:
-        header_table = Table(
-            [[
-                Paragraph(escape(entry.get("org", "")), styles["entry_title"]),
-                Paragraph(escape(entry.get("date", "")), styles["entry_meta"]),
-            ]],
-            colWidths=[122 * mm, 48 * mm],
-        )
-        header_table.setStyle(TableStyle([
-            ("VALIGN", (0, 0), (-1, -1), "TOP"),
-            ("ALIGN", (1, 0), (1, 0), "RIGHT"),
-            ("LEFTPADDING", (0, 0), (-1, -1), 0),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-            ("TOPPADDING", (0, 0), (-1, -1), 0),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
-        ]))
-        flow.append(header_table)
-
-        role = entry.get("role", "")
-        location = entry.get("location", "")
-        meta_line = role if not location else f"{role} | {location}"
-        flow.append(Paragraph(escape(meta_line), styles["entry_meta"]))
-
-        bullets = entry.get("bullets", [])
-        if bullets:
-            flow.append(
-                ListFlowable(
-                    [
-                        ListItem(Paragraph(escape(item), styles["bullet"]))
-                        for item in bullets
-                    ],
-                    bulletType="bullet",
-                    leftIndent=10,
-                    bulletFontName="Helvetica",
-                    bulletFontSize=8,
-                    bulletOffsetY=2,
-                )
-            )
-
-        flow.append(Spacer(1, 6))
+def count_pdf_pages(data: bytes) -> int:
+    """Approximate page count from page objects; adequate for sanity checks on TeX output."""
+    return len(re.findall(rb"/Type\s*/Page(?![s\w])", data))
 
 
-def add_education(flow, entries: list[dict], styles: dict[str, ParagraphStyle]):
-    flow.extend(section_header("Education", styles))
-    for entry in entries:
-        header_table = Table(
-            [[
-                Paragraph(escape(entry.get("institution", "")), styles["entry_title"]),
-                Paragraph(escape(entry.get("date", "")), styles["entry_meta"]),
-            ]],
-            colWidths=[122 * mm, 48 * mm],
-        )
-        header_table.setStyle(TableStyle([
-            ("VALIGN", (0, 0), (-1, -1), "TOP"),
-            ("ALIGN", (1, 0), (1, 0), "RIGHT"),
-            ("LEFTPADDING", (0, 0), (-1, -1), 0),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-            ("TOPPADDING", (0, 0), (-1, -1), 0),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
-        ]))
-        flow.append(header_table)
-
-        degree = entry.get("degree", "")
-        location = entry.get("location", "")
-        degree_line = degree if not location else f"{degree} | {location}"
-        flow.append(Paragraph(escape(degree_line), styles["body"]))
-        flow.append(Spacer(1, 6))
-
-
-def add_skills(flow, skills: list[dict], styles: dict[str, ParagraphStyle]):
-    flow.extend(section_header("Technical Skills", styles))
-    for group in skills:
-        title = group.get("category", "")
-        items = ", ".join(group.get("items", []))
-        flow.append(Paragraph(f"<b>{escape(title)}:</b> {escape(items)}", styles["body"]))
-        flow.append(Spacer(1, 4))
-
-
-def add_simple_section(flow, title: str, items: list[str], styles: dict[str, ParagraphStyle]):
-    if not items:
-        return
-    flow.extend(section_header(title, styles))
-    for item in items:
-        flow.append(Paragraph(escape(item), styles["body"]))
-        flow.append(Spacer(1, 4))
-
-
-def add_grants(flow, grants: list[dict], styles: dict[str, ParagraphStyle]):
-    if not grants:
-        return
-    flow.extend(section_header("Research Funding", styles))
-    for grant in grants:
-        flow.append(Paragraph(escape(grant.get("title", "")), styles["entry_title"]))
-        meta = " | ".join(part for part in [grant.get("date", ""), grant.get("role", "")] if part)
-        if meta:
-            flow.append(Paragraph(escape(meta), styles["entry_meta"]))
-        flow.append(Spacer(1, 5))
-
-
-def add_publications(flow, publications: list[dict], publication_metrics: dict, styles: dict[str, ParagraphStyle]):
-    if not publications:
-        return
-    flow.extend(section_header("Selected Publications", styles))
-    summary = publication_metrics.get("summary", {})
-    snapshot_parts = []
-    if summary.get("total"):
-        snapshot_parts.append(f'{summary["total"]} publications')
-    if summary.get("totalCitations") is not None:
-        snapshot_parts.append(f'{summary["totalCitations"]} citations')
-    if summary.get("hIndex") is not None:
-        snapshot_parts.append(f'h-index {summary["hIndex"]}')
-    if summary.get("i10Index") is not None:
-        snapshot_parts.append(f'i10-index {summary["i10Index"]}')
-    if snapshot_parts:
-        flow.append(Paragraph(escape(" | ".join(snapshot_parts)), styles["small"]))
-        flow.append(Spacer(1, 4))
-
-    for publication in publications:
-        title = publication.get("title", "")
-        url = publication.get("publisherUrl", "")
-        if url:
-            flow.append(linked_paragraph(title, url, styles["entry_title"]))
-        else:
-            flow.append(Paragraph(escape(title), styles["entry_title"]))
-
-        venue = publication.get("venue", "")
-        year = publication.get("year", "")
-        meta = " | ".join(part for part in [str(venue), str(year)] if part)
-        if meta:
-            flow.append(Paragraph(escape(meta), styles["entry_meta"]))
-        flow.append(Spacer(1, 5))
-
-
-def add_personal_info(flow, personal_info: dict, styles: dict[str, ParagraphStyle]):
-    if not personal_info:
-        return
-    flow.extend(section_header("Personal Information", styles))
-    rows = []
-    for key, value in personal_info.items():
-        label = key.replace("_", " ").title()
-        rows.append([
-            Paragraph(f"<b>{escape(label)}</b>", styles["body"]),
-            Paragraph(escape(str(value)), styles["body"]),
-        ])
-    table = Table(rows, colWidths=[52 * mm, 118 * mm], hAlign="LEFT")
-    table.setStyle(TableStyle([
-        ("VALIGN", (0, 0), (-1, -1), "TOP"),
-        ("LEFTPADDING", (0, 0), (-1, -1), 0),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-        ("TOPPADDING", (0, 0), (-1, -1), 1.5),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-        ("LINEBELOW", (0, 0), (-1, -2), 0.35, colors.HexColor("#E2EAF4")),
-    ]))
-    flow.append(table)
-
-
-def add_references(flow, references: list[dict], styles: dict[str, ParagraphStyle]):
-    if not references:
-        return
-    flow.extend(section_header("References", styles))
-    for reference in references:
-        flow.append(Paragraph(escape(reference.get("name", "")), styles["entry_title"]))
-        role = reference.get("role", "")
-        dept = reference.get("dept", "")
-        institution = reference.get("institution", "")
-        line = "<br/>".join(
-            escape(part)
-            for part in [role, dept, institution]
-            if part
-        )
-        flow.append(Paragraph(line, styles["body"]))
-        email = reference.get("email", "")
-        if email:
-            flow.append(linked_paragraph(email, f"mailto:{email}", styles["small"]))
-        flow.append(Spacer(1, 6))
-
-
-def build_document():
-    cv = load_json(CV_JSON_PATH)
-    publications_data = load_json(PUBLICATIONS_JSON_PATH) if PUBLICATIONS_JSON_PATH.exists() else {"summary": {}}
-    styles = build_styles()
-
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    doc = SimpleDocTemplate(
-        str(OUTPUT_PATH),
-        pagesize=A4,
-        leftMargin=18 * mm,
-        rightMargin=18 * mm,
-        topMargin=15 * mm,
-        bottomMargin=15 * mm,
-        title=f'{cv["header"]["name"]} - Curriculum Vitae',
-        author=cv["header"]["name"],
-        subject="Academic curriculum vitae",
+def missing_package_hint(log_text: str) -> str:
+    missing = sorted(set(re.findall(r"File `([^']+\.(?:sty|cls))' not found", log_text)))
+    if not missing:
+        return ""
+    return (
+        f"Missing TeX package file(s): {', '.join(missing)}. "
+        "MiKTeX: open MiKTeX Console > Packages and install them, or enable on-the-fly installs with "
+        "`initexmf --set-config-value [MPM]AutoInstall=1`. TeX Live: `tlmgr install <package>`. "
+        "Tectonic downloads packages automatically."
     )
 
-    flow = []
 
-    header = cv.get("header", {})
-    flow.append(Paragraph(escape(header.get("name", "")), styles["name"]))
+def read_log_tail(directory: Path, stem: str) -> str:
+    log_path = directory / f"{stem}.log"
+    if not log_path.is_file():
+        return ""
+    lines = log_path.read_text(encoding="utf-8", errors="replace").splitlines()
+    return "\n".join(lines[-LOG_TAIL_LINES:])
 
-    contact_bits = [header.get("email", ""), header.get("phone", ""), header.get("address", "")]
-    contact_line = " | ".join(bit for bit in contact_bits if bit)
-    if contact_line:
-        flow.append(Paragraph(escape(contact_line), styles["contact"]))
 
-    links = header.get("links", [])
-    if links:
-        link_markup = " | ".join(
-            f'<link href="{escape(link["url"], quote=True)}" color="#2156A5">{escape(link["label"])}</link>'
-            for link in links
-            if link.get("label") and link.get("url")
-        )
-        flow.append(Paragraph(link_markup, styles["contact"]))
+def compile_cv(source: Path, output: Path, compiler: tuple[str, str] | None = None) -> int:
+    """Compile one TeX file and atomically replace output. Returns the page count."""
+    source = source.resolve()
+    output = output.resolve()
+    if not source.is_file():
+        raise FileNotFoundError(f"CV TeX source not found: {source}")
 
-    flow.append(Spacer(1, 5))
-    flow.append(HRFlowable(width="100%", thickness=0.7, color=colors.HexColor("#D4DFEC"), spaceBefore=0, spaceAfter=8))
+    if compiler is None:
+        tectonic = shutil.which("tectonic")
+        pdflatex = shutil.which("pdflatex")
+        if tectonic:
+            compiler = ("tectonic", tectonic)
+        elif pdflatex:
+            compiler = ("pdflatex", pdflatex)
+        else:
+            raise MissingCompilerError("No TeX compiler found; install Tectonic or pdfLaTeX")
+    engine, executable = compiler
 
-    summary = cv.get("summary", "")
-    if summary:
-      flow.extend(section_header("Professional Summary", styles))
-      flow.append(Paragraph(escape(summary), styles["summary"]))
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="academic-cv-") as temp_dir:
+        temp = Path(temp_dir)
+        if engine == "tectonic":
+            commands = [[executable, "--keep-logs", "--outdir", str(temp), str(source)]]
+        else:
+            # Two passes so LastPage / cross references resolve.
+            single = [executable, "-interaction=nonstopmode", "-halt-on-error", f"-output-directory={temp}", str(source)]
+            commands = [single, single]
 
-    add_experience(flow, "Professional Experience", cv.get("experience", []), styles)
-    add_education(flow, cv.get("education", []), styles)
-    add_simple_section(flow, "Certifications", cv.get("certifications", []), styles)
-    add_skills(flow, cv.get("skills", []), styles)
-    add_grants(flow, cv.get("grants", []), styles)
-    add_publications(flow, cv.get("publications", []), publications_data, styles)
-    add_personal_info(flow, cv.get("personalInfo", {}), styles)
-    add_references(flow, cv.get("references", []), styles)
+        for command in commands:
+            try:
+                subprocess.run(
+                    command,
+                    cwd=source.parent,
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                    timeout=COMPILE_TIMEOUT_SECONDS,
+                )
+            except subprocess.CalledProcessError as error:
+                log_tail = read_log_tail(temp, source.stem) or (error.stdout or "")[-2000:]
+                hint = missing_package_hint(log_tail + (error.stdout or ""))
+                error_type = MissingPackageError if hint else RuntimeError
+                raise error_type(
+                    f"{engine} failed for {source.name} (exit {error.returncode}).\n{hint}\n--- log tail ---\n{log_tail}"
+                ) from error
+            except subprocess.TimeoutExpired as error:
+                raise RuntimeError(f"{engine} timed out after {COMPILE_TIMEOUT_SECONDS}s for {source.name}") from error
 
-    doc.build(flow)
+        compiled = temp / f"{source.stem}.pdf"
+        if not compiled.is_file():
+            raise RuntimeError("TeX compiler did not produce a valid PDF")
+        data = compiled.read_bytes()
+        if len(data) < MIN_PDF_BYTES or data[:5] != b"%PDF-":
+            raise RuntimeError("TeX compiler did not produce a valid PDF")
+        pages = count_pdf_pages(data)
+
+        # Same-directory temp then os.replace keeps the swap atomic across volumes.
+        staging = output.with_name(f".{output.name}.{os.getpid()}.tmp")
+        try:
+            shutil.copyfile(compiled, staging)
+            os.replace(staging, output)
+        finally:
+            if staging.exists():
+                staging.unlink()
+    return pages
+
+
+def load_documents(profile_path: Path, only: list[str]) -> list[CvDocument]:
+    if not profile_path.is_file():
+        return [CvDocument("default", DEFAULT_SOURCE, DEFAULT_OUTPUT)]
+    with profile_path.open(encoding="utf-8") as handle:
+        profile = json.load(handle)
+    documents: list[CvDocument] = []
+    for entry in profile.get("cvDocuments", []):
+        if not entry.get("source") or not entry.get("output"):
+            continue
+        if only and entry.get("id") not in only:
+            continue
+        documents.append(CvDocument(entry["id"], ROOT_DIR / entry["source"], ROOT_DIR / entry["output"]))
+    unknown = set(only) - {document.id for document in documents}
+    if unknown:
+        raise ValueError(f"Unknown cvDocuments id(s): {', '.join(sorted(unknown))}")
+    return documents
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO, format="%(message)s")
+
+    if args.source:
+        documents = [CvDocument("cli", args.source, args.output or args.source.with_suffix(".pdf"))]
+    else:
+        documents = load_documents(args.profile, args.only)
+
+    compiler = find_compiler()
+    if args.check:
+        logger.info("TeX compiler: %s", f"{compiler[0]} ({compiler[1]})" if compiler else "not found")
+        for document in documents:
+            state = "ok" if document.source.is_file() else "MISSING SOURCE"
+            built = "built" if document.output.is_file() else "not built"
+            logger.info("- %s: %s -> %s [%s, %s]", document.id, document.source.name, document.output.name, state, built)
+        return 0
+
+    if compiler is None:
+        message = "No TeX compiler found (install Tectonic or a TeX distribution with pdflatex)."
+        if args.mode == "auto":
+            logger.warning("WARNING: %s Keeping committed CV PDFs unchanged.", message)
+            return 0
+        logger.error(message)
+        return 2
+
+    failures = 0
+    for document in documents:
+        try:
+            pages = compile_cv(document.source, document.output, compiler)
+            logger.info("Wrote %s (%d page%s, %s)", document.output.relative_to(ROOT_DIR) if document.output.is_relative_to(ROOT_DIR) else document.output, pages, "" if pages == 1 else "s", compiler[0])
+        except MissingPackageError as error:
+            if args.mode == "auto":
+                logger.warning("WARNING %s: local TeX lacks packages; keeping existing PDF. %s", document.id, str(error).splitlines()[1])
+                continue
+            failures += 1
+            logger.error("FAILED %s: %s", document.id, error)
+        except Exception as error:  # noqa: BLE001 - report every document, then fail once
+            failures += 1
+            logger.error("FAILED %s: %s", document.id, error)
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":
-    build_document()
-    print(f"Wrote {OUTPUT_PATH}")
+    raise SystemExit(main())

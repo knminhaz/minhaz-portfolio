@@ -1,4 +1,3 @@
 ---
-title: Curriculum Vitae | Minhaz Mahmood
-description: Curriculum vitae highlighting research experience, publications, and academic background.
+# Title and description are generated from data/profile.json in .vitepress/config.mts.
 ---

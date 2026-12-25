@@ -1,0 +1,8 @@
+# Python tooling for Scholar sync (scripts/sync_scholar.py) and tests.
+# The CV PDF build needs a TeX engine (Tectonic or pdflatex), not a Python package.
+beautifulsoup4>=4.12
+requests>=2.31
+scholarly>=1.7
+pytest>=8
+# Optional: interactive browser fallback for Scholar (npm run data:sync-scholar:browser)
+# selenium>=4.20

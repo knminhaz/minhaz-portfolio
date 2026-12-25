@@ -1,0 +1,124 @@
+% Minhaz Mahmood -- academic CV, revision 3.1 (November 2026)
+% Core appearance intentionally restores the ORIGINAL: 11 pt TeX Gyre Pagella,
+% deep navy titles, refined 22 pt name and Font Awesome academic profile icons.
+% Use pdfLaTeX: pdflatex -interaction=nonstopmode -halt-on-error FILE.tex
+% NOTE: author lists abbreviated for compactness; reconcile them against publisher
+% records before submitting to an institution that requires a complete bibliography.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{tgpagella}
+\usepackage[left=0.75in,right=0.75in,top=0.65in,bottom=0.75in,includefoot,footskip=18pt]{geometry}
+\usepackage{microtype}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage{fontawesome5}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\definecolor{primary}{HTML}{003366}
+\definecolor{darkgray}{HTML}{333333}
+\definecolor{muted}{HTML}{485563}
+\definecolor{linetint}{HTML}{C8D4DD}
+\hypersetup{colorlinks=true,linkcolor=primary,urlcolor=primary,
+ pdftitle={Academic Curriculum Vitae -- Minhaz Mahmood},pdfauthor={Minhaz Mahmood}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.4pt}
+\setlength{\emergencystretch}{2.0em}
+\raggedbottom
+\setlist[itemize]{leftmargin=4.8mm,topsep=1.5pt,itemsep=1.5pt,parsep=0pt,partopsep=0pt}
+\setlist[enumerate]{leftmargin=8mm,topsep=1.5pt,itemsep=3pt,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries\color{primary}}{}{0pt}{\MakeUppercase}[\vspace{-3pt}\color{linetint}\rule{\linewidth}{0.55pt}]
+\titlespacing*{\section}{0pt}{12pt plus 2pt minus 1pt}{5pt plus 1pt}
+\newcommand{\cventry}[3]{%
+  \Needspace{3\baselineskip}%
+  \begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}X r@{}}
+  \textbf{#1}&{\small\color{muted}#2}\\
+  \emph{#3}&
+  \end{tabularx}\par\vspace{1pt}}
+\newcommand{\cvcompact}[2]{\textbf{#1}\hfill{\small\color{muted}#2}\par}
+% Full descriptive bibliography entries. 11pt body retained; journal/DOI metadata smaller.
+\newcommand{\cvpaper}[4]{%
+  \Needspace{3.5\baselineskip}\item
+  #1 \ \textbf{#2}\par
+  {\small\emph{#3}\quad #4}\par}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{muted}Minhaz Mahmood \textbar\ Postdoctoral CV}
+\fancyfoot[R]{\footnotesize\color{muted}\thepage\,/\,\pageref{LastPage}}
+\begin{document}
+\begin{center}
+  {\fontsize{22}{25}\selectfont\bfseries\color{primary} Minhaz Mahmood}\\[1.5mm]
+  {\normalsize PhD Candidate in Electrical, Electronic and Systems Engineering}\\[1.5mm]
+  {\small\color{darkgray} Functional Oxide Thin Films \textbar\ Photovoltaics \textbar\ Computational Photonics}\\[2.5mm]
+  {\small
+  \faHome\ \ Selangor, Malaysia \quad\textbar\quad
+  \faPhone\ \ +60 14-682-2820 \quad\textbar\quad
+  \faEnvelope\ \ \href{mailto:p129271@siswa.ukm.edu.my}{p129271@siswa.ukm.edu.my}}\\[1.5mm]
+  {\small
+  \faOrcid\ \href{https://orcid.org/0009-0000-8116-424X}{ORCID} \quad\textbar\quad
+  \faLinkedin\ \href{https://www.linkedin.com/in/minhaz-mahmood-a5a9a7171/}{LinkedIn} \quad\textbar\quad
+  \faResearchgate\ \href{https://www.researchgate.net/profile/Minhaz-Mahmood}{ResearchGate} \quad\textbar\quad
+  \faGraduationCap\ \href{https://scholar.google.com/citations?user=yMHoydQAAAAJ}{Google Scholar}}
+\end{center}
+\vspace{-2mm}
+
+\section*{Research Profile}
+Doctoral researcher working across experimental functional-oxide thin films, semiconductor device physics and computational photonics. Independently operate dual-gun RF magnetron sputtering equipment and have six first-author journal papers (as of November 2026). Research spans BaTiO\textsubscript{3}-based electron-transport layers, photovoltaic light management and tunable nanophotonic structures.
+
+\section*{Education}
+\cventry{PhD, Electrical, Electronic and Systems Engineering}{2023--present}{Universiti Kebangsaan Malaysia (UKM), Malaysia}
+{\small\textbf{Provisional thesis title:} \emph{Growth optimization of Nb-doped BTO thin film as a novel electron transport layer for perovskite solar cell}.\\
+\textbf{Expected completion:} January--March 2027 (subject to examination and institutional clearance).}\par\vspace{2pt}
+\cvcompact{MBA, Finance: United International University, Bangladesh}{2019--2021}
+\cvcompact{BSc, Electrical and Electronic Engineering: Independent University, Bangladesh}{2012--2017}
+
+\section*{Research Experience}
+\cventry{Graduate Research Assistant}{May 2023--present}{Faculty of Engineering and Built Environment, UKM, Malaysia}
+\begin{itemize}
+  \item Independently plan and perform thin-film deposition using a dual-gun RF magnetron sputtering system, including BaTiO\textsubscript{3}-based and Nb-doped BaTiO\textsubscript{3} materials for prospective photovoltaic electron-transport layers.
+  \item Led the published amorphous BaTiO\textsubscript{3} study (\emph{Solar Energy}, 2026): deposition and experimental work, data interpretation, research design and manuscript preparation. Investigated sputtering power across 60--110 W.
+  \item Conceive, investigate, analyse and write first-author studies on oxide transport layers, coupled optical/electrical photovoltaic modelling and computational photonics; manage revision and proofreading through publication.
+  \item Provide research direction and publication-oriented mentorship to two MSc researchers, supporting research planning and manuscript development.
+\end{itemize}
+
+\section*{Selected Research Contributions}
+\begin{itemize}
+  \item \textbf{Experimental thin films:} identified deposition--property trade-offs in RF-sputtered amorphous BaTiO\textsubscript{3} for photovoltaic transport-layer applications (\emph{Solar Energy}, 2026).
+  \item \textbf{Photovoltaic multiphysics:} studied resonant light management with dielectric-coated plasmonic structures and linked optical generation to semiconductor transport (\emph{J. Mater. Chem. A}, 2026).
+  \item \textbf{Reconfigurable photonics:} developed computational design rules for voltage-programmable VO\textsubscript{2} long-wave infrared metasurfaces (\emph{Materials \& Design}, 2026).
+\end{itemize}
+
+\section*{Research Methods and Technical Expertise}
+\textbf{Thin-film processing:} Dual-gun RF magnetron sputtering (independent operator); spin coating; glovebox processing; UV--ozone cleaning.\\
+\textbf{Materials characterization:} Interpretation of XRD, FESEM and profilometry measurements acquired by facility operators.\\
+\textbf{Device and optical modelling:} SCAPS-1D; Silvaco ATLAS; Ansys Lumerical FDTD/CHARGE/HEAT; optical generation and semiconductor transport analysis.\\
+\textbf{Scientific computing:} Python; numerical modelling and data processing; Origin, ImageJ, VESTA and CrystalMaker.
+
+\section*{Selected Peer-Reviewed Publications}
+{\small Curated publications listed for relevance to materials, photovoltaics and computational photonics. Full record: nine journal articles and two proceedings; see \href{https://scholar.google.com/citations?user=yMHoydQAAAAJ}{Google Scholar}.}\par
+\begin{enumerate}[label={[P\arabic*]}]
+\cvpaper{\textbf{M. Mahmood} et al. (first author).}{\href{https://doi.org/10.1016/j.matdes.2026.117471}{Computational design rules for grayscale LWIR signature control in a voltage-programmable VO\textsubscript{2} metasurface.}}{Materials \& Design, 272, 117471 (2026).}{\href{https://doi.org/10.1016/j.matdes.2026.117471}{DOI}}
+\cvpaper{K. Noor et al. (co-author: \textbf{M. Mahmood}).}{\href{https://doi.org/10.1016/j.mtcomm.2026.116342}{Anapole mediated superchiral field enhancement in a graphene hybridized asymmetric split-ring resonator metasurface: Design and terahertz thin-film characterization limits.}}{Materials Today Communications (2026).}{\href{https://doi.org/10.1016/j.mtcomm.2026.116342}{DOI}}
+\cvpaper{\textbf{M. Mahmood} et al. (first author).}{\href{https://doi.org/10.1039/D5TA08034G}{Dielectric shells as resonant mode tuners: unlocking superior visible-spectrum photon capture in plasmonic perovskite solar cells.}}{Journal of Materials Chemistry A, 14, 14637--14649 (2026).}{\href{https://doi.org/10.1039/D5TA08034G}{DOI}}
+\cvpaper{\textbf{M. Mahmood} et al. (first author).}{\href{https://doi.org/10.1016/j.solener.2025.114148}{Optimizing amorphous BaTiO\textsubscript{3} as an electron transport layer: A study of competing optical and electronic properties under low-power sputtering.}}{Solar Energy, 303 (2026).}{\href{https://doi.org/10.1016/j.solener.2025.114148}{DOI}}
+\cvpaper{\textbf{M. Mahmood} et al. (first author).}{\href{https://doi.org/10.1007/s12209-024-00423-z}{Superiority of strontium-doped barium titanate as an electron transport for perovskite solar cells for enhanced efficiency and thermal stability.}}{Transactions of Tianjin University, 31, 42--63 (2025).}{\href{https://doi.org/10.1007/s12209-024-00423-z}{DOI}}
+\cvpaper{\textbf{M. Mahmood} et al. (first author).}{\href{https://doi.org/10.1016/j.solener.2024.112987}{Metal-doped perovskite oxide Ba\textsubscript{1-x}Sr\textsubscript{x}TiO\textsubscript{3} as electron transport layer for enhanced photovoltaic performance: An FDTD study.}}{Solar Energy, 283, 112987 (2024).}{\href{https://doi.org/10.1016/j.solener.2024.112987}{DOI}}
+\cvpaper{A. S. M. Mosabbir et al. (co-author: \textbf{M. Mahmood}).}{\href{https://doi.org/10.1039/D4SE00958D}{Optimizing lead-free Cs\textsubscript{2}AgBiBr\textsubscript{6} double perovskite solar cells: insights from SCAPS and FDTD simulations.}}{Sustainable Energy \& Fuels, 8, 4311--4323 (2024).}{\href{https://doi.org/10.1039/D4SE00958D}{DOI}}
+\cvpaper{\textbf{M. Mahmood} et al. (first author).}{\href{https://doi.org/10.1016/j.solener.2024.112806}{Advancing perovskite solar cells: Unveiling the superior efficiency of copper-doped strontium titanate as a novel ETL.}}{Solar Energy, 279, 112806 (2024).}{\href{https://doi.org/10.1016/j.solener.2024.112806}{DOI}}
+\end{enumerate}
+
+\section*{Scholarships and Awards}
+\begin{itemize}
+\item \textbf{Malaysian International Scholarship (MIS)}, postgraduate scholarship (2023--present).
+\item \textbf{Best Undergraduate Research}, Software Defined Radio project, Independent University Bangladesh (2017).
+\end{itemize}
+
+\end{document}

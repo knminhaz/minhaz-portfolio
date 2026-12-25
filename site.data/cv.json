@@ -23,13 +23,13 @@
       }
     ]
   },
-  "summary": "Innovative Electrical and Electronic Engineer and Ph.D. candidate specializing in photovoltaic technologies, perovskite solar cells, and numerical modeling. Demonstrated success in bridging advanced academic research with practical engineering solutions. Adept at data analysis, cross-functional collaboration, and project management, with a proven track record of delivering high-impact results in both academic and corporate environments.",
+  "summary": "Electrical and Electronic Engineer and Ph.D. scholar specializing in photovoltaic technologies, thin-film solar cells, and numerical modeling. Demonstrated success in bridging advanced academic research with practical engineering solutions. Adept at data analysis, cross-functional collaboration, and project management, with a track record of delivering high-impact work in academia.",
   "experience": [
     {
-      "org": "Universiti Kebangsaan Malaysia (UKM)",
+      "org": "The National University of Malaysia (UKM)",
       "location": "Selangor, Malaysia",
       "role": "Graduate Research Assistant | Faculty of Engineering & Built Environment",
-      "date": "May 2024 - Present",
+      "date": "May 2023 - Present",
       "bullets": [
         "Advanced research on the photovoltaic properties of perovskite-based Electron Transport Layers (ETLs) to significantly enhance solar cell efficiency and thermal stability.",
         "Laboratory operations, overseeing research planning, experimental execution, and the maintenance of high-precision equipment.",
@@ -70,7 +70,7 @@
   ],
   "education": [
     {
-      "institution": "Universiti Kebangsaan Malaysia (UKM)",
+      "institution": "The National University of Malaysia (UKM)",
       "location": "Selangor, Malaysia",
       "degree": "Doctor of Philosophy in Electrical Electronic & Systems Engineering",
       "date": "2023 - Present"
@@ -97,7 +97,7 @@
       "items": [
         "Thin-Film Solar Cells",
         "Inorganic-Organic Perovskite Solar Cells",
-        "Numerical Modeling & DFT Simulation."
+        "Numerical Modeling."
       ]
     },
     {
@@ -113,10 +113,9 @@
       "category": "Modeling & Simulation",
       "items": [
         "Lumerical FDTD",
-        "Lumerical CHARGE",
+        "Lumerical CHARGE/HEAT",
         "Silvaco Atlas",
-        "SCAPS-1D",
-        "Materials Studio-CASTEP (DFT)."
+        "SCAPS-1D."
       ]
     },
     {
@@ -133,7 +132,6 @@
       "category": "Software & Programming",
       "items": [
         "Python",
-        "SPSS",
         "Microsoft Excel",
         "Adobe Photoshop",
         "Adobe Illustrator."
@@ -142,12 +140,36 @@
   ],
   "grants": [
     {
-      "title": "Comb Structured Wearable Metamaterial With Electrical Conductivity For Health Monitoring",
-      "date": "May 2024 - Present",
-      "role": "Role: Graduate Research Assistant | Garment Of Severe Patients"
+      "title": "Malaysian International Scholarship (MIS)",
+      "date": "2023 - Present",
+      "role": "Role: Graduate Research Assistant"
     }
   ],
   "publications": [
+    {
+      "title": "Computational design rules for grayscale LWIR signature control in a voltage-programmable VO2 metasurface",
+      "venue": "Materials & Design",
+      "year": 2026,
+      "publisherUrl": "https://www.sciencedirect.com/science/article/pii/S0264127526020472",
+      "key": "computationaldesignrulesforgrayscalelwirsignaturecontrolinavoltageprogrammablevo2metasurface",
+      "slug": "computational-design-rules-for-grayscale-lwir-signature-control-in-a-voltage-programmable-vo2-metasurface"
+    },
+    {
+      "title": "Anapole mediated superchiral field enhancement in a graphene hybridized asymmetric split-ring resonator metasurface: Design and terahertz thin-film characterization limits",
+      "venue": "Materials Today Communications",
+      "year": 2026,
+      "publisherUrl": "https://www.sciencedirect.com/science/article/pii/S2352492826017319",
+      "key": "anapolemediatedsuperchiralfieldenhancementinagraphenehybridizedasymmetricsplitringresonatormetasurfacedesignandterahertzthinfilmcharacterizationlimits",
+      "slug": "anapole-mediated-superchiral-field-enhancement-in-a-graphene-hybridized-asymmetric-split-ring-resonator-metasurface-design-and-terahertz-thin-film-characterization-limits"
+    },
+    {
+      "title": "Dual-function gold bowtie nanoantenna for NIR photothermal conversion and label-free plasmonic detection: A coupled FDTD-FEM design study",
+      "venue": "Materials Today Communications",
+      "year": 2026,
+      "publisherUrl": "https://www.sciencedirect.com/science/article/pii/S2352492826012043",
+      "key": "dualfunctiongoldbowtienanoantennafornirphotothermalconversionandlabelfreeplasmonicdetectionacoupledfdtdfemdesignstudy",
+      "slug": "dual-function-gold-bowtie-nanoantenna-for-nir-photothermal-conversion-and-label-free-plasmonic-detection-a-coupled-fdtd-fem-design-study"
+    },
     {
       "title": "Dielectric shells as resonant mode tuners: unlocking superior visible-spectrum photon capture in plasmonic perovskite solar cells",
       "venue": "Journal of Materials Chemistry A",
@@ -181,20 +203,12 @@
       "slug": "flow-reactor-assisted-hot-injection-method-for-the-synthesis-of-high-quality-cesium-bismuth-iodide-ink"
     },
     {
-      "title": "Integrated Virus Detection and Optical Trapping with a Plasmonic Bowtie Nanoantenna: Performance in Scattering Biological Media",
-      "venue": "Research Square",
-      "year": 2025,
-      "publisherUrl": "https://www.researchsquare.com/article/rs-6874110/v1",
-      "key": "integratedvirusdetectionandopticaltrappingwithaplasmonicbowtienanoantennaperformanceinscatteringbiologicalmedia",
-      "slug": "integrated-virus-detection-and-optical-trapping-with-a-plasmonic-bowtie-nanoantenna-performance-in-scattering-biological-media"
-    },
-    {
-      "title": "Advancing perovskite solar cells: Unveiling the superior efficiency of copper-doped Strontium Titanate as a novel ETL",
-      "venue": "Solar Energy",
+      "title": "Exploration of ZnO:SiC composite material for photovoltaic applications",
+      "venue": "Interactions",
       "year": 2024,
-      "publisherUrl": "https://www.sciencedirect.com/science/article/abs/pii/S0038092X24005012",
-      "key": "advancingperovskitesolarcellsunveilingthesuperiorefficiencyofcopperdopedstrontiumtitanateasanoveletl",
-      "slug": "advancing-perovskite-solar-cells-unveiling-the-superior-efficiency-of-copper-doped-strontium-titanate-as-a-novel-etl"
+      "publisherUrl": "https://link.springer.com/article/10.1007/s10751-024-02223-2",
+      "key": "explorationofznosiccompositematerialforphotovoltaicapplications",
+      "slug": "exploration-of-zno-sic-composite-material-for-photovoltaic-applications"
     },
     {
       "title": "Metal-Doped perovskite oxide Ba1-xSrxTiO3 as electron transport layer for enhanced photovoltaic performance: An FDTD study",
@@ -213,15 +227,28 @@
       "slug": "optimizing-lead-free-cs2agbibr6-double-perovskite-solar-cells-insights-from-scaps-and-fdtd-simulations"
     },
     {
-      "title": "Exploration of ZnO:SiC composite material for photovoltaic applications",
-      "venue": "Interactions",
+      "title": "Advancing perovskite solar cells: Unveiling the superior efficiency of copper-doped Strontium Titanate as a novel ETL",
+      "venue": "Solar Energy",
       "year": 2024,
-      "publisherUrl": "https://link.springer.com/article/10.1007/s10751-024-02223-2",
-      "key": "explorationofznosiccompositematerialforphotovoltaicapplications",
-      "slug": "exploration-of-zno-sic-composite-material-for-photovoltaic-applications"
+      "publisherUrl": "https://www.sciencedirect.com/science/article/abs/pii/S0038092X24005012",
+      "key": "advancingperovskitesolarcellsunveilingthesuperiorefficiencyofcopperdopedstrontiumtitanateasanoveletl",
+      "slug": "advancing-perovskite-solar-cells-unveiling-the-superior-efficiency-of-copper-doped-strontium-titanate-as-a-novel-etl"
     }
   ],
-  "awards": [],
+  "awards": [
+    {
+      "title": "Malaysian International Scholarship (MIS)",
+      "description": "Recipient of the prestigious national scholarship for postgraduate studies."
+    },
+    {
+      "title": "Best Undergraduate Research",
+      "description": "Software Defined Radio (SDR), Independent University Bangladesh (2017)."
+    },
+    {
+      "title": "The Daily Star's Award for Excellence in Education",
+      "description": "Outstanding Performance in Ordinary Level (O Level) (2008 - 2009)."
+    }
+  ],
   "personalInfo": {
     "nationality": "Bangladeshi",
     "date_of_birth": "28/11/1991",

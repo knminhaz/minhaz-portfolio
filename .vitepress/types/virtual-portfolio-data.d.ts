@@ -104,3 +104,13 @@ declare module 'virtual:publications-data' {
   const data: PublicationsData
   export default data
 }
+
+declare module 'virtual:profile-data' {
+  const data: { profile: import('../theme/data/profile').Profile; news: import('../theme/data/profile').NewsItem[] }
+  export default data
+}
+
+declare module 'virtual:research-data' {
+  const data: import('../theme/data/research').ResearchProject[]
+  export default data
+}

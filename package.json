@@ -3,21 +3,32 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Academic portfolio - Minhaz Mahmood | Computational Electromagnetics & Perovskite Photovoltaics, UKM",
+  "description": "Academic portfolio of Minhaz Mahmood: functional oxide thin films, photovoltaics and computational photonics",
   "scripts": {
+    "dev": "vitepress dev",
+    "build": "npm run data:build && npm run data:validate && vitepress build",
+    "build:ci": "node scripts/build-site-data.mjs --pdf=required && npm run data:validate && vitepress build",
+    "preview": "vitepress preview",
+    "check": "npm test && npm run test:py && npm run data:validate",
+    "test": "node --test tests/*.test.mjs",
+    "test:py": "python -m pytest -q tests",
+    "doctor": "node scripts/doctor.mjs",
+    "pub:add": "node scripts/add-publication.mjs",
+    "og-image": "python scripts/make_og_image.py",
+    "data:build": "node scripts/build-site-data.mjs",
+    "data:build:fast": "node scripts/build-site-data.mjs --pdf=skip",
+    "data:validate": "node scripts/validate-data.mjs",
+    "data:validate:strict": "node scripts/validate-data.mjs --strict",
     "data:extract-cv": "node scripts/extract-cv.mjs",
     "data:merge-publications": "node scripts/merge-publications.mjs",
     "data:render-cv-pdf": "python scripts/render_cv_pdf.py",
+    "data:render-cv-pdf:check": "python scripts/render_cv_pdf.py --check",
     "data:sync-scholar": "node scripts/sync-scholar.mjs",
+    "data:sync-scholar:dry-run": "node scripts/sync-scholar.mjs --mode live --dry-run",
     "data:sync-scholar:cache": "node scripts/sync-scholar.mjs --mode cache",
     "data:sync-scholar:live": "node scripts/sync-scholar.mjs --mode live",
     "data:sync-scholar:browser": "node scripts/sync-scholar.mjs --mode live --browser --fail-on-fallback",
     "data:sync-scholar:strict": "node scripts/sync-scholar.mjs --mode live --fail-on-fallback",
-    "data:build": "node scripts/build-site-data.mjs",
-    "data:validate": "node scripts/validate-data.mjs",
-    "dev": "vitepress dev",
-    "build": "npm run data:build && npm run data:validate && vitepress build",
-    "preview": "vitepress preview",
     "docs:dev": "vitepress dev",
     "docs:build": "npm run build",
     "docs:preview": "vitepress preview"
@@ -34,5 +45,8 @@
   },
   "allowScripts": {
     "esbuild": true
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

@@ -1,5 +1,7 @@
 # Implementation Plan: Academic Portfolio Remediation and Expansion
 
+> Historical audit-era plan. It predates the remediation implementation and does not describe current behavior. Use [REMEDIATION_SPEC.md](REMEDIATION_SPEC.md) for requirements and [scripts/README.md](scripts/README.md) for current pipeline commands.
+
 ## Purpose
 
 This document turns the current forensic audit into an execution plan. The goal is not only to fix obvious defects, but to make the portfolio reliable as a scientific communication site, maintainable as the CV and publications evolve, and extensible for future features such as a light theme, richer research storytelling, and automated publication updates.

@@ -5,10 +5,16 @@
   "lastAttemptedAt": "2026-07-03T12:04:39Z",
   "lastSyncedAt": "2026-07-03T12:04:39Z",
   "totalScholarPapers": 9,
-  "matchedScholarPapers": 9,
-  "unmatchedScholarTitles": [],
-  "unmatchedCvPublications": [],
-  "coverageRatio": 1,
+  "matchedScholarPapers": 8,
+  "unmatchedScholarTitles": [
+    "Integrated Virus Detection and Optical Trapping with a Plasmonic Bowtie Nanoantenna: Performance in Scattering Biological Media"
+  ],
+  "unmatchedCvPublications": [
+    "Computational design rules for grayscale LWIR signature control in a voltage-programmable VO2 metasurface",
+    "Anapole mediated superchiral field enhancement in a graphene hybridized asymmetric split-ring resonator metasurface: Design and terahertz thin-film characterization limits",
+    "Dual-function gold bowtie nanoantenna for NIR photothermal conversion and label-free plasmonic detection: A coupled FDTD-FEM design study"
+  ],
+  "coverageRatio": 0.8888888888888888,
   "profileUrl": "https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ",
   "authorName": "Minhaz Mahmood",
   "warnings": [],

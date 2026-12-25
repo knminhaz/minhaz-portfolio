@@ -1,8 +1,12 @@
-name: Deploy VitePress site to Pages
+name: Deploy to GitHub Pages
 
+# Builds on every push to main, after the weekly Scholar sync, or on demand.
 on:
   push:
     branches: [main]
+  workflow_run:
+    workflows: ['Weekly Google Scholar sync']
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -16,43 +20,55 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          ref: main
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
-      - name: Install dependencies
-        run: npm ci
+      # Tectonic downloads the LaTeX packages the CV needs on demand, so no TeX Live install.
+      - uses: wtfjoke/setup-tectonic@v3
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Validate generated data
-        run: npm run data:validate
+      - id: pages
+        uses: actions/configure-pages@v5
 
-      - name: Build with VitePress
-        run: npm run docs:build
+      - run: npm ci
 
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Test
+        run: npm test
+
+      - name: Build site (compiles CV PDFs from TeX)
+        run: npm run build
+        env:
+          CV_PDF_MODE: auto
+          # Works for both https://<user>.github.io/ and https://<user>.github.io/<repo>/
+          SITE_BASE: ${{ steps.pages.outputs.base_path }}/
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # Optional: Settings → Secrets and variables → Actions → Variables → GOOGLE_SITE_VERIFICATION
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: .vitepress/dist
 
   deploy:
+    needs: build
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    needs: build
-    runs-on: ubuntu-latest
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v4

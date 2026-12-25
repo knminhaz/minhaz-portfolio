@@ -1,0 +1,70 @@
+{
+  "careerStage": "phd-candidate",
+  "roles": {
+    "phd-candidate": {
+      "title": "PhD Candidate",
+      "headline": "Doctoral researcher in electrical, electronic and systems engineering"
+    },
+    "phd-graduate": {
+      "title": "PhD",
+      "headline": "PhD in electrical, electronic and systems engineering"
+    },
+    "postdoc": {
+      "title": "Postdoctoral Researcher",
+      "headline": "Postdoctoral researcher in functional oxide thin films and computational photonics"
+    }
+  },
+  "affiliation": {
+    "name": "Universiti Kebangsaan Malaysia",
+    "short": "UKM",
+    "department": "Faculty of Engineering and Built Environment",
+    "url": "https://www.ukm.my"
+  },
+  "researchAreas": [
+    "Functional oxide thin films",
+    "Photovoltaic device physics",
+    "Computational photonics"
+  ],
+  "researchStatement": "Doctoral researcher working across experimental functional-oxide thin films, semiconductor device physics and computational photonics. I independently operate dual-gun RF magnetron sputtering equipment and combine deposition experiments with SCAPS-1D, Silvaco ATLAS and Ansys Lumerical FDTD/CHARGE/HEAT modelling. My work spans BaTiO3-based electron-transport layers, photovoltaic light management and tunable nanophotonic structures.",
+  "thesis": {
+    "title": "Growth optimization of Nb-doped BTO thin film as a novel electron transport layer for perovskite solar cell",
+    "status": "Provisional title. Expected completion January–March 2027, subject to examination and institutional clearance."
+  },
+  "availability": {
+    "show": true,
+    "message": "Open to postdoctoral positions from 2027 in thin-film photovoltaics, oxide electronics and nanophotonics."
+  },
+  "contact": {
+    "email": "p129271@siswa.ukm.edu.my",
+    "fullTextRequestEmail": "p129271@siswa.ukm.edu.my"
+  },
+  "extraLinks": [
+    { "label": "GitHub", "url": "https://github.com/minhaz-mahmood" }
+  ],
+  "site": {
+    "url": "",
+    "titleSuffix": "Functional Oxide Thin Films, Photovoltaics and Computational Photonics"
+  },
+  "privacy": {
+    "showPhone": false,
+    "showAddress": false,
+    "showPersonalInfo": false,
+    "showReferences": false
+  },
+  "cvDocuments": [
+    {
+      "id": "academic",
+      "label": "Academic CV",
+      "source": "assets/Minhaz_Mahmood_Academic_CV_v3_1.tex",
+      "output": "assets/CV_2026.pdf",
+      "primary": true
+    },
+    {
+      "id": "postdoc",
+      "label": "Postdoctoral application CV",
+      "source": "assets/Minhaz_Mahmood_Postdoc_CV_v3_1.tex",
+      "output": "assets/CV_Postdoc.pdf",
+      "primary": false
+    }
+  ]
+}

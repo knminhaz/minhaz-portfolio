@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "portfolio-dev",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vitepress", "dev", "--port", "5173"],
+      "port": 5173
+    },
+    {
+      "name": "portfolio-preview",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vitepress", "preview", "--port", "4173"],
+      "port": 4173
+    }
+  ]
+}

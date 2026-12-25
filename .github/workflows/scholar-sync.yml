@@ -1,0 +1,65 @@
+name: Weekly Google Scholar sync
+
+# Refreshes citation counts from the public Google Scholar profile and commits the
+# snapshot if anything changed; the deploy workflow then republishes the site.
+# Google Scholar sometimes blocks cloud IPs with a CAPTCHA. The job then stops without
+# committing anything; run `npm run data:sync-scholar` on your own computer instead.
+on:
+  schedule:
+    - cron: '17 3 * * 1' # Mondays 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scholar-sync
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - run: npm ci
+      - run: pip install -r requirements.txt
+
+      - name: Sync Google Scholar (live, no stale fallback)
+        id: sync
+        continue-on-error: true
+        run: node scripts/sync-scholar.mjs --mode live --no-cache-fallback
+
+      - name: Rebuild data and validate
+        if: steps.sync.outcome == 'success'
+        run: node scripts/build-site-data.mjs --pdf=skip && npm run data:validate
+
+      - name: Commit snapshot
+        if: steps.sync.outcome == 'success'
+        run: |
+          if git diff --quiet -- site.data; then
+            echo "No citation changes." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site.data
+          git commit -m "chore: weekly Google Scholar sync"
+          git push
+          echo "Committed updated Scholar snapshot." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Report blocked sync
+        if: steps.sync.outcome != 'success'
+        run: |
+          echo "::warning::Google Scholar sync failed or was blocked. Run 'npm run data:sync-scholar' locally and push."
+          echo "Scholar sync failed or was blocked (no changes committed). Run \`npm run data:sync-scholar\` locally." >> "$GITHUB_STEP_SUMMARY"

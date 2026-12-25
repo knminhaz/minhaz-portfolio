@@ -5,10 +5,11 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Any
-from urllib.parse import urljoin
+from urllib.parse import parse_qs, urlencode, urljoin, urlparse, urlunparse
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 LOCAL_PYTHON_PACKAGES = ROOT_DIR / ".python_packages"
@@ -86,6 +87,11 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Exit non-zero if the result had to fall back to cache.",
     )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Fetch and validate, print a summary, but write no files.",
+    )
     return parser.parse_args()
 
 
@@ -95,7 +101,16 @@ def read_json(path: Path) -> dict[str, Any]:
 
 def write_json(path: Path, payload: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    fd, temp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            json.dump(payload, handle, indent=2, ensure_ascii=False)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temp_name, path)
+    finally:
+        if os.path.exists(temp_name):
+            os.unlink(temp_name)
 
 
 def coerce_int(value: Any) -> int:
@@ -103,6 +118,16 @@ def coerce_int(value: Any) -> int:
         return int(value or 0)
     except (TypeError, ValueError):
         return 0
+
+
+def coerce_optional_int(value: Any) -> int | None:
+    if value is None or (isinstance(value, str) and not value.strip()):
+        return None
+    try:
+        number = int(value)
+        return number if number >= 0 else None
+    except (TypeError, ValueError):
+        return None
 
 
 def build_public_profile_url(author_id: str) -> str:
@@ -124,11 +149,7 @@ def text_or_empty(node: Any) -> str:
 
 
 def parse_stats_table(soup: Any) -> dict[str, int]:
-    metrics = {
-        "total_citations": 0,
-        "h_index": 0,
-        "i10_index": 0,
-    }
+    metrics: dict[str, int] = {}
 
     for row in soup.select("#gsc_rsb_st tr"):
         cells = row.find_all("td")
@@ -137,10 +158,10 @@ def parse_stats_table(soup: Any) -> dict[str, int]:
 
         label = text_or_empty(cells[0]).lower()
         values = cells[1:]
-        try:
-            primary = int(text_or_empty(values[0]) or "0")
-        except ValueError:
-            primary = 0
+        raw = text_or_empty(values[0])
+        if not raw.isdigit():
+            raise ScholarSyncError(f"Scholar metric is missing or malformed: {label}")
+        primary = int(raw)
 
         if "citations" in label:
             metrics["total_citations"] = primary
@@ -149,10 +170,15 @@ def parse_stats_table(soup: Any) -> dict[str, int]:
         elif "i10-index" in label:
             metrics["i10_index"] = primary
 
+    required = {"total_citations", "h_index", "i10_index"}
+    if metrics.keys() < required:
+        raise ScholarSyncError("Scholar profile is missing required citation metrics")
     return metrics
 
 
 def parse_papers(soup: Any) -> list[dict[str, Any]]:
+    if soup.select_one("#gsc_a_b") is None:
+        raise ScholarSyncError("Scholar profile is missing the publications table")
     papers: list[dict[str, Any]] = []
 
     for row in soup.select("#gsc_a_b tr.gsc_a_tr"):
@@ -165,10 +191,12 @@ def parse_papers(soup: Any) -> list[dict[str, Any]]:
         citations_text = text_or_empty(row.select_one(".gsc_a_ac"))
         year_text = text_or_empty(row.select_one(".gsc_a_y span"))
 
-        try:
+        if citations_text in ("", "-"):
+            citations = 0 if citations_text == "-" else None
+        elif citations_text.isdigit():
             citations = int(citations_text)
-        except ValueError:
-            citations = 0
+        else:
+            raise ScholarSyncError(f"Malformed citation count for Scholar paper: {title}")
 
         try:
             year = int(year_text)
@@ -181,6 +209,12 @@ def parse_papers(soup: Any) -> list[dict[str, Any]]:
                 "citations": citations,
                 "year": year,
                 "scholarUrl": urljoin(BASE_URL, href),
+                "doi": None,
+                "authors": [],
+                "venue": None,
+                "volume": None,
+                "pages": None,
+                "metadataSource": "google_scholar_profile_html",
             }
         )
 
@@ -207,11 +241,11 @@ def fetch_via_scholarly(author_id: str) -> dict[str, Any]:
     if scholarly is None:
         raise ScholarSyncError("scholarly is not installed")
 
-    author = scholarly.search_author_id(author_id, filled=False, sortby="citedby", publication_limit=200)
+    author = scholarly.search_author_id(author_id, filled=False, sortby="citedby", publication_limit=1000)
     if not author:
         raise ScholarSyncError(f"scholarly could not resolve author id {author_id}")
 
-    filled = scholarly.fill(author, sections=["basics", "indices", "publications"], sortby="citedby", publication_limit=200)
+    filled = scholarly.fill(author, sections=["basics", "indices", "publications"], sortby="citedby", publication_limit=1000)
     if not filled:
         raise ScholarSyncError("scholarly returned an empty author payload")
 
@@ -225,6 +259,16 @@ def normalize_from_scholarly_payload(
     profile_url: str,
     previous_payload: dict[str, Any] | None,
 ) -> dict[str, Any]:
+    returned_id = str(author.get("scholar_id", "")).strip()
+    if returned_id and returned_id != author_id:
+        raise ScholarSyncError(f"Scholar author identity mismatch: requested {author_id}, received {returned_id}")
+    if any(coerce_optional_int(author.get(key)) is None for key in ("citedby", "hindex", "i10index")):
+        raise ScholarSyncError("scholarly returned incomplete citation metrics")
+    publications = author.get("publications")
+    if not isinstance(publications, list):
+        raise ScholarSyncError("scholarly returned no complete publication list")
+    if len(publications) >= 1000:
+        raise ScholarSyncError("scholarly publication limit reached; refusing an incomplete snapshot")
     timestamp = iso_now()
     citations_per_year = author.get("cites_per_year", {}) or {}
     yearly_citations = []
@@ -250,9 +294,15 @@ def normalize_from_scholarly_payload(
         papers.append(
             {
                 "title": title,
-                "citations": coerce_int(publication.get("num_citations", publication.get("citedby", 0))),
+                "citations": coerce_optional_int(publication.get("num_citations", publication.get("citedby"))),
                 "year": coerce_int(year) or None,
                 "scholarUrl": url,
+                "doi": str(bib.get("doi", "")).strip() or None,
+                "authors": [part.strip() for part in re.split(r"\s+and\s+", str(bib.get("author", ""))) if part.strip()],
+                "venue": str(bib.get("journal") or bib.get("venue") or "").strip() or None,
+                "volume": str(bib.get("volume", "")).strip() or None,
+                "pages": str(bib.get("pages", "")).strip() or None,
+                "metadataSource": "google_scholar_scholarly",
             }
         )
 
@@ -274,11 +324,13 @@ def normalize_from_scholarly_payload(
         "warning": "",
         "warnings": [],
         "scholarProfile": scholar_profile,
-        "totalCitations": coerce_int(author.get("citedby", 0)),
-        "hIndex": coerce_int(author.get("hindex", 0)),
-        "i10Index": coerce_int(author.get("i10index", 0)),
+        "totalCitations": coerce_optional_int(author.get("citedby")),
+        "hIndex": coerce_optional_int(author.get("hindex")),
+        "i10Index": coerce_optional_int(author.get("i10index")),
         "yearlyCitations": yearly_citations,
         "papers": papers,
+        "truncated": False,
+        "completeness": "complete",
         "previousSource": previous_payload.get("source", "") if previous_payload else "",
     }
 
@@ -291,6 +343,7 @@ def normalize_from_profile_html(
     source: str,
     fetch_method: str,
     previous_payload: dict[str, Any] | None,
+    truncated: bool = False,
 ) -> dict[str, Any]:
     if BeautifulSoup is None:
         raise ScholarSyncError("beautifulsoup4 is required to parse Scholar HTML")
@@ -317,7 +370,7 @@ def normalize_from_profile_html(
         "profileUrl": profile_url,
         "source": source,
         "fetchMethod": fetch_method,
-        "syncStatus": "fresh",
+        "syncStatus": "incomplete" if truncated else "fresh",
         "lastAttemptedAt": timestamp,
         "lastSyncedAt": timestamp,
         "warning": "",
@@ -333,6 +386,8 @@ def normalize_from_profile_html(
         "i10Index": metrics["i10_index"],
         "yearlyCitations": yearly_citations,
         "papers": papers,
+        "truncated": truncated,
+        "completeness": "partial" if truncated else "complete",
         "previousSource": previous_payload.get("source", "") if previous_payload else "",
     }
 
@@ -365,9 +420,9 @@ def normalize_legacy_snapshot(payload: dict[str, Any], *, source: str, previous_
         "warning": "",
         "warnings": [],
         "scholarProfile": payload.get("scholarProfile", {}),
-        "totalCitations": coerce_int(payload.get("totalCitations", payload.get("total_citations", 0))),
-        "hIndex": coerce_int(payload.get("hIndex", payload.get("h_index", 0))),
-        "i10Index": coerce_int(payload.get("i10Index", payload.get("i10_index", 0))),
+        "totalCitations": coerce_optional_int(payload.get("totalCitations", payload.get("total_citations"))),
+        "hIndex": coerce_optional_int(payload.get("hIndex", payload.get("h_index"))),
+        "i10Index": coerce_optional_int(payload.get("i10Index", payload.get("i10_index"))),
         "yearlyCitations": payload.get("yearlyCitations", []),
         "papers": papers,
         "previousSource": previous_payload.get("source", "") if previous_payload else "",
@@ -397,29 +452,60 @@ def normalize_combined_snapshot(payload: dict[str, Any], *, source: str, previou
         "warning": "",
         "warnings": [],
         "scholarProfile": {},
-        "totalCitations": coerce_int(payload.get("total_citations", 0)),
-        "hIndex": coerce_int(payload.get("h_index", 0)),
-        "i10Index": coerce_int(payload.get("i10_index", 0)),
+        "totalCitations": coerce_optional_int(payload.get("total_citations")),
+        "hIndex": coerce_optional_int(payload.get("h_index")),
+        "i10Index": coerce_optional_int(payload.get("i10_index")),
         "yearlyCitations": [],
         "papers": papers,
         "previousSource": previous_payload.get("source", "") if previous_payload else "",
     }
 
 
-def fetch_via_requests(profile_url: str) -> str:
+def fetch_via_requests(profile_url: str) -> tuple[str, bool]:
     if requests is None:
         raise ScholarSyncError("requests is not installed")
 
-    response = requests.get(
-        profile_url,
-        headers={
+    headers = {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
             "Accept-Language": "en-US,en;q=0.9",
-        },
-        timeout=30,
-    )
-    response.raise_for_status()
-    return response.text
+        }
+    first = requests.get(profile_url, headers=headers, timeout=30)
+    first.raise_for_status()
+    if BeautifulSoup is None:
+        return first.text, False
+    soup = BeautifulSoup(first.text, "html.parser")
+    if is_captcha_page(first.text):
+        raise CaptchaBlockedError("Google Scholar returned a CAPTCHA challenge")
+    table = soup.select_one("#gsc_a_b")
+    if table is None:
+        return first.text, False
+    page_size = 100
+    total = len(soup.select("#gsc_a_b tr.gsc_a_tr"))
+    truncated = False
+    for start in range(page_size, 1000, page_size):
+        if total < start:
+            break
+        parts = urlparse(profile_url)
+        query = parse_qs(parts.query)
+        query.update({"cstart": [str(start)], "pagesize": [str(page_size)]})
+        page_url = urlunparse(parts._replace(query=urlencode(query, doseq=True)))
+        page = requests.get(page_url, headers=headers, timeout=30)
+        page.raise_for_status()
+        if is_captcha_page(page.text):
+            raise CaptchaBlockedError("Google Scholar returned a CAPTCHA challenge during pagination")
+        page_soup = BeautifulSoup(page.text, "html.parser")
+        rows = page_soup.select("#gsc_a_b tr.gsc_a_tr")
+        body = table.select_one("tbody")
+        if not rows or body is None:
+            break
+        for row in rows:
+            body.append(row)
+        total += len(rows)
+        if len(rows) < page_size:
+            break
+        if start == 900:
+            truncated = True
+    return str(soup), truncated
 
 
 def fetch_via_browser(profile_url: str, timeout_seconds: int) -> str:
@@ -552,10 +638,29 @@ def project_cache_payload(
     return projected
 
 
-def write_success(path: Path, cache_path: Path, payload: dict[str, Any], message: str) -> int:
+DRY_RUN = False
+
+
+def persist(path: Path, payload: dict[str, Any]) -> None:
+    """write_json unless --dry-run, in which case only report what would be written."""
+    if DRY_RUN:
+        papers = payload.get("papers") or []
+        print(
+            f"[dry-run] would write {path.name}: status={payload.get('syncStatus')} "
+            f"citations={payload.get('totalCitations')} h-index={payload.get('hIndex')} papers={len(papers)}"
+        )
+        return
     write_json(path, payload)
-    write_json(cache_path, payload)
-    print(message)
+
+
+def write_success(path: Path, cache_path: Path, payload: dict[str, Any], message: str) -> int:
+    if payload.get("syncStatus") != "fresh" or payload.get("completeness") == "partial":
+        raise ScholarSyncError("Refusing to promote an incomplete Scholar snapshot")
+    payload["schemaVersion"] = 2
+    payload["snapshotId"] = f"{int(time.time())}-{os.getpid()}"
+    persist(cache_path, payload)
+    persist(path, payload)
+    print(f"[dry-run] {message} (nothing written)" if DRY_RUN else message)
     return 0
 
 
@@ -564,13 +669,18 @@ def format_errors(errors: list[str]) -> str:
 
 
 def main() -> int:
+    global DRY_RUN
     args = parse_args()
+    DRY_RUN = args.dry_run
     out_path = Path(args.out).resolve()
     cache_path = Path(args.cache).resolve()
     import_path = Path(args.import_path).resolve() if args.import_path else None
     snapshot_source = Path(args.snapshot_source).resolve() if args.snapshot_source else None
     author_id = args.author_id
     profile_url = args.profile_url or build_public_profile_url(author_id)
+    parsed_profile = urlparse(profile_url)
+    if parsed_profile.hostname != "scholar.google.com" or parse_qs(parsed_profile.query).get("user", [None])[0] != author_id:
+        raise ScholarSyncError("Profile URL must be a Google Scholar URL for the configured author ID")
     allow_cache_fallback = not args.no_cache_fallback
 
     previous_payload = read_json(cache_path) if cache_path.exists() else None
@@ -587,8 +697,8 @@ def main() -> int:
             sync_status="cache",
             fetch_method="cache",
         )
-        write_json(out_path, payload)
-        print(f"Wrote {out_path.relative_to(ROOT_DIR)} from cache projection")
+        persist(out_path, payload)
+        print(f"{'[dry-run] would write' if DRY_RUN else 'Wrote'} {out_path.relative_to(ROOT_DIR)} from cache projection")
         return 0
 
     if args.mode in ("auto", "import"):
@@ -616,7 +726,7 @@ def main() -> int:
 
     try:
         if args.mode in ("auto", "live"):
-            html = fetch_via_requests(profile_url)
+            html, truncated = fetch_via_requests(profile_url)
             payload = normalize_from_profile_html(
                 html,
                 author_id=author_id,
@@ -624,7 +734,10 @@ def main() -> int:
                 source="google_scholar_public_profile",
                 fetch_method="requests",
                 previous_payload=previous_payload,
+                truncated=truncated,
             )
+            if truncated:
+                raise ScholarSyncError("Scholar pagination reached the 1000-publication safety cap")
             return write_success(out_path, cache_path, payload, f"Wrote {out_path.relative_to(ROOT_DIR)} from direct Scholar profile HTML")
     except Exception as request_error:
         errors.append(f"requests: {request_error}")
@@ -639,7 +752,10 @@ def main() -> int:
                 source="google_scholar_browser_session",
                 fetch_method="selenium",
                 previous_payload=previous_payload,
+                truncated=len(BeautifulSoup(html, "html.parser").select("#gsc_a_b tr.gsc_a_tr")) >= 100 if BeautifulSoup else False,
             )
+            if payload.get("completeness") != "complete":
+                raise ScholarSyncError("Interactive Scholar page is truncated; refusing an incomplete snapshot")
             return write_success(out_path, cache_path, payload, f"Wrote {out_path.relative_to(ROOT_DIR)} from interactive browser mode")
         except Exception as browser_error:
             errors.append(f"browser: {browser_error}")
@@ -656,9 +772,9 @@ def main() -> int:
             author_id=author_id,
             profile_url=profile_url,
         )
-        write_json(out_path, payload)
-        print(f"Wrote {out_path.relative_to(ROOT_DIR)} using cached Scholar data")
-        return 1 if args.fail_on_fallback else 0
+        persist(out_path, payload)
+        print(f"{'[dry-run] would write' if DRY_RUN else 'Wrote'} {out_path.relative_to(ROOT_DIR)} using cached Scholar data")
+        return 1
 
     if snapshot_source and snapshot_source.exists():
         payload = load_combined_snapshot(snapshot_source, previous_payload=previous_payload)

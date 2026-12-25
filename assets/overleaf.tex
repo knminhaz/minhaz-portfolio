@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{tgpagella} % Elegant Palatino font
+\usepackage[margin=0.75in]{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fontawesome5}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{ragged2e} % Ensures clean text wrapping without awkward spacing
+
+% Colors
+\definecolor{primary}{HTML}{003366} % Deep professional Navy Blue
+\definecolor{darkgray}{HTML}{333333}
+
+% Hyperlink setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    filecolor=primary,      
+    urlcolor=primary,
+}
+
+% Section formatting
+\titleformat{\section}{\large\bfseries\color{primary}\uppercase}{}{0em}{}[\vspace{-0.5em}\rule{\textwidth}{0.5pt}]
+\titlespacing*{\section}{0pt}{3ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+
+% Custom commands for layout (Using tabularx to auto-wrap long text in the left column)
+\newcommand{\resumeSubheading}[4]{
+  \vspace{1.5mm}\item
+    \begin{tabularx}{\linewidth}{@{} >{\RaggedRight\arraybackslash}X r @{}}
+      \textbf{#1} & \textit{\small #2} \\
+      \textit{#3} & \textit{\small #4} \\
+    \end{tabularx}\vspace{-4pt}
+}
+
+\newcommand{\resumeProject}[3]{
+  \vspace{1.5mm}\item
+    \begin{tabularx}{\linewidth}{@{} >{\RaggedRight\arraybackslash}X r @{}}
+      \textbf{#1} & \textit{\small #2} \\
+      \textit{#3} & \\
+    \end{tabularx}\vspace{-4pt}
+}
+
+\begin{document}
+
+% ---------------------------------------------------------
+% HEADER
+% ---------------------------------------------------------
+\begin{center}
+    {\Huge \bfseries \color{primary} Minhaz Mahmood} \\[2mm]
+    \small
+    \faHome \ Residensi Zamrud, Seminyih, Selangor-43500 \quad|\quad
+    \faPhone \ +(60) 14-682-2820 \quad|\quad
+    \faEnvelope \ \href{mailto:p129271@siswa.ukm.edu.my}{p129271@siswa.ukm.edu.my} \\
+    \vspace{1.5mm}
+    \faLinkedin \ \href{https://www.linkedin.com/in/minhaz-mahmood-a5a9a7171/}{LinkedIn} \quad|\quad
+    \faOrcid \ \href{https://orcid.org/0009-0000-8116-424X}{0009-0000-8116-424X} \quad|\quad
+    \faResearchgate \ \href{https://www.researchgate.net/profile/Minhaz-Mahmood}{ResearchGate} \quad|\quad
+    \faGraduationCap \ \href{https://scholar.google.com/citations?hl=en&user=yMHoydQAAAAJ}{Google Scholar}
+\end{center}
+
+\vspace{2mm}
+
+% ---------------------------------------------------------
+% PROFESSIONAL SUMMARY
+% ---------------------------------------------------------
+\section*{Professional Summary}
+\vspace{-1mm}
+\noindent \color{darkgray} Innovative Electrical and Electronic Engineer and Ph.D. candidate specializing in photovoltaic technologies, perovskite solar cells, and numerical modeling. Demonstrated success in bridging advanced academic research with practical engineering solutions. Adept at data analysis, cross-functional collaboration, and project management, with a proven track record of delivering high-impact results in both academic and corporate environments. \color{black}
+
+% ---------------------------------------------------------
+% PROFESSIONAL EXPERIENCE
+% ---------------------------------------------------------
+\section*{Professional Experience}
+\begin{itemize}[leftmargin=0.15in, label={}]
+    \resumeSubheading
+      {Universiti Kebangsaan Malaysia (UKM)}{Selangor, Malaysia}
+      {Graduate Research Assistant | Faculty of Engineering \& Built Environment}{May 2024 -- Present}
+      \begin{itemize}[leftmargin=0.2in, topsep=2pt, itemsep=1pt]
+        \item Advanced research on the photovoltaic properties of perovskite-based Electron Transport Layers (ETLs) to significantly enhance solar cell efficiency and thermal stability.
+        \item Laboratory operations, overseeing research planning, experimental execution, and the maintenance of high-precision equipment.
+        \item Mentored and supervised undergraduate students, guiding them through complex experimental designs and simulation best practices.
+      \end{itemize}
+
+    \resumeSubheading
+      {Unicode Technology}{Dhaka, Bangladesh}
+      {Engineering Consultant}{Mar 2019 -- May 2021}
+      \begin{itemize}[leftmargin=0.2in, topsep=2pt, itemsep=1pt]
+        \item Directed client procurement strategies, successfully expanding the company's portfolio across foreign, government, and military sectors.
+        \item Consulted with high-profile clients to identify technical requirements, delivering tailored engineering service packages that met stringent specifications.
+        \item Drafted comprehensive project quotations, designed technical layouts, and oversaw the end-to-end delivery of complex engineering projects.
+      \end{itemize}
+
+    \resumeSubheading
+      {Chattermill Analytics}{London, UK (Remote/Global)}
+      {Data Analyst}{Aug 2017 -- Jul 2018}
+      \begin{itemize}[leftmargin=0.2in, topsep=2pt, itemsep=1pt]
+        \item Analyzed large-scale datasets for major multinational organizations, including UBER and British Customs, utilizing advanced data processing techniques.
+        \item Generated and presented actionable, data-driven reports to stakeholders, providing critical insights into customer reception and market trends.
+      \end{itemize}
+
+    \resumeSubheading
+      {Bangladesh Erector's Ltd.}{Bheramara, Bangladesh}
+      {Electrical Engineer Intern}{2017}
+      \begin{itemize}[leftmargin=0.2in, topsep=2pt, itemsep=1pt]
+        \item Supervised a multidisciplinary team of workers and engineers during the critical phases of the Bheramara-HVDC power plant project.
+        \item Ensured strict adherence to safety protocols and engineering standards in a high-stakes operational environment.
+      \end{itemize}
+\end{itemize}
+
+% ---------------------------------------------------------
+% EDUCATION
+% ---------------------------------------------------------
+\section*{Education}
+\begin{itemize}[leftmargin=0.15in, label={}]
+    \resumeSubheading
+      {Universiti Kebangsaan Malaysia (UKM)}{Selangor, Malaysia}
+      {Doctor of Philosophy in Electrical Electronic \& Systems Engineering}{2023 -- Present}
+    \resumeSubheading
+      {United International University (UIU)}{Dhaka, Bangladesh}
+      {Master of Business Administration (MBA) in Finance}{2019 -- 2021}
+    \resumeSubheading
+      {Independent University Bangladesh (IUB)}{Dhaka, Bangladesh}
+      {Bachelor of Science in Electrical and Electronic Engineering}{2012 -- 2017}
+\end{itemize}
+\vspace{1mm}
+\noindent \textbf{Certifications:} IELTS (Score: 7.5, 2020)
+
+% ---------------------------------------------------------
+% TECHNICAL SKILLS & EXPERTISE
+% ---------------------------------------------------------
+\section*{Technical Skills \& Expertise}
+\begin{itemize}[leftmargin=0.15in, label={}, itemsep=2pt]
+    \item \textbf{Research Areas:} Thin-Film Solar Cells, Inorganic-Organic Perovskite Solar Cells, Numerical Modeling \& DFT Simulation.
+    \item \textbf{Laboratory Equipment:} RF-Magnetron Sputtering, Spin Coating, Glovebox Operations, Ozone Cleaners.
+    \item \textbf{Modeling \& Simulation:} Lumerical FDTD, Lumerical CHARGE, Silvaco Atlas, SCAPS-1D, Materials Studio-CASTEP (DFT).
+    \item \textbf{Data Visualization \& Graphing:} VESTA, CrystalMaker, OriginLab, SigmaPlot, ImageJ.
+    \item \textbf{Software \& Programming:} Python, SPSS, Microsoft Excel, Adobe Photoshop, Adobe Illustrator.
+\end{itemize}
+
+% ---------------------------------------------------------
+% RESEARCH GRANTS & PUBLICATIONS
+% ---------------------------------------------------------
+\section*{Research Grants \& Publications}
+
+\noindent \textbf{Grants \& Funding}
+\begin{itemize}[leftmargin=0.15in, label={}]
+    \resumeProject
+      {Comb Structured Wearable Metamaterial With Electrical Conductivity For Health Monitoring}{May 2024 -- Present}
+      {Role: Graduate Research Assistant | Garment Of Severe Patients}
+\end{itemize}
+
+\noindent \textbf{Publications}
+\begin{itemize}[leftmargin=0.25in, topsep=2pt, itemsep=4pt]
+    \item \href{https://pubs.rsc.org/en/content/articlelanding/2026/ta/d5ta08034g}{\textbf{Dielectric shells as resonant mode tuners: unlocking superior visible-spectrum photon capture in plasmonic perovskite solar cells}}. \textit{Journal of Materials Chemistry A}, 2026.
+    \item \href{https://www.sciencedirect.com/science/article/abs/pii/S0038092X25009119}{\textbf{Optimizing amorphous BaTiO\textsubscript{3} as an electron transport layer: A study of competing optical and electronic properties under low-power sputtering}}. \textit{Solar Energy}, 2026.
+    \item \href{https://link.springer.com/article/10.1007/s12209-024-00423-z}{\textbf{Superiority of Strontium-Doped Barium Titanate as an Electron Transport for Perovskite Solar Cells for Enhanced Efficiency and Thermal Stability}}. \textit{Transactions of Tianjin University}, 2025.
+    \item \href{https://link.springer.com/article/10.1007/s10751-025-02248-1}{\textbf{Flow reactor-assisted hot injection method for the synthesis of high-quality cesium bismuth iodide ink}}. \textit{Interactions}, 2025.
+    \item \href{https://www.researchsquare.com/article/rs-6874110/v1}{\textbf{Integrated Virus Detection and Optical Trapping with a Plasmonic Bowtie Nanoantenna: Performance in Scattering Biological Media}}. \textit{Research Square}, 2025.
+    \item \href{https://www.sciencedirect.com/science/article/abs/pii/S0038092X24005012}{\textbf{Advancing perovskite solar cells: Unveiling the superior efficiency of copper-doped Strontium Titanate as a novel ETL}}. \textit{Solar Energy}, 2024.
+    \item \href{https://www.sciencedirect.com/science/article/abs/pii/S0038092X24006820}{\textbf{Metal-Doped perovskite oxide Ba\textsubscript{1-x}Sr\textsubscript{x}TiO\textsubscript{3} as electron transport layer for enhanced photovoltaic performance: An FDTD study}}. \textit{Solar Energy}, 2024.
+    \item \href{https://pubs.rsc.org/en/content/articlelanding/2024/se/d4se00958d/unauth}{\textbf{Optimizing lead-free Cs\textsubscript{2}AgBiBr\textsubscript{6} double perovskite solar cells: insights from SCAPS and FDTD simulations}}. \textit{Sustainable Energy \& Fuels}, 2024.
+    \item \href{https://link.springer.com/article/10.1007/s10751-024-02223-2}{\textbf{Exploration of ZnO:SiC composite material for photovoltaic applications}}. \textit{Interactions}, 2024.
+\end{itemize}
+
+% ---------------------------------------------------------
+% AWARDS & HONORS
+% ---------------------------------------------------------
+\section*{Awards \& Honors}
+\begin{itemize}[leftmargin=0.25in, topsep=2pt, itemsep=2pt]
+    \item \textbf{Malaysian International Scholarship (MIS):} Recipient of the prestigious national scholarship for postgraduate studies.
+    \item \textbf{Best Undergraduate Research:} Software Defined Radio (SDR), Independent University Bangladesh (2017).
+    \item \textbf{The Daily Star's Award for Excellence in Education:} Outstanding Performance in Ordinary Level (O Level) (2008--2009).
+\end{itemize}
+
+% ---------------------------------------------------------
+% PERSONAL INFORMATION
+% ---------------------------------------------------------
+\section*{Personal Information}
+\noindent
+\begin{tabularx}{\textwidth}{@{} >{\RaggedRight\arraybackslash}X >{\RaggedRight\arraybackslash}X >{\RaggedRight\arraybackslash}X @{}}
+\textbf{Nationality:} Bangladeshi & \textbf{Date of Birth:} 28/11/1991 & \textbf{Gender:} Male \\
+\textbf{Marital Status:} Married & \textbf{Disability:} None & \\
+\end{tabularx}
+
+% ---------------------------------------------------------
+% REFERENCES
+% ---------------------------------------------------------
+\section*{References}
+\vspace{2mm}
+\noindent
+\begin{tabularx}{\textwidth}{@{} >{\RaggedRight\arraybackslash}X >{\RaggedRight\arraybackslash}X @{}}
+\textbf{Prof. Dr. Mohammad Tariqul Islam} & \textbf{Dr. Md Khan Sobayel Bin Rafiq} \\
+Professor & Senior Lecturer \& Research Fellow \\
+Dept. of Electrical, Electronic \& Systems Engineering & Solar Energy Research Institute \\
+Universiti Kebangsaan Malaysia (UKM) & Universiti Kebangsaan Malaysia (UKM) \\
+\href{mailto:tariqul@ukm.edu.my}{tariqul@ukm.edu.my} & \href{mailto:sobayel@ukm.edu.my}{sobayel@ukm.edu.my} \\[4mm]
+
+\textbf{Prof. Dr. Feroz Ahmed} & \\
+Professor & \\
+Dept. of Electrical and Electronic Engineering & \\
+Independent University, Bangladesh (IUB) & \\
+\href{mailto:fahmed@iub.edu.bd}{fahmed@iub.edu.bd} & \\
+\end{tabularx}
+
+\end{document}   
