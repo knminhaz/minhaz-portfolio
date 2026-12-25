@@ -126,3 +126,15 @@ test('research cards: summary falls back to contribution; unsafe figures and unk
   assert.ok(issues.warnings.some((warning) => warning.includes('diagram must be one of')))
   assert.ok(issues.warnings.some((warning) => warning.includes('alt text')))
 })
+
+test('deploy status: GitHub remotes parse and workflow runs collapse to one state', async () => {
+  const { parseGitHubRepo, summarizeRuns } = await import('../scripts/deploy-status.mjs')
+  assert.equal(parseGitHubRepo('https://github.com/knminhaz/minhaz-portfolio.git'), 'knminhaz/minhaz-portfolio')
+  assert.equal(parseGitHubRepo('git@github.com:owner/repo.git'), 'owner/repo')
+  assert.equal(parseGitHubRepo('https://gitlab.com/owner/repo.git'), null)
+  assert.equal(summarizeRuns([]).state, 'none')
+  assert.equal(summarizeRuns([{ name: 'Deploy', status: 'in_progress', conclusion: null }]).state, 'running')
+  assert.equal(summarizeRuns([{ name: 'Deploy', status: 'completed', conclusion: 'success' }, { name: 'CI', status: 'completed', conclusion: 'skipped' }]).state, 'success')
+  const failed = summarizeRuns([{ name: 'Deploy', status: 'completed', conclusion: 'failure' }])
+  assert.deepEqual([failed.state, failed.lines], ['failure', ['Deploy: failure']])
+})

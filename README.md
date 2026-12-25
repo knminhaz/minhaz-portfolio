@@ -10,6 +10,21 @@ A static academic website (VitePress + Vue) for a doctoral / postdoctoral resear
 
 ## Everyday updates
 
+**On Windows, double-click `portfolio.bat`** for a menu of the common jobs, or run it from a terminal with a command:
+
+| Command | What it does |
+|---|---|
+| `portfolio sync` | Syncs citations from Google Scholar in a visible Chrome window (solve a CAPTCHA there yourself if one appears), rebuilds the site data, then offers to commit, push and wait for the deploy |
+| `portfolio addpub` | Asks for a DOI and topics, shows a dry run from Crossref, then adds the paper |
+| `portfolio preview` | Live preview at http://localhost:5173 |
+| `portfolio check` | Node and Python tests plus data validation |
+| `portfolio build` | Production build with the GitHub Pages base path |
+| `portfolio publish` | Runs the checks, shows what will be committed (CV PDFs only if you say so), asks for a message, pushes and waits for the deploy |
+| `portfolio status` | Git status, recent commits, and the latest deploy with live-page checks |
+| `portfolio doctor` / `portfolio og` | Setup diagnosis / regenerate the social preview image |
+
+Nothing is committed or pushed without a Y/N confirmation. The same steps by hand:
+
 | You want to… | Edit | Then |
 |---|---|---|
 | Change role after the viva / start a postdoc | `data/profile.json` → `"careerStage": "phd-graduate"` or `"postdoc"`; update `affiliation`, `researchStatement`, `availability`, `contact.email` | `npm run og-image` |
@@ -74,6 +89,7 @@ npm run doctor              # what is installed / configured, and what to fix
 npm run pub:add -- <DOI>    # add a paper from Crossref (--dry-run to preview)
 npm run data:validate:strict   # treat warnings as errors before a job-application push
 npm run og-image            # regenerate the social preview image
+npm run deploy:status       # GitHub Actions result for HEAD and live-page check (deploy:wait polls until done)
 ```
 
 All data commands are described in [scripts/README.md](scripts/README.md). Deployment options and the hands-off update workflow are in [DEPLOYMENT.md](DEPLOYMENT.md).

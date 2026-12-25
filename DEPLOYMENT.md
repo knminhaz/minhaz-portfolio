@@ -68,7 +68,7 @@ The site already emits schema.org `Person` and `ScholarlyArticle` structured dat
 
 **From any browser, no installs:** open the repository on GitHub, press `.` to open the web editor (or use the pencil icon on a file), edit `data/news.json`, `data/profile.json`, `data/research.json` or one of the optional section files (`data/talks.json`, `data/teaching.json`, `data/service.json`, `data/methods.json`; formats in the README), and commit. An empty optional file simply keeps its block hidden. The site redeploys in about two minutes. If a JSON mistake breaks validation, the deploy stops and the live site stays as it was. GitHub emails you about the failed run.
 
-**On your computer**, for new papers and CV changes:
+**On your computer**, for new papers and CV changes, `portfolio.bat` (menu options 2 and 6) runs the steps below with confirmations. By hand:
 
 ```bash
 npm run pub:add -- 10.xxxx/your-new-doi --topics "Topic A, Topic B"
@@ -77,7 +77,7 @@ npm run check
 git add -A && git commit -m "Add new paper" && git push
 ```
 
-**Citations** refresh weekly by themselves. A live sync also stores citations per year, which switches on the citations-per-year chart in the Publications section; until then the chart stays hidden. Google Scholar sometimes blocks cloud servers with a CAPTCHA. The Action then commits nothing and shows a warning, and the tooling never tries to get around the CAPTCHA. When that happens, run `npm run data:sync-scholar` (or `npm run data:sync-scholar:browser`) on your own computer and push.
+**Citations** refresh weekly by themselves. A live sync also stores citations per year, which switches on the citations-per-year chart in the Publications section; until then the chart stays hidden. Google Scholar sometimes blocks cloud servers with a CAPTCHA. The Action then commits nothing and shows a warning, and the tooling never tries to get around the CAPTCHA. When that happens, double-click `portfolio.bat` and choose **1** (or run `portfolio sync`): it loads your profile in a visible Chrome window, rebuilds the data, and after a Y/N prompt commits, pushes and waits for the deploy. Without Windows, run `npm run data:sync-scholar:browser`, then commit and push.
 
 **When the PhD is conferred:**
 1. `data/profile.json`: set `careerStage` to `phd-graduate` (or `postdoc` once appointed); update the role headlines, `affiliation`, `researchStatement`, `thesis.status` and `availability`; replace the student email with a permanent one.

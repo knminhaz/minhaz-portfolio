@@ -32,6 +32,7 @@ The scripts in this directory build, validate and maintain the data behind the s
 | `npm run pub:add -- <DOI>` | `add-publication.mjs` | Fetch Crossref metadata, add an override entry and insert the `\item` into the CV TeX. `--topics`, `--summary`, `--featured`, `--dry-run`, `--no-tex` |
 | `npm run og-image` | `make_og_image.py` | Render `public/og-image.png` (1200×630) from the profile and portrait |
 | `npm run doctor` | `doctor.mjs` | Report toolchain and configuration problems with fixes |
+| `npm run deploy:status` / `deploy:wait` | `deploy-status.mjs` | GitHub Actions result for HEAD (public API, no token), optionally polling until done, then HEAD-checks the live pages. Exit 0 success, 1 failed run, 2 not found / timed out |
 | `npm run data:extract-cv` | `extract-cv.mjs` | Parse the CV TeX and report item counts per section. `--check` exits 1 if experience, education or publications parse empty (run after editing the TeX); `--source <file>` parses a draft; `--stdout` prints the JSON |
 | `npm run data:merge-publications` | `merge-publications.mjs` | Merge publications. `--report` prints which papers matched Scholar (and Scholar items missing from the CV); `--json` prints the result; `--dry-run` writes nothing |
 
